@@ -3,19 +3,26 @@
   "project": "Animation Studio Next",
   "date": "2026-12-11",
   "plan_version": "1.0",
-  "status": "DETAILED_PLAN_READY",
+  "status": "BASELINE_INVENTORY_COMPLETE",
   "next_milestone": "R01",
-  "next_task": "R01.01",
-  "implementation_status": "NOT_STARTED",
+  "next_task": "R01.02",
+  "implementation_status": "RESEARCH_AND_PREFLIGHT",
   "approved_profiles": [],
   "paid_services_allowed": false,
   "publication_allowed": false,
   "automated_schedule_enabled": false,
-  "tests_executed": [],
+  "tests_executed": [
+    {
+      "task": "R01.01",
+      "scope": "actual sandbox FFmpeg-only synthetic smoke",
+      "result": "PASS",
+      "evidence": "docs/evidence/R01.01/report.json"
+    }
+  ],
   "rendered_videos": [],
   "milestones": {
     "N00": "COMPLETED",
-    "R01": "PENDING",
+    "R01": "IN_PROGRESS",
     "R02": "PENDING",
     "R03": "PENDING",
     "R04": "PENDING",
@@ -31,5 +38,5 @@
   },
   "role": "public-renderer",
   "task_registry": "docs/plan/TASKS.json",
-  "note": "Planning only. No implementation or runtime evidence. N00 completed; R01.01 next."
+  "note": "R01.01 metadata/inventory complete. R01.02 needs reachable approved target with native deps and real locked Manim render; current sandbox blocked by DNS and missing dependencies. No approved profiles or Manim render."
 }

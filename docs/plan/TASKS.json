@@ -2,7 +2,7 @@
   "schema_version": 1,
   "role": "public-renderer",
   "plan_version": "1.0",
-  "next_task": "R01.01",
+  "next_task": "R01.02",
   "tasks": [
     {
       "id": "R01.01",
@@ -12,8 +12,11 @@
       "paths": "docs/research/BASELINE_MATRIX.md",
       "implementation": "Read pinned research §§3–16; inventory Windows/Linux Python, architecture, FFmpeg/Cairo/Pango/fonts, disk/RAM; verify upstream installation, licenses, compatible release metadata. Compare Python 3.11/3.12 or another supported version; choose only after evidence. Record URLs, dates, versions, hashes and unknowns. Limit initial scope to ManimCE/NumPy, FFmpeg, Pillow if needed, uv/venv; do not install all candidates.",
       "acceptance": "Matrix includes separate OS rows, explicit candidate/blocked states, documented baseline choices; no unsupported compatibility claims.",
-      "status": "PENDING",
-      "evidence": []
+      "status": "COMPLETED",
+      "evidence": [
+        "docs/research/BASELINE_MATRIX.md",
+        "docs/evidence/R01.01/report.json"
+      ]
     },
     {
       "id": "R01.02",
