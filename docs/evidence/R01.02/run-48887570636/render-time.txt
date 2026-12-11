@@ -1,0 +1,23 @@
+	Command being timed: "timeout --kill-after=10s 90s sudo unshare --net -- runuser -u runner -- env -i HOME=/home/runner/work/_temp/astudio-probe-home PATH=/usr/bin:/bin LANG=C.UTF-8 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 /home/runner/work/animation-studio-next/animation-studio-next/profiles/math-2d/.venv/bin/python -m manim render --renderer cairo --disable_caching -r 540,960 --fps 30 --media_dir /home/runner/work/_temp/astudio-probe-media -o r01-probe.mp4 /home/runner/work/animation-studio-next/animation-studio-next/profiles/math-2d/pilot.py Pilot"
+	User time (seconds): 0.94
+	System time (seconds): 0.15
+	Percent of CPU this job got: 104%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:01.05
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 282524
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 37
+	Minor (reclaiming a frame) page faults: 37496
+	Voluntary context switches: 2497
+	Involuntary context switches: 58
+	Swaps: 0
+	File system inputs: 4584
+	File system outputs: 1152
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
