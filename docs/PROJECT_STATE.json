@@ -1,9 +1,11 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "project": "Animation Studio Next",
   "date": "2026-12-11",
-  "status": "FOUNDATION_DOCUMENTATION",
-  "next_milestone": "N01",
+  "plan_version": "1.0",
+  "status": "DETAILED_PLAN_READY",
+  "next_milestone": "R01",
+  "next_task": "R01.01",
   "implementation_status": "NOT_STARTED",
   "approved_profiles": [],
   "paid_services_allowed": false,
@@ -13,6 +15,10 @@
   "rendered_videos": [],
   "milestones": {
     "N00": "COMPLETED",
+    "R01": "PENDING",
+    "R02": "PENDING",
+    "R03": "PENDING",
+    "R04": "PENDING",
     "N01": "PENDING",
     "N02": "PENDING",
     "N03": "PENDING",
@@ -23,6 +29,7 @@
     "N08": "PENDING",
     "N09": "PENDING"
   },
-  "note": "N00 is documentation and repository isolation only; no renderer, secret validation, or CI run.",
-  "role": "public-renderer"
+  "role": "public-renderer",
+  "task_registry": "docs/plan/TASKS.json",
+  "note": "Planning only. No implementation or runtime evidence. N00 completed; R01.01 next."
 }

@@ -1,15 +1,19 @@
-# Roadmap — Animation Studio Next
-Status definitions: PENDING, IN_PROGRESS, COMPLETED, BLOCKED. A completed milestone requires recorded evidence, not just code or a green workflow.
-| ID | Deliverable | Exit evidence |
-|---|---|---|
-| N00 | Independent public engine/private control repositories, shared contracts and plan | verified identity, visibility, committed documents |
-| N01 | CLI, bounded declarative scene schema, capability registry, resource preflight | unit tests and rejection of invalid inputs |
-| N02 | Original Manim CE/Cairo animated 15–20 s clip | actual moving scene, review frames, resource metrics, rights |
-| N03 | Automatically selected isolated dependency profiles | pinned locks, cold/warm measurements, failure handling |
-| N04 | Kokoro voice, precise timeline, readable captions | actual WAV, verified alignment and timing |
-| N05 | Private Gemini director and scene compiler | validated offline plans; one approved live request, no arbitrary code |
-| N06 | Original 60–80 s vertical video | technical checks, full human audiovisual review, rights |
-| N07 | Additional rendering/simulation adapters | real reference clip and measured budgets per adapter |
-| N08 | Portable autonomous local batch execution | Windows/Linux evidence, checkpoint resume, ten varied candidates |
-| N09 | Private YouTube publisher | explicit approval, private test upload, verified channel and idempotency |
-GitHub hosted runners are for permitted development/CI; production uses a permitted local/other runtime. No paid use, scheduling or publication until separately approved. Do not reopen or modify the previous project.
+# Roadmap v1.0 — Animation Studio Next
+Detailed public tasks: [IMPLEMENTATION_PLAN](plan/IMPLEMENTATION_PLAN.md), [TASKS.json](plan/TASKS.json), [DESIGN_CONTRACTS](plan/DESIGN_CONTRACTS.md), [ACCEPTANCE](plan/ACCEPTANCE.md), [ENGINE_PLAYBOOK](plan/ENGINE_PLAYBOOK.md). Research: [ANIMATION_ENGINE_RESEARCH](research/ANIMATION_ENGINE_RESEARCH.md). Private control plane owns N05, integrated N06 and N09.
+| Gate | Result |
+|---|---|
+| N00 | Foundation docs and isolation (completed) |
+| R01 | Baseline versions, licenses, minimal real probe |
+| R02 | Reference code and tiny motion experiments |
+| R03 | Shared versioned contract and capability map |
+| R04 | Approved measured pilot budget and acceptance |
+| N01 | CLI, strict validator, selector, checkpoints |
+| N02 | Original 15–20s real animated clip |
+| N03 | Automatic isolated environments, portability |
+| N04 | Actual voice/captions/timeline |
+| N05 | Private director, offline then one approved live call |
+| N06 | Full 60–80s integrated original video and review |
+| N07 | Measured capability expansion (optional candidates may defer) |
+| N08 | Ten varied private candidates, local batch and resume |
+| N09 | Private publisher and explicitly authorized scheduling |
+No paid services, scheduling or publishing without separate approval. N00 is only foundation. Next R01.01. No implementation or tests have run as a result of writing this plan. Production on local or permitted runtime; public CI synthetic software tests only.
