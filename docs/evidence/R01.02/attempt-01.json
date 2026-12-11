@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "task_id": "R01.02",
+  "scope": "FAILED_WORKFLOW_DEFINITION_NO_JOB_STARTED",
+  "run_id": 48885731953,
+  "head_sha": "31951d6836ca1ff6bb777033fb41b6146fcad646",
+  "conclusion": "failure",
+  "jobs": [],
+  "diagnosis": "Job-level env used runner.temp, not allowed per GitHub Actions contexts reference. Actual annotation endpoint inaccessible; diagnosis derived from inspected YAML and documented restriction.",
+  "reference": "https://docs.github.com/en/actions/reference/workflows-and-actions/contexts#context-availability",
+  "fix": "Move cache environment assignment to GITHUB_ENV in preflight step; quote never; run new commit only, not blind rerun.",
+  "status": "CORRECTION_PREPARED"
+}
