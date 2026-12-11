@@ -1,0 +1,155 @@
+{
+  "schema_version": 1,
+  "note": "Candidate catalog; no installed, approved or locked profile yet. Unapproved profiles are not runnable.",
+  "profiles": [
+    {
+      "id": "math-2d",
+      "packages": [
+        "manim",
+        "numpy"
+      ],
+      "system_dependencies": [
+        "Cairo",
+        "Pango",
+        "FFmpeg"
+      ],
+      "capabilities": [
+        "geometry",
+        "graphs",
+        "transforms",
+        "continuous_motion"
+      ],
+      "priority": "first",
+      "status": "candidate"
+    },
+    {
+      "id": "physics-2d",
+      "packages": [
+        "manim",
+        "numpy",
+        "scipy",
+        "pymunk"
+      ],
+      "capabilities": [
+        "rigid_body_simulation",
+        "collision"
+      ],
+      "priority": "later",
+      "status": "candidate"
+    },
+    {
+      "id": "math-symbolic",
+      "packages": [
+        "sympy",
+        "networkx",
+        "numpy"
+      ],
+      "capabilities": [
+        "symbolic_math",
+        "graphs"
+      ],
+      "priority": "later",
+      "status": "candidate"
+    },
+    {
+      "id": "vector-morph",
+      "packages": [
+        "morpholib"
+      ],
+      "capabilities": [
+        "vector_drawing",
+        "morphing"
+      ],
+      "priority": "research",
+      "status": "candidate"
+    },
+    {
+      "id": "vector-skia",
+      "packages": [
+        "skia-python"
+      ],
+      "capabilities": [
+        "custom_effects",
+        "vector_drawing"
+      ],
+      "priority": "research",
+      "status": "candidate"
+    },
+    {
+      "id": "scientific-3d",
+      "packages": [
+        "pyvista",
+        "vtk"
+      ],
+      "capabilities": [
+        "scientific_meshes",
+        "fields"
+      ],
+      "priority": "later",
+      "status": "candidate"
+    },
+    {
+      "id": "cinematic-3d",
+      "packages": [],
+      "system_dependencies": [
+        "Blender"
+      ],
+      "capabilities": [
+        "3d_animation",
+        "lighting"
+      ],
+      "priority": "research",
+      "status": "candidate"
+    },
+    {
+      "id": "interactive-3d",
+      "packages": [
+        "vpython"
+      ],
+      "capabilities": [
+        "interactive_simulation"
+      ],
+      "priority": "research",
+      "status": "candidate"
+    },
+    {
+      "id": "opengl-math",
+      "packages": [
+        "manimgl"
+      ],
+      "capabilities": [
+        "opengl_animation"
+      ],
+      "priority": "research",
+      "status": "candidate"
+    },
+    {
+      "id": "local-voice",
+      "packages": [
+        "kokoro",
+        "torch"
+      ],
+      "capabilities": [
+        "speech",
+        "word_timing"
+      ],
+      "priority": "after-prototype",
+      "status": "candidate"
+    },
+    {
+      "id": "assembly",
+      "packages": [],
+      "system_dependencies": [
+        "FFmpeg",
+        "ffprobe"
+      ],
+      "capabilities": [
+        "encode",
+        "mux",
+        "validate"
+      ],
+      "priority": "first",
+      "status": "candidate"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "project": "Animation Studio Next",
+  "date": "2026-12-11",
+  "status": "FOUNDATION_DOCUMENTATION",
+  "next_milestone": "N01",
+  "implementation_status": "NOT_STARTED",
+  "approved_profiles": [],
+  "paid_services_allowed": false,
+  "publication_allowed": false,
+  "automated_schedule_enabled": false,
+  "tests_executed": [],
+  "rendered_videos": [],
+  "milestones": {
+    "N00": "COMPLETED",
+    "N01": "PENDING",
+    "N02": "PENDING",
+    "N03": "PENDING",
+    "N04": "PENDING",
+    "N05": "PENDING",
+    "N06": "PENDING",
+    "N07": "PENDING",
+    "N08": "PENDING",
+    "N09": "PENDING"
+  },
+  "note": "N00 is documentation and repository isolation only; no renderer, secret validation, or CI run.",
+  "role": "public-renderer"
+}

@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+*.pem
+*token*.json
+*credentials*.json
+.venv*/
+__pycache__/
+.pytest_cache/
+.cache/
+work/
+runs/
+output/
+media/
+*.mp4
+*.wav
+*.zip
