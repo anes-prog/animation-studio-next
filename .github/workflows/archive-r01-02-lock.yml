@@ -32,8 +32,9 @@ jobs:
           python - "$RUNNER_TEMP/r01-evidence.zip" <<'PY'
           import hashlib, pathlib, zipfile, sys, tomllib
           z=zipfile.ZipFile(sys.argv[1])
-          if z.testzip() is not None or len(z.namelist()) != 25:
-              raise SystemExit("Corrupt or unexpected evidence archive")
+          expected=["disk-after.txt","ffmpeg.copyright.txt","cold-sync-time.txt","disk-before.txt","fonts-dejavu-core.copyright.txt","inventory.json","libcairo2-dev.copyright.txt","libpango1.0-dev.copyright.txt","lock.sha256","memory-before.txt","normalization.json","pip-check.txt","preflight.json","r01-probe-raw.mp4","r01-probe.mp4","render-bytes.txt","render-log.txt","render-time.txt","setup-bytes.txt","source-commit.txt","system-packages.tsv","unit-tests.txt","uv-version.txt","uv.lock","verification.json","warm-sync-time.txt"]
+          if z.testzip() is not None or sorted(z.namelist()) != sorted(expected):
+              raise SystemExit("Corrupt or unexpected evidence archive entries")
           lock=z.read("uv.lock")
           if hashlib.sha256(lock).hexdigest()!="768014becc4a9db7261d2192ada9687f1c8c192c183ac6955e733f92a1d3afc6":
               raise SystemExit("Wrong lock")

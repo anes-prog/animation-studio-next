@@ -1,0 +1,2 @@
+# Archive-only correction
+Run 48888725260 failed after matching ZIP SHA-256 because the archive check expected 25 entries. Actual downloaded bytes (97,064 bytes) contain 26 entries, CRC check returned None (no corrupt member), and uv.lock SHA-256 matches 768014becc4a9db7261d2192ada9687f1c8c192c183ac6955e733f92a1d3afc6. Replaced count check with exact 26-name manifest and retained digest/CRC/lock/source checks. No change to renderer, packages, or acceptance criteria. No new render. Archive workflow must finish before lock is declared durably committed.
