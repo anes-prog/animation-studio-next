@@ -1,0 +1,63 @@
+name: Archive R01.02 verified dependency lock (one-shot)
+on:
+  push:
+    branches: [dev/r01-02-manim-probe]
+    paths: ['.github/workflows/archive-r01-02-lock.yml']
+permissions: {}
+jobs:
+  archive:
+    if: github.repository == 'anes-prog/animation-studio-next' && github.ref == 'refs/heads/dev/r01-02-manim-probe'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: true
+      - name: Verify and preserve exact previous evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --location --max-time 60 \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H 'Accept: application/vnd.github+json' \
+            'https://api.github.com/repos/anes-prog/animation-studio-next/actions/artifacts/16575605547/zip' \
+            -o "$RUNNER_TEMP/r01-evidence.zip"
+          echo "dcf00764dd61977115ded75efe06d878f016c2df231068468d3916d50cb8f9af  $RUNNER_TEMP/r01-evidence.zip" | sha256sum --check
+          python - "$RUNNER_TEMP/r01-evidence.zip" <<'PY'
+          import hashlib, pathlib, zipfile, sys, tomllib
+          z=zipfile.ZipFile(sys.argv[1])
+          if z.testzip() is not None or len(z.namelist()) != 25:
+              raise SystemExit("Corrupt or unexpected evidence archive")
+          lock=z.read("uv.lock")
+          if hashlib.sha256(lock).hexdigest()!="768014becc4a9db7261d2192ada9687f1c8c192c183ac6955e733f92a1d3afc6":
+              raise SystemExit("Wrong lock")
+          packages=tomllib.loads(lock.decode())["package"]
+          assert len(packages)==37
+          for p in packages:
+              if p["source"].get("registry"):
+                  assert p["source"]["registry"]=="https://pypi.org/simple"
+                  records=p.get("wheels",[])+([p["sdist"]] if "sdist" in p else [])
+                  assert records and all(r["hash"].startswith("sha256:") for r in records)
+          dst=pathlib.Path("profiles/math-2d/uv.lock")
+          if dst.exists() and dst.read_bytes()!=lock:
+              raise SystemExit("Refuse overwrite different lock")
+          dst.write_bytes(lock)
+          dest=pathlib.Path("docs/evidence/R01.02/run-48887570636")
+          dest.mkdir(parents=True, exist_ok=True)
+          names=["inventory.json","normalization.json","verification.json","unit-tests.txt","system-packages.tsv","fonts-dejavu-core.copyright.txt","ffmpeg.copyright.txt","libcairo2-dev.copyright.txt","libpango1.0-dev.copyright.txt","cold-sync-time.txt","warm-sync-time.txt","render-time.txt","setup-bytes.txt","preflight.json","source-commit.txt","pip-check.txt","lock.sha256","uv-version.txt"]
+          for n in names:
+              p=dest/n
+              data=z.read(n)
+              if p.exists() and p.read_bytes()!=data:
+                  raise SystemExit("Refuse overwrite different evidence")
+              p.write_bytes(data)
+          PY
+          git add -- profiles/math-2d/uv.lock docs/evidence/R01.02/run-48887570636/
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Archive exact tested R01.02 lock and synthetic evidence'
+          git push origin HEAD:refs/heads/dev/r01-02-manim-probe
