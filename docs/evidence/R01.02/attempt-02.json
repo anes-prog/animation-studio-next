@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "task_id": "R01.02",
+  "scope": "ACTUAL_FAILED_RUN_PLUS_LOCAL_RECOVERY",
+  "run_id": 48885978221,
+  "job_id": 150339768684,
+  "head_sha": "c47bcd9ad2f71e58fd75cefd69f17f1c71e8cf36",
+  "conclusion": "failure",
+  "failed_step": "Real 60-frame isolated Manim render (verification subcommand)",
+  "error": "ValueError: sample_aspect_ratio: expected '1:1', got None",
+  "native_dependencies": "PASS",
+  "cold_sync": "PASS",
+  "warm_offline_sync": "PASS",
+  "installed_packages": 32,
+  "resolved_packages": 37,
+  "python": "3.12.16",
+  "manim": "0.22.1",
+  "numpy": "2.4.2",
+  "unit_tests": {
+    "passed": 4,
+    "seconds": 0.024
+  },
+  "artifact": {
+    "id": 16572983451,
+    "bytes": 85410,
+    "sha256": "4c2d2b7275aa8d3cd424d50af3bd3d6f37d1444c03b605c7017c6a12d18be5b5",
+    "locally_verified": true,
+    "zip_crc": "PASS",
+    "files": 22,
+    "expires_at": "2026-12-14T22:08:53Z"
+  },
+  "lock": {
+    "sha256": "768014becc4a9db7261d2192ada9687f1c8c192c183ac6955e733f92a1d3afc6",
+    "bytes": 59779,
+    "review": "PENDING",
+    "committed": false
+  },
+  "metrics": {
+    "cold_sync_sec": 9.59,
+    "warm_sync_sec": 0.04,
+    "render_wall_sec": 0.95,
+    "render_max_rss_kib": 282580,
+    "venv_reported_bytes": 399575886,
+    "cache_reported_bytes": 49889551,
+    "limitations": "GNU time maximum RSS not aggregate process tree; du may count hardlinks; snapshots not peak disk"
+  },
+  "local_recovery": {
+    "raw_sha256": "049be1b6cf52211a172c16ba3fd1062b0c2855feedac0c4548e7cf2dba86efa5",
+    "raw_sar": null,
+    "normalized_sha256": "f4dd6e93071af30bee00f4be40419df2e88c78d0c54255e7594a43e738562b6a",
+    "normalized_bytes": 14334,
+    "codec": "h264",
+    "pix_fmt": "yuv420p",
+    "width": 540,
+    "height": 960,
+    "fps": "30/1",
+    "frames": 60,
+    "duration_sec": 2,
+    "sar": "1:1",
+    "dar": "9:16",
+    "full_decode": "PASS",
+    "cfr_pts": "PASS",
+    "decoded_pixel_sha256_both": "2cde78f32c81e51e2f190e88c5dc0b19d3d4c61258289e387539268a165528a8",
+    "cyan_centroids_x_135px": [
+      25,
+      107.5
+    ],
+    "motion_delta_px": 82.5,
+    "method": "ffmpeg -c:v copy -bsf:v h264_metadata=sample_aspect_ratio=1/1 -aspect 9:16 -movflags +faststart; rawvideo decoded SHA comparison; exact PTS and motion checks",
+    "new_render": false
+  },
+  "license_review": "PENDING",
+  "windows": "NOT_RUN",
+  "ci_corrected_run": "PENDING",
+  "production_profile_approved": false
+}

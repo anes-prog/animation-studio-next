@@ -2,10 +2,10 @@
   "schema_version": 1,
   "id": "math-2d",
   "status": "candidate",
-  "python": "3.12.x",
+  "python": "3.12.16",
   "renderer": "cairo",
   "platforms": {
-    "linux_x86_64": "PROBE_PENDING",
+    "linux_x86_64": "INSTALL_AND_RAW_RENDER_PASS; NORMALIZED_ARTIFACT_LOCAL_PASS; CI_REGRESSION_PENDING",
     "windows_x86_64": "NOT_RUN"
   },
   "required_system": [
@@ -29,5 +29,6 @@
   },
   "production_allowed": false,
   "license_review": "PENDING",
-  "lock_status": "RESOLVE_ONCE_IN_DEVELOPMENT_RUN_THEN_REVIEW_AND_COMMIT"
+  "lock_status": "RECOVERED_EXACT_CANDIDATE_NOT_YET_COMMITTED",
+  "lock_sha256": "768014becc4a9db7261d2192ada9687f1c8c192c183ac6955e733f92a1d3afc6"
 }

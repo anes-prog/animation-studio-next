@@ -105,6 +105,65 @@ def check_motion(raw, width=135, height=240):
         raise ValueError("Insufficient intended horizontal motion")
     return centers
 
+def validate_normalization_input(streams):
+    if len(streams) != 1 or streams[0].get("codec_type") != "video":
+        raise ValueError("Expected one silent Manim video stream")
+    s = streams[0]
+    expected = {"width":540, "height":960, "codec_name":"h264",
+                "pix_fmt":"yuv420p", "r_frame_rate":"30/1",
+                "avg_frame_rate":"30/1", "nb_read_frames":"60"}
+    for key, value in expected.items():
+        if s.get(key) != value:
+            raise ValueError(f"Invalid raw Manim segment: {key}={s.get(key)!r}")
+    if s.get("sample_aspect_ratio") not in (None, "N/A", "0:1", "1:1"):
+        raise ValueError("Unexpected non-square raw pixel aspect")
+    if abs(float(s["duration"])-2)>0.001:
+        raise ValueError("Invalid raw Manim duration")
+    return s
+
+def pixel_hash(video):
+    # Hash decoded YUV420P bytes, not container or timestamps.
+    result = command("ffmpeg","-v","error","-xerror","-i",str(video),
+                     "-map","0:v:0","-pix_fmt","yuv420p",
+                     "-c:v","rawvideo","-f","hash","-hash","sha256","-")
+    value = result.decode().strip()
+    if not value.startswith("SHA256=") or len(value)!=71:
+        raise ValueError("Unexpected decoded pixel hash")
+    return value[7:]
+
+def normalize(raw, video, out):
+    raw, video = Path(raw), Path(video)
+    if raw.resolve() == video.resolve() or video.exists():
+        raise ValueError("Refuse to overwrite raw or existing output")
+    raw_streams = json.loads(command("ffprobe","-v","error","-count_frames",
+                                 "-show_streams","-of","json",str(raw)))["streams"]
+    source = validate_normalization_input(raw_streams)
+    before = pixel_hash(raw)
+    # H.264 VUI SAR + container DAR, no frame re-encoding.
+    temp = video.with_name(video.stem+".normalizing.mp4")
+    if temp.exists():
+        raise ValueError("Unexpected existing temporary output")
+    try:
+        command("ffmpeg","-v","error","-xerror","-n","-i",str(raw),"-map","0:v:0",
+                "-c:v","copy","-bsf:v","h264_metadata=sample_aspect_ratio=1/1",
+                "-aspect","9:16","-movflags","+faststart",str(temp))
+        after = pixel_hash(temp)
+        if before != after:
+            raise ValueError("Decoded pixels changed during metadata normalization")
+        normalized = json.loads(command("ffprobe","-v","error","-show_streams",
+                                      "-of","json",str(temp)))["streams"][0]
+        if normalized.get("sample_aspect_ratio")!="1:1" or normalized.get("display_aspect_ratio")!="9:16":
+            raise ValueError("Explicit square-pixel aspect missing after normalization")
+        temp.replace(video)
+        write(out,{"raw_sha256":sha(raw),"normalized_sha256":sha(video),
+                   "raw_sar":source.get("sample_aspect_ratio"),
+                   "normalized_sar":"1:1","normalized_dar":"9:16",
+                   "decoded_pixel_sha256":before,"pixel_identity":"PASS",
+                   "method":"H264 bitstream metadata + container aspect; stream copy"})
+    finally:
+        if temp.exists():
+            temp.unlink()
+
 def verify(video, out):
     v = json.loads(command("ffprobe","-v","error","-count_frames",
         "-show_streams","-show_format","-of","json",str(video)))
@@ -146,9 +205,11 @@ def main():
     q = sub.add_parser("preflight");q.add_argument("--out",required=True);q.add_argument("--minimum",type=int,default=4294967296)
     q = sub.add_parser("inventory");q.add_argument("--out",required=True);q.add_argument("--lock",required=True)
     q = sub.add_parser("verify");q.add_argument("--out",required=True);q.add_argument("--video",required=True)
+    q = sub.add_parser("normalize");q.add_argument("--raw",required=True);q.add_argument("--video",required=True);q.add_argument("--out",required=True)
     a = p.parse_args()
     if a.cmd == "preflight": preflight(a.out,a.minimum)
     elif a.cmd == "inventory": inventory(a.out,a.lock)
+    elif a.cmd == "normalize": normalize(a.raw,a.video,a.out)
     else: verify(a.video,a.out)
 
 if __name__ == "__main__":
