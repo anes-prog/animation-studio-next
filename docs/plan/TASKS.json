@@ -2,7 +2,7 @@
   "schema_version": 1,
   "role": "public-renderer",
   "plan_version": "1.0",
-  "next_task": "R01.02",
+  "next_task": "R02.02",
   "tasks": [
     {
       "id": "R01.01",
@@ -28,9 +28,10 @@
       "paths": "profiles/math-2d/; tools/probe_environment.py",
       "implementation": "Create minimal per-platform lock and system requirements, hash verification, setup dry-run; isolate environment. Install only on explicitly authorized local/CI development target within approved resources. Probe imports, ffmpeg/ffprobe, cairo, pango, font; record actual package versions and installed/temporary bytes. Record license of each required dependency and fonts.",
       "acceptance": "Cold setup and 2-second real render evidence on first target, lock and probe logs; unsupported platform remains pending; no claim all platforms pass.",
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "evidence": [
-        "docs/evidence/R01.02/README.md"
+        "docs/evidence/R01.02/report.json",
+        "profiles/math-2d/uv.lock"
       ]
     },
     {
@@ -43,8 +44,11 @@
       "paths": "docs/research/REFERENCE_PATTERNS.md",
       "implementation": "Read actual source at pinned revisions of Manim, examples and selected reference projects; record functions/files, design patterns, licensing, observed failure modes, links. Compare code-driven continuous motion vs templates vs unrestricted generation. Study communities and issue versions. No copied noncommercial scenes.",
       "acceptance": "At least 3 source-level examples and 3 relevant issue/limitations with versions or unknown; clean-room design decisions; distinguish verified from inferred.",
-      "status": "PENDING",
-      "evidence": []
+      "status": "COMPLETED",
+      "evidence": [
+        "docs/research/REFERENCE_PATTERNS.md",
+        "docs/evidence/R02.01/report.json"
+      ]
     },
     {
       "id": "R02.02",

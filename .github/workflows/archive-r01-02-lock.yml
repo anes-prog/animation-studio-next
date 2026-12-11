@@ -1,12 +1,10 @@
 name: Archive R01.02 verified dependency lock (one-shot)
 on:
-  push:
-    branches: [dev/r01-02-manim-probe]
-    paths: ['.github/workflows/archive-r01-02-lock.yml']
+  workflow_dispatch:
 permissions: {}
 jobs:
   archive:
-    if: github.repository == 'anes-prog/animation-studio-next' && github.ref == 'refs/heads/dev/r01-02-manim-probe'
+    if: ${{ false }} # historical one-shot completed; disabled
     runs-on: ubuntu-24.04
     timeout-minutes: 3
     permissions:

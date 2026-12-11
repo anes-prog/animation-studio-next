@@ -3,9 +3,9 @@
   "project": "Animation Studio Next",
   "date": "2026-12-11",
   "plan_version": "1.0",
-  "status": "R01_02_TECHNICAL_PASS_PENDING_LOCK_AND_LICENSE_CLOSURE",
-  "next_milestone": "R01",
-  "next_task": "R01.02",
+  "status": "BASELINE_LINUX_PROBE_AND_REFERENCE_REVIEW_COMPLETE",
+  "next_milestone": "R02",
+  "next_task": "R02.02",
   "implementation_status": "RESEARCH_AND_PREFLIGHT",
   "approved_profiles": [],
   "paid_services_allowed": false,
@@ -17,13 +17,29 @@
       "scope": "actual sandbox FFmpeg-only synthetic smoke",
       "result": "PASS",
       "evidence": "docs/evidence/R01.01/report.json"
+    },
+    {
+      "task": "R01.02",
+      "scope": "Linux actual Manim development probe",
+      "result": "PASS",
+      "run_id": 48887570636,
+      "evidence": "docs/evidence/R01.02/report.json"
     }
   ],
-  "rendered_videos": [],
+  "rendered_videos": [
+    {
+      "task": "R01.02",
+      "scope": "synthetic development probe",
+      "duration_seconds": 2,
+      "frames": 60,
+      "sha256": "b562ecdd3e3067fd19a30d206cd00dfeeae4f59e13b816a0b8aa670536ae7769",
+      "artifact_id": 16575605547
+    }
+  ],
   "milestones": {
     "N00": "COMPLETED",
-    "R01": "IN_PROGRESS",
-    "R02": "PENDING",
+    "R01": "COMPLETED",
+    "R02": "IN_PROGRESS",
     "R03": "PENDING",
     "R04": "PENDING",
     "N01": "PENDING",
@@ -38,5 +54,5 @@
   },
   "role": "public-renderer",
   "task_registry": "docs/plan/TASKS.json",
-  "note": "Run 48887570636 passed all steps, 9 tests; retrieved ZIP and independently verified hash, video and raw/normalized pixel identity. Archival only workflow preserves actual lock and evidence without reinstalling or rendering. License/build dependency review and Windows qualification remain pending. Do not mark R01.02 complete or merge yet."
+  "note": "R01.02 first Linux target and R02.01 source review completed on dev branch. Windows, full build reproducibility and commercial rights pending N03/A18; no approved production profile. Next R02.02 two real synthetic clips."
 }

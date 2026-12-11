@@ -1,16 +1,8 @@
 name: R01.02 Manim environment probe (development)
 on:
-  push:
-    branches: [dev/r01-02-manim-probe]
-    paths:
-      - '.github/workflows/r01-02-probe.yml'
-      - 'profiles/math-2d/**'
-      - 'tools/probe_environment.py'
-      - 'tools/test_probe_environment.py'
   workflow_dispatch:
 permissions:
   contents: read
-  actions: read
 concurrency:
   group: r01-02-development-probe
   cancel-in-progress: false
@@ -53,21 +45,10 @@ jobs:
             f="/usr/share/doc/$pkg/copyright"
             if test -f "$f"; then cp "$f" "evidence/$pkg.copyright.txt"; fi
           done
-      - name: Recover exact previous lock without resolving again
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Verify committed runtime lock
         shell: bash
         run: |
           set -euo pipefail
-          if ! test -f profiles/math-2d/uv.lock; then
-            curl --fail --silent --show-error --location --max-time 60 \
-              -H "Authorization: Bearer $GH_TOKEN" \
-              -H 'Accept: application/vnd.github+json' \
-              'https://api.github.com/repos/anes-prog/animation-studio-next/actions/artifacts/16572983451/zip' \
-              -o "$RUNNER_TEMP/astudio-original-evidence.zip"
-            echo "4c2d2b7275aa8d3cd424d50af3bd3d6f37d1444c03b605c7017c6a12d18be5b5  $RUNNER_TEMP/astudio-original-evidence.zip" | sha256sum --check
-            python -c 'import zipfile,sys,pathlib; z=zipfile.ZipFile(sys.argv[1]); assert z.testzip() is None; pathlib.Path(sys.argv[2]).write_bytes(z.read("uv.lock"))' "$RUNNER_TEMP/astudio-original-evidence.zip" profiles/math-2d/uv.lock
-          fi
           echo '768014becc4a9db7261d2192ada9687f1c8c192c183ac6955e733f92a1d3afc6  profiles/math-2d/uv.lock' | sha256sum --check
       - name: Cold sync recovered locked candidate
         shell: bash
