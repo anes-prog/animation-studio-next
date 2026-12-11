@@ -1,0 +1,43 @@
+{
+  "task_id": "R03.01",
+  "scope": "FIRST_TRANCHE_CANDIDATE_SCHEMA_AND_SEMANTIC_UNIT_TESTS",
+  "source_commit": "bc96752e6c870567405fc732b474b215c2f860ca",
+  "run_id": 48892559857,
+  "job_id": 150362636955,
+  "conclusion": "success",
+  "python": "3.12.16",
+  "test_dependency": "jsonschema==4.26.0",
+  "command": "python -m unittest discover -s tests/contracts -v",
+  "tests": {
+    "passed": 14,
+    "failed": 0,
+    "seconds": 0.094
+  },
+  "artifact": {
+    "id": 16577911635,
+    "sha256": "f974b057c118e1503563b08f3b434526c2772614dd8dda7d39ee5a5e027a5b86",
+    "bytes": 795
+  },
+  "checks": [
+    "six schemas meta-validated",
+    "orbit and morph fixtures",
+    "job fixture",
+    "duplicate keys",
+    "nonfinite JSON",
+    "unknown fields/operations/references",
+    "invalid interval/version/aspect",
+    "overlapping event writes",
+    "relation cycle",
+    "traversal path"
+  ],
+  "pending": [
+    "complete typed models and semantic validation for timeline/asset/result/error",
+    "typed curve expressions, combined graph and path safety checks",
+    "canonical normalization and defaults",
+    "cross-repo compatibility fixtures and release pin",
+    "runtime policy R04/N01"
+  ],
+  "status": "PASS_INITIAL_TESTS_R03_01_IN_PROGRESS",
+  "api_requests": 0,
+  "rendered_videos": 0
+}

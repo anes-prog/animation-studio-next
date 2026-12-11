@@ -3,7 +3,7 @@
   "project": "Animation Studio Next",
   "date": "2026-12-11",
   "plan_version": "1.0",
-  "status": "R03_01_CANDIDATE_SCHEMAS_AND_SEMANTIC_CHECKS",
+  "status": "R03_01_INITIAL_CONTRACT_TESTS_PASS",
   "next_milestone": "R03",
   "next_task": "R03.01",
   "implementation_status": "RESEARCH_AND_PREFLIGHT",
@@ -30,6 +30,13 @@
       "scope": "local exact verifier regression and 240 real archived frames",
       "result": "PASS",
       "evidence": "docs/evidence/R02.02/report.json"
+    },
+    {
+      "task": "R03.01",
+      "scope": "initial candidate schema tests",
+      "result": "PASS",
+      "run_id": 48892559857,
+      "evidence": "docs/evidence/R03.01/attempt-01.json"
     }
   ],
   "rendered_videos": [
@@ -74,5 +81,5 @@
   },
   "role": "public-renderer",
   "task_registry": "docs/plan/TASKS.json",
-  "note": "R03.01 first tranche: 6 draft schemas, 3 positive fixtures, strict parser/scene+job checks and 14 tests. CI pending; canonical normalization, additional semantic checks and cross-repo compatibility remain pending. Not frozen."
+  "note": "Initial six candidate schemas and semantic checks pass 14/14 actual CI tests. R03.01 remains in progress; pending contract completion and private compatibility. PR #3 draft, no merge."
 }

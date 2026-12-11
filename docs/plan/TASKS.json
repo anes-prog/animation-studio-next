@@ -79,7 +79,8 @@
       "acceptance": "Cross-repo contract fixtures and compatibility policy documented; no executable fields; reject malformed/unknown references.",
       "status": "IN_PROGRESS",
       "evidence": [
-        "docs/CONTRACTS.md"
+        "docs/CONTRACTS.md",
+        "docs/evidence/R03.01/attempt-01.json"
       ]
     },
     {
