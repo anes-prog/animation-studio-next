@@ -28,8 +28,10 @@
       "paths": "profiles/math-2d/; tools/probe_environment.py",
       "implementation": "Create minimal per-platform lock and system requirements, hash verification, setup dry-run; isolate environment. Install only on explicitly authorized local/CI development target within approved resources. Probe imports, ffmpeg/ffprobe, cairo, pango, font; record actual package versions and installed/temporary bytes. Record license of each required dependency and fonts.",
       "acceptance": "Cold setup and 2-second real render evidence on first target, lock and probe logs; unsupported platform remains pending; no claim all platforms pass.",
-      "status": "PENDING",
-      "evidence": []
+      "status": "IN_PROGRESS",
+      "evidence": [
+        "docs/evidence/R01.02/README.md"
+      ]
     },
     {
       "id": "R02.01",

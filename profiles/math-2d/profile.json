@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "id": "math-2d",
+  "status": "candidate",
+  "python": "3.12.x",
+  "renderer": "cairo",
+  "platforms": {
+    "linux_x86_64": "PROBE_PENDING",
+    "windows_x86_64": "NOT_RUN"
+  },
+  "required_system": [
+    "ffmpeg",
+    "ffprobe",
+    "pkg-config",
+    "cairo",
+    "pango",
+    "pangocairo",
+    "DejaVu Sans"
+  ],
+  "development_smoke": {
+    "width": 540,
+    "height": 960,
+    "fps": 30,
+    "duration_frames": 60,
+    "min_free_disk_bytes": 4294967296,
+    "job_timeout_minutes": 12,
+    "render_timeout_seconds": 90,
+    "threads": 1
+  },
+  "production_allowed": false,
+  "license_review": "PENDING",
+  "lock_status": "RESOLVE_ONCE_IN_DEVELOPMENT_RUN_THEN_REVIEW_AND_COMMIT"
+}
