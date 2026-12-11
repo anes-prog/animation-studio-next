@@ -42,25 +42,41 @@ def morph_oracle(frames):
     return {"area_ratio":ratio,"sampled":[stats[i] for i in SAMPLES],
             "distinct_area_values":len({s["area_px"] for s in stats})}
 
-def wave_oracle(frames):
+def native_curve_center(strip):
+    if len(strip)!=8*320*3:
+        raise ValueError("Invalid native-resolution stripe")
+    points=[]
+    for y in range(320):
+        for x in range(8):
+            i=(y*8+x)*3
+            r,g,b=strip[i:i+3]
+            if r<95 and g>140 and b>140:
+                points.append((x+364,y+320))
+    return center(points)
+
+def wave_oracle(frames,strips):
+    if len(frames)!=N or len(strips)!=N:
+        raise ValueError("Expected all 120 samples")
     stats=[]
-    for n,frame in enumerate(frames):
+    for n,(frame,strip) in enumerate(zip(frames,strips)):
         theta=2*math.pi*n/N
         m=center(mask(frame,"gold",xlo=59,xhi=76))
-        # Pixel centers at x=67, y=119.5; 15 pixels per logical unit.
         expected_marker=119.5+21*math.sin(theta)
-        curve=center(mask(frame,"cyan",xlo=91,xhi=93))
-        x=(curve[0]+0.5-W/2)/15
-        expected_curve=119.5-21*math.sin(math.pi*x/3.3-theta)
+        curve=native_curve_center(strip)
+        x=(curve[0]+0.5-270)/60
+        expected_curve=479.5-84*math.sin(math.pi*x/3.3-theta)
+        # Native curve tolerance is 3.5 native pixels, tighter than old
+        # 3.5 quarter-resolution pixels. Marker stays at quarter resolution.
         if abs(m[0]-67)>2 or abs(m[1]-expected_marker)>3.5 or abs(curve[1]-expected_curve)>3.5:
-            raise ValueError(f"Wave mismatch frame {n}: marker {m}, curve {curve}, expected y {expected_marker},{expected_curve}")
-        stats.append({"frame":n,"marker":m,"curve":curve,"expected_marker_y":expected_marker,
-                      "expected_curve_y":expected_curve})
+            raise ValueError(f"Wave mismatch frame {n}: marker {m}, native curve {curve}, expected y {expected_marker},{expected_curve}")
+        stats.append({"frame":n,"marker":m,"native_curve":curve,"expected_marker_y":expected_marker,
+                      "expected_native_curve_y":expected_curve})
     if max(s["marker"][1] for s in stats)-min(s["marker"][1] for s in stats)<35:
         raise ValueError("Marker did not move through wave amplitude")
     return {"sampled":[stats[i] for i in SAMPLES],
-            "max_marker_error_px":max(abs(s["marker"][1]-s["expected_marker_y"]) for s in stats),
-            "max_curve_error_px":max(abs(s["curve"][1]-s["expected_curve_y"]) for s in stats)}
+            "max_marker_error_135px":max(abs(s["marker"][1]-s["expected_marker_y"]) for s in stats),
+            "max_curve_error_native_px":max(abs(s["native_curve"][1]-s["expected_native_curve_y"]) for s in stats),
+            "native_curve_stripe":[364,320,8,320]}
 
 def stream(path, normalized=False):
     v=json.loads(command("ffprobe","-v","error","-count_frames","-show_streams","-of","json",str(path)))["streams"]
@@ -110,7 +126,18 @@ def run(raw, output, kind):
         if len(pixels)!=N*size:
             raise ValueError("Decoded sample count mismatch")
         frames=[pixels[i*size:(i+1)*size] for i in range(N)]
-        motion=(morph_oracle if kind=="morph" else wave_oracle)(frames)
+        if kind=="morph":
+            motion=morph_oracle(frames)
+        else:
+            # Inspect a narrow RGB stripe at original resolution; downsampling
+            # thin colored strokes can erase them during chroma resampling.
+            stripes=command("ffmpeg","-v","error","-i",str(temp),"-vf",
+                            "format=rgb24,crop=8:320:364:320","-fps_mode","passthrough",
+                            "-pix_fmt","rgb24","-f","rawvideo","-")
+            stripe_size=8*320*3
+            if len(stripes)!=N*stripe_size:
+                raise ValueError("Native stripe sample count mismatch")
+            motion=wave_oracle(frames,[stripes[i*stripe_size:(i+1)*stripe_size] for i in range(N)])
         temp.replace(video)
         expr="+".join("eq(n\\,"+str(i)+")" for i in SAMPLES)
         command("ffmpeg","-v","error","-n","-i",str(video),"-vf",

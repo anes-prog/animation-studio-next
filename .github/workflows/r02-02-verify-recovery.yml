@@ -1,0 +1,64 @@
+name: R02.02 verify archived studies only
+on:
+  push:
+    branches: [dev/r02-02-motion-experiments]
+    paths: ['.github/workflows/r02-02-verify-recovery.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    if: github.repository == 'anes-prog/animation-studio-next' && github.ref == 'refs/heads/dev/r02-02-motion-experiments'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Recover verified original clips, no rendering
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          command -v ffmpeg
+          command -v ffprobe
+          curl --fail --silent --show-error --location --max-time 60 \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H 'Accept: application/vnd.github+json' \
+            'https://api.github.com/repos/anes-prog/animation-studio-next/actions/artifacts/16575677789/zip' \
+            -o "$RUNNER_TEMP/r02-original.zip"
+          echo "d92fef22e92660f1db7320d1d7a85193a37694d38b3011297c48bdaf59c335b5  $RUNNER_TEMP/r02-original.zip" | sha256sum --check
+          python - "$RUNNER_TEMP/r02-original.zip" <<'PY'
+          import hashlib, pathlib, sys, zipfile
+          z=zipfile.ZipFile(sys.argv[1])
+          if z.testzip() is not None:
+              raise SystemExit("Corrupt archive")
+          hashes={"morph-raw.mp4":"f9494c4d700d4f29ec8fe1fd007e20f1c1d0a6f0597e227f45468565e5b0bd3d","wave-raw.mp4":"dea5a204ad8b1f498e142d6413873bdb64962150007fced4df3afab81f41577f"}
+          for n,h in hashes.items():
+              data=z.read(n)
+              if hashlib.sha256(data).hexdigest()!=h:
+                  raise SystemExit("Wrong raw video: "+n)
+              pathlib.Path("evidence",n).write_bytes(data)
+          for n in ("inventory.json","cold-sync-time.txt","warm-sync-time.txt","setup-bytes.txt","morph-render-time.txt","wave-render-time.txt","source-commit.txt"):
+              pathlib.Path("evidence","original-"+n).write_bytes(z.read(n))
+          PY
+      - name: Test corrected native-pixel oracle
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m unittest discover -s tools -p test_motion_study.py -v 2>&1 | tee evidence/motion-unit-tests.txt
+          python -m unittest discover -s tools -p test_probe_environment.py -v 2>&1 | tee evidence/probe-unit-tests.txt
+          for kind in morph wave; do
+            python tools/verify_motion_study.py --raw "evidence/$kind-raw.mp4" --out evidence --kind "$kind"
+          done
+          cp examples/research/r02_02/spec.json evidence/study-spec.json
+          git rev-parse HEAD > evidence/verifier-commit.txt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r02-02-recovered-verified-studies
+          path: evidence/
+          retention-days: 7
+          if-no-files-found: error

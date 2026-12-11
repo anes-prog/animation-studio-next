@@ -1,8 +1,5 @@
 name: R02.02 original motion studies (development)
 on:
-  push:
-    branches: [dev/r02-02-motion-experiments]
-    paths: ['.github/workflows/r02-02-motion.yml', 'examples/research/r02_02/**', 'tools/verify_motion_study.py', 'tools/test_motion_study.py']
   workflow_dispatch:
 permissions:
   contents: read

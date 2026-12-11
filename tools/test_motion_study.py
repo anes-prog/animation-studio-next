@@ -1,7 +1,7 @@
 """Numeric oracle tests independent of Manim. Not an actual render."""
 import math
 import unittest
-from verify_motion_study import W,H,N,morph_oracle,wave_oracle
+from verify_motion_study import W,H,N,morph_oracle,wave_oracle,native_curve_center
 
 def sample(morph=False,n=0):
     frame=bytearray(W*H*3)
@@ -23,14 +23,32 @@ def sample(morph=False,n=0):
                 frame[i:i+3]=bytes((255,202,85) if gold else (0,229,255))
     return bytes(frame)
 
+def stripe(n):
+    result=bytearray(8*320*3)
+    theta=2*math.pi*n/N
+    for x in range(8):
+        world=(x+364+0.5-270)/60
+        yy=479.5-84*math.sin(math.pi*world/3.3-theta)
+        for y in range(320):
+            if abs(y+320-yy)<2:
+                i=(y*8+x)*3
+                result[i:i+3]=bytes((0,229,255))
+    return bytes(result)
+
 class OracleTests(unittest.TestCase):
     def test_morph(self):
         self.assertGreater(morph_oracle([sample(True,n) for n in range(N)])["distinct_area_values"],15)
     def test_frozen_morph(self):
         with self.assertRaises(ValueError): morph_oracle([sample(True,0)]*N)
     def test_wave(self):
-        self.assertLess(wave_oracle([sample(False,n) for n in range(N)])["max_marker_error_px"],3.5)
+        self.assertLess(wave_oracle([sample(False,n) for n in range(N)],[stripe(n) for n in range(N)])["max_marker_error_135px"],3.5)
     def test_frozen_wave(self):
-        with self.assertRaises(ValueError): wave_oracle([sample(False,0)]*N)
+        with self.assertRaises(ValueError): wave_oracle([sample(False,0)]*N,[stripe(0)]*N)
+
+    def test_native_curve_missing_rejected(self):
+        with self.assertRaises(ValueError): native_curve_center(bytes(8*320*3))
+    def test_native_curve_frozen_rejected(self):
+        with self.assertRaises(ValueError):
+            wave_oracle([sample(False,n) for n in range(N)],[stripe(0)]*N)
 
 if __name__=="__main__": unittest.main()
