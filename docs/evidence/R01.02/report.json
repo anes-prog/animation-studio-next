@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "task_id": "R01.02",
+  "scope": "FIRST_TARGET_LINUX_DEVELOPMENT_PROBE_ONLY",
+  "result": "PASS_FIRST_TARGET_PROBE",
+  "source_commit": "0b08403337b28714a4c109d64341f2568bf35d52",
+  "run_id": 48887570636,
+  "archive_run_id": 48889093083,
+  "archive_commit": "38dfa8c5a21b70a2217125144be41807461fdaa0",
+  "lock": {
+    "path": "profiles/math-2d/uv.lock",
+    "git_blob": "8165d338c8707c2b88ddabb21ab0386a5e25ff1c",
+    "sha256": "768014becc4a9db7261d2192ada9687f1c8c192c183ac6955e733f92a1d3afc6",
+    "bytes": 59779,
+    "entries": 37
+  },
+  "evidence": [
+    "docs/evidence/R01.02/attempt-03.json",
+    "docs/evidence/R01.02/run-48887570636/verification.json",
+    "docs/evidence/R01.02/BUILD_AND_LICENSE_REVIEW.md"
+  ],
+  "checks": {
+    "cold_setup": "PASS",
+    "warm_offline_sync": "PASS",
+    "actual_60_frame_manim": "PASS",
+    "runtime_lock_archived": "PASS",
+    "hash_and_crc": "PASS",
+    "development_license_inventory": "REVIEWED_WITH_LIMITATIONS",
+    "windows": "NOT_RUN",
+    "isolated_build_dependency_pins": "PENDING_N03",
+    "production_profile_approved": false,
+    "commercial_clearance": false
+  },
+  "notes": "R01.02 completion limited to acceptance evidence for first development target. Production reproducibility and rights explicitly pending N03, A18. No new render or external AI requests."
+}

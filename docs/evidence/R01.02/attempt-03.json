@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "task_id": "R01.02",
+  "scope": "ACTUAL_LINUX_DEVELOPMENT_PROBE_AND_INDEPENDENT_ARTIFACT_CHECK",
+  "date": "2026-12-11",
+  "source_commit": "0b08403337b28714a4c109d64341f2568bf35d52",
+  "run_id": 48887570636,
+  "job_id": 150345313870,
+  "conclusion": "success",
+  "tests": {
+    "passed": 9,
+    "failed": 0,
+    "seconds": 0.02
+  },
+  "artifact": {
+    "id": 16575605547,
+    "size": 97064,
+    "sha256": "dcf00764dd61977115ded75efe06d878f016c2df231068468d3916d50cb8f9af",
+    "local_sha256_match": true,
+    "zip_crc": "PASS",
+    "files": 26
+  },
+  "video": {
+    "sha256": "b562ecdd3e3067fd19a30d206cd00dfeeae4f59e13b816a0b8aa670536ae7769",
+    "raw_sha256": "049be1b6cf52211a172c16ba3fd1062b0c2855feedac0c4548e7cf2dba86efa5",
+    "decoded_pixels_both_sha256": "2cde78f32c81e51e2f190e88c5dc0b19d3d4c61258289e387539268a165528a8",
+    "local_pixel_hash_match": true,
+    "width": 540,
+    "height": 960,
+    "sar": "1:1",
+    "dar": "9:16",
+    "fps": "30/1",
+    "frames": 60,
+    "duration": 2,
+    "codec": "h264",
+    "pix_fmt": "yuv420p",
+    "target_motion": "PASS",
+    "target_cfr": "PASS",
+    "target_decode": "PASS",
+    "cyan_centroid_x": [
+      25,
+      107.5
+    ]
+  },
+  "lock": {
+    "sha256": "768014becc4a9db7261d2192ada9687f1c8c192c183ac6955e733f92a1d3afc6",
+    "bytes": 59779,
+    "packages": 37,
+    "all_registry_artifact_hashes_present": true,
+    "registry": "https://pypi.org/simple",
+    "installed_packages": 32,
+    "source_builds": [
+      "srt",
+      "pycairo",
+      "manimpango"
+    ],
+    "build_dependency_pin_review": "PENDING",
+    "system_dependency_pin_review": "PENDING"
+  },
+  "environment": {
+    "os": "Ubuntu 24.04",
+    "python": "3.12.16",
+    "manim": "0.22.1",
+    "numpy": "2.4.2",
+    "cairo": "1.18.0",
+    "pango": "1.52.1"
+  },
+  "metrics": {
+    "cold_sync_sec": 7.8,
+    "warm_offline_sync_sec": 0.04,
+    "render_wall_sec": 1.05,
+    "render_max_rss_kib": 282524,
+    "venv_reported_bytes": 399575886,
+    "cache_reported_bytes": 38062764,
+    "limitations": "GNU time max RSS is not aggregate process tree; du snapshots not peak disk or unique allocated storage."
+  },
+  "license_review": {
+    "status": "PARTIAL_METADATA_REVIEW",
+    "missing_or_incomplete": [
+      "pyglet metadata license missing (notice hash present)",
+      "pycairo metadata LGPL-2.1-only OR MPL-1.1, no installed notice collected",
+      "PyAV bundled FFmpeg and other native libraries require separate notices",
+      "source-build dependencies and system package versions/rights need closure"
+    ],
+    "font": "DejaVu Sans; archived Bitstream Vera notice, hash ae7b7855e115a5966d8b1b3f80f254ccc117ec86f9965e202ee2940453837280"
+  },
+  "scope_limits": [
+    "Windows NOT_RUN",
+    "not production approved",
+    "no human full production rights approval",
+    "no new Gemini calls"
+  ],
+  "status": "TECHNICAL_PASS_PENDING_DURABLE_LOCK_AND_LICENSE_REVIEW",
+  "archive_attempt": {
+    "run_id": 48888725260,
+    "conclusion": "failure",
+    "cause": "Archive SHA passed; incorrect hard-coded entry count 25 vs actual 26. Local ZIP CRC passes. Fixed with exact entry whitelist; no new install/render."
+  }
+}

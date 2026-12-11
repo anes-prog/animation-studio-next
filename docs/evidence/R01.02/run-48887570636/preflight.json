@@ -1,0 +1,8 @@
+{
+  "arch": "x86_64",
+  "cpus": 4,
+  "free_disk_bytes": 90994634752,
+  "min_free_disk_bytes": 4294967296,
+  "platform": "Linux",
+  "python": "3.12.16 (main, Oct 26 2026, 02:50:49) [GCC 13.3.0]"
+}

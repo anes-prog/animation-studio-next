@@ -1,0 +1,14 @@
+test_missing_sar_is_normalizable (test_probe_environment.AspectTests.test_missing_sar_is_normalizable) ... ok
+test_non_square_sar_rejected (test_probe_environment.AspectTests.test_non_square_sar_rejected) ... ok
+test_square_sar_is_normalizable (test_probe_environment.AspectTests.test_square_sar_is_normalizable) ... ok
+test_wrong_frame_count_rejected (test_probe_environment.AspectTests.test_wrong_frame_count_rejected) ... ok
+test_wrong_size_rejected (test_probe_environment.AspectTests.test_wrong_size_rejected) ... ok
+test_expected_translation (test_probe_environment.MotionTests.test_expected_translation) ... ok
+test_missing_target_rejected (test_probe_environment.MotionTests.test_missing_target_rejected) ... ok
+test_static_rejected (test_probe_environment.MotionTests.test_static_rejected) ... ok
+test_wrong_length (test_probe_environment.MotionTests.test_wrong_length) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.020s
+
+OK

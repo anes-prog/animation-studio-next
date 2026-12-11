@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "task_id": "R02.01",
+  "scope": "SOURCE_REVIEW_ONLY",
+  "result": "PASS_SOURCE_RESEARCH",
+  "source_revisions": [
+    {
+      "repo": "ManimCommunity/manim",
+      "sha": "16ea443e2a5f1d79db0a721161411ce916d6e733",
+      "files": 7
+    },
+    {
+      "repo": "3b1b/manim",
+      "sha": "fafa083a4fb274bba9cabde0b6e2f50ba6da0622",
+      "files": 1
+    },
+    {
+      "repo": "elliotwaite/pycairo-animations",
+      "sha": "280648433c402af784da086c2caae5e4deb88453",
+      "files": 3
+    }
+  ],
+  "issues": [
+    5034,
+    4865,
+    4932,
+    5073
+  ],
+  "patterns": 6,
+  "reference": "docs/research/REFERENCE_PATTERNS.md",
+  "limits": [
+    "Issue reproductions not run",
+    "ManimGL license path returned 404; not adopted",
+    "No new render/installation or production profile approval"
+  ],
+  "api_requests": 0
+}

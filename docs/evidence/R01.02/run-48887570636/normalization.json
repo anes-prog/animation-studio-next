@@ -1,0 +1,10 @@
+{
+  "decoded_pixel_sha256": "2cde78f32c81e51e2f190e88c5dc0b19d3d4c61258289e387539268a165528a8",
+  "method": "H264 bitstream metadata + container aspect; stream copy",
+  "normalized_dar": "9:16",
+  "normalized_sar": "1:1",
+  "normalized_sha256": "b562ecdd3e3067fd19a30d206cd00dfeeae4f59e13b816a0b8aa670536ae7769",
+  "pixel_identity": "PASS",
+  "raw_sar": null,
+  "raw_sha256": "049be1b6cf52211a172c16ba3fd1062b0c2855feedac0c4548e7cf2dba86efa5"
+}
