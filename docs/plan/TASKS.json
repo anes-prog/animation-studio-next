@@ -61,8 +61,10 @@
       "paths": "examples/research/; docs/evidence/",
       "implementation": "Create original 2–5s geometry transformation and continuous graph change; use existing shape/update APIs. Record scene spec, actual mp4, contact sheet, environment, cold/warm metrics and full review. Keep code disposable until contract stable.",
       "acceptance": "Actual moving clips, not static slides; inspect frame sequence; no API; write lessons and resource limitations.",
-      "status": "PENDING",
-      "evidence": []
+      "status": "IN_PROGRESS",
+      "evidence": [
+        "docs/evidence/R02.02/README.md"
+      ]
     },
     {
       "id": "R03.01",
