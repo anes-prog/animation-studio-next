@@ -1,0 +1,97 @@
+{
+  "schema_version": "1.0",
+  "job_id": "example",
+  "mode": "fixture",
+  "project_id": "demo",
+  "seed": 42,
+  "video": {
+    "width": 540,
+    "height": 960,
+    "fps_num": 30,
+    "fps_den": 1,
+    "sample_rate": 48000,
+    "channels": 1
+  },
+  "locale": "en-US",
+  "budget_id": "pilot",
+  "renderer_commit": "0000000000000000000000000000000000000000",
+  "scenes": [
+    {
+      "schema_version": "1.0",
+      "scene_id": "orbit_demo",
+      "duration_frames": 450,
+      "visual_goal": "One schematic orbit",
+      "claim_ids": [],
+      "style_id": "demo",
+      "objects": [
+        {
+          "id": "center",
+          "type": "circle",
+          "position": [
+            0,
+            0
+          ],
+          "radius": 0.5
+        },
+        {
+          "id": "planet",
+          "type": "circle",
+          "position": [
+            2.5,
+            0
+          ],
+          "radius": 0.15
+        }
+      ],
+      "variables": [
+        {
+          "id": "theta",
+          "initial": 0,
+          "min": 0,
+          "max": 6.283185307179586
+        }
+      ],
+      "relations": [
+        {
+          "type": "orbit",
+          "child": "planet",
+          "center": "center",
+          "angle_var": "theta",
+          "radius": 2.5
+        }
+      ],
+      "events": [
+        {
+          "id": "turn",
+          "op": "animate_variable",
+          "target_id": "theta",
+          "start_frame": 0,
+          "end_frame": 450,
+          "params": {
+            "from": 0,
+            "to": 6.283185307179586
+          },
+          "easing": "linear"
+        }
+      ],
+      "camera": {
+        "type": "fixed"
+      },
+      "expected_motion": [
+        {
+          "object_id": "planet",
+          "start_frame": 0,
+          "end_frame": 450,
+          "kind": "orbit"
+        }
+      ],
+      "required_capabilities": [
+        "geometry",
+        "continuous_motion"
+      ]
+    }
+  ],
+  "asset_manifest": [],
+  "rights_manifest_ref": null,
+  "silent_fixture": true
+}

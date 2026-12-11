@@ -77,8 +77,10 @@
       "paths": "schemas/; docs/CONTRACTS.md; examples/contracts/",
       "implementation": "Implement JSON Schemas and typed models from DESIGN_CONTRACTS; pin schema versions; positive/negative fixtures. Define stable object IDs, units, half-open frame spans, capabilities, asset IDs, budgets, engine IO and error envelopes. Publish exact contract revision for private orchestrator.",
       "acceptance": "Cross-repo contract fixtures and compatibility policy documented; no executable fields; reject malformed/unknown references.",
-      "status": "PENDING",
-      "evidence": []
+      "status": "IN_PROGRESS",
+      "evidence": [
+        "docs/CONTRACTS.md"
+      ]
     },
     {
       "id": "R03.02",

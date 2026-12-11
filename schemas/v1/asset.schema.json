@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.animation-studio.invalid/v1/asset.schema.json",
+  "title": "Animation Studio asset 1.0",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "asset_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+    },
+    "relative_path": {
+      "type": "string",
+      "maxLength": 240,
+      "pattern": "^[a-zA-Z0-9_-][a-zA-Z0-9_.-]*(/[a-zA-Z0-9_-][a-zA-Z0-9_.-]*)*$"
+    },
+    "media_type": {
+      "enum": [
+        "image/png",
+        "image/svg+xml",
+        "image/jpeg",
+        "audio/wav",
+        "font/ttf",
+        "font/otf",
+        "application/json"
+      ]
+    },
+    "byte_count": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000000000
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500
+    },
+    "license_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "license_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500
+    },
+    "creator": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "allowed_use": {
+      "enum": [
+        "development",
+        "commercial",
+        "unknown"
+      ]
+    },
+    "review_status": {
+      "enum": [
+        "pending",
+        "approved",
+        "rejected"
+      ]
+    },
+    "approval_evidence_id": {
+      "oneOf": [
+        {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "asset_id",
+    "relative_path",
+    "media_type",
+    "byte_count",
+    "sha256",
+    "source",
+    "license_id",
+    "license_ref",
+    "creator",
+    "allowed_use",
+    "review_status",
+    "approval_evidence_id"
+  ],
+  "additionalProperties": false
+}

@@ -3,7 +3,7 @@
   "project": "Animation Studio Next",
   "date": "2026-12-11",
   "plan_version": "1.0",
-  "status": "R02_DEVELOPMENT_STUDIES_COMPLETE",
+  "status": "R03_01_CANDIDATE_SCHEMAS_AND_SEMANTIC_CHECKS",
   "next_milestone": "R03",
   "next_task": "R03.01",
   "implementation_status": "RESEARCH_AND_PREFLIGHT",
@@ -74,5 +74,5 @@
   },
   "role": "public-renderer",
   "task_registry": "docs/plan/TASKS.json",
-  "note": "R02 research acceptance: real Linux renders, local matching-source regression and sampled visual review; recovery CI failed before verification due to missing executable. Human playback and production approval remain pending. Next R03.01."
+  "note": "R03.01 first tranche: 6 draft schemas, 3 positive fixtures, strict parser/scene+job checks and 14 tests. CI pending; canonical normalization, additional semantic checks and cross-repo compatibility remain pending. Not frozen."
 }
