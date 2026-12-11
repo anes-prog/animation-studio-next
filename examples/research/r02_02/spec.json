@@ -1,0 +1,46 @@
+{
+  "scope": "synthetic R02.02 source study, not final scene protocol",
+  "fps": 30,
+  "width": 540,
+  "height": 960,
+  "logical_frame": [
+    9,
+    16
+  ],
+  "duration_frames": 120,
+  "experiments": [
+    {
+      "id": "morph",
+      "class": "MorphStudy",
+      "purpose": "source identity and continuous geometry morph",
+      "operation": "Transform",
+      "start": {
+        "shape": "square",
+        "side": 3
+      },
+      "end": {
+        "shape": "circle",
+        "radius": 1.5
+      },
+      "oracle": "center remains fixed, corner occupancy falls, filled-area ratio approaches pi/4, multiple distinct intermediate frames",
+      "color": "#00E5FF"
+    },
+    {
+      "id": "wave",
+      "class": "WaveStudy",
+      "purpose": "typed variable drives curve and marker",
+      "operation": "ValueTracker + object-owned updaters",
+      "formula": "y=1.4*sin(pi*x/3.3-2*pi*n/120)",
+      "x_domain": [
+        -3.3,
+        3.3
+      ],
+      "samples": 181,
+      "oracle": "marker y at x=0 follows -1.4*sin(2*pi*n/120); curve y near x=1.65 follows same function; all frame PTS exact",
+      "colors": {
+        "curve": "#00E5FF",
+        "marker": "#FFCA55"
+      }
+    }
+  ]
+}
