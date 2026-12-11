@@ -2,7 +2,7 @@
   "schema_version": 1,
   "role": "public-renderer",
   "plan_version": "1.0",
-  "next_task": "R02.02",
+  "next_task": "R03.01",
   "tasks": [
     {
       "id": "R01.01",
@@ -61,9 +61,10 @@
       "paths": "examples/research/; docs/evidence/",
       "implementation": "Create original 2–5s geometry transformation and continuous graph change; use existing shape/update APIs. Record scene spec, actual mp4, contact sheet, environment, cold/warm metrics and full review. Keep code disposable until contract stable.",
       "acceptance": "Actual moving clips, not static slides; inspect frame sequence; no API; write lessons and resource limitations.",
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "evidence": [
-        "docs/evidence/R02.02/README.md"
+        "docs/evidence/R02.02/report.json",
+        "docs/evidence/R02.02/attempt-01.json"
       ]
     },
     {

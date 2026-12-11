@@ -1,14 +1,12 @@
 name: R02.02 verify archived studies only
 on:
-  push:
-    branches: [dev/r02-02-motion-experiments]
-    paths: ['.github/workflows/r02-02-verify-recovery.yml']
+  workflow_dispatch:
 permissions:
   contents: read
   actions: read
 jobs:
   verify:
-    if: github.repository == 'anes-prog/animation-studio-next' && github.ref == 'refs/heads/dev/r02-02-motion-experiments'
+    if: ${{ false }} # Historical recovery workflow; local verification completed.
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:

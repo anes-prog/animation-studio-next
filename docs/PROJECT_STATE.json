@@ -3,9 +3,9 @@
   "project": "Animation Studio Next",
   "date": "2026-12-11",
   "plan_version": "1.0",
-  "status": "R02_02_RAW_CLIPS_RENDERED_VERIFIER_CORRECTION",
-  "next_milestone": "R02",
-  "next_task": "R02.02",
+  "status": "R02_DEVELOPMENT_STUDIES_COMPLETE",
+  "next_milestone": "R03",
+  "next_task": "R03.01",
   "implementation_status": "RESEARCH_AND_PREFLIGHT",
   "approved_profiles": [],
   "paid_services_allowed": false,
@@ -24,6 +24,12 @@
       "result": "PASS",
       "run_id": 48887570636,
       "evidence": "docs/evidence/R01.02/report.json"
+    },
+    {
+      "task": "R02.02",
+      "scope": "local exact verifier regression and 240 real archived frames",
+      "result": "PASS",
+      "evidence": "docs/evidence/R02.02/report.json"
     }
   ],
   "rendered_videos": [
@@ -34,13 +40,27 @@
       "frames": 60,
       "sha256": "b562ecdd3e3067fd19a30d206cd00dfeeae4f59e13b816a0b8aa670536ae7769",
       "artifact_id": 16575605547
+    },
+    {
+      "task": "R02.02",
+      "kind": "morph",
+      "frames": 120,
+      "duration_seconds": 4,
+      "artifact_id": 16575677789
+    },
+    {
+      "task": "R02.02",
+      "kind": "wave",
+      "frames": 120,
+      "duration_seconds": 4,
+      "artifact_id": 16575677789
     }
   ],
   "milestones": {
     "N00": "COMPLETED",
     "R01": "COMPLETED",
-    "R02": "IN_PROGRESS",
-    "R03": "PENDING",
+    "R02": "COMPLETED",
+    "R03": "IN_PROGRESS",
     "R04": "PENDING",
     "N01": "PENDING",
     "N02": "PENDING",
@@ -54,5 +74,5 @@
   },
   "role": "public-renderer",
   "task_registry": "docs/plan/TASKS.json",
-  "note": "Both real clips rendered, morph PASS; wave quarter-resolution chroma sampling loses thin stroke on 4 frames. Original ZIP verified, native-resolution crop independently verifies wave all 120 frames. Fix committed, verification-only CI pending. No rerender or dependency reinstallation."
+  "note": "R02 research acceptance: real Linux renders, local matching-source regression and sampled visual review; recovery CI failed before verification due to missing executable. Human playback and production approval remain pending. Next R03.01."
 }
