@@ -1,0 +1,1273 @@
+{
+  "schema_version": 1,
+  "task_id": "N04.01",
+  "result": "PASS_ONNX_CANDIDATE_PENDING_COMMITTED_LOCK_AND_LISTENING",
+  "source_commit": "ad53e9e1ec53beb47d2c2767a22550497725250d",
+  "workflow_run": 48987283396,
+  "workflow_job": 150673570806,
+  "tests": {
+    "passed": 142,
+    "skipped": 2,
+    "failed": 0
+  },
+  "artifact": {
+    "id": 16621937967,
+    "bytes": 1367367,
+    "sha256": "aeb5e32b13606e027be74569c4e43931404a2b4d546d4e3eb28f24e6a0ab160f",
+    "files_sha256": {
+      "audio/manifest.json": "4b42d11dc1ab7c7535b443d773c685708821bfeb8ef746f040c4803510be9ac0",
+      "audio/narration.wav": "0b2c2e5e97c2c70ee0926485df90274e435231f3b27090d2835bc17d8389238b",
+      "audio/native.wav": "a1bd874cf78a47682a3663f8ffbd1732c26f06c9815cc23fd896d2432dd95306",
+      "report.json": "88981e02004a53cd5855cb6ad79e3b12c9dc97a56a8f622cd87c9d4a7a71e53c",
+      "setup.json": "222040ccbe1117e46ab10de336fef278d22b062795c23f6bc44585374e2c5598",
+      "uv.lock": "73a66fedc718ac33328ab6d5d435d03a26d38958c7c79f09f27cf81f16cb41ce"
+    }
+  },
+  "actual": {
+    "audio": {
+      "commercial_release": "BLOCKED",
+      "device": "cpu",
+      "human_listening": "NOT_RUN",
+      "inference_seconds": 9.374845,
+      "library_versions": {
+        "espeakng-loader": "0.2.4",
+        "kokoro-onnx": "0.6.1",
+        "numpy": "2.2.6",
+        "onnxruntime": "1.29.0",
+        "phonemizer": "3.6.0"
+      },
+      "model_id": "Kokoro-82M:v1.0:ONNX-FP32",
+      "model_sha256": "beb0d1848dee9a49da392cc3df26958d46cfa35d321edf434f52949153f0df3a",
+      "original": {
+        "channels": 1,
+        "duration_seconds": 12.376,
+        "peak_pcm": 14119,
+        "rms_dbfs": -24.351243258944493,
+        "sample_count": 297024,
+        "sample_rate": 24000,
+        "sample_width_bytes": 2,
+        "sha256": "a1bd874cf78a47682a3663f8ffbd1732c26f06c9815cc23fd896d2432dd95306"
+      },
+      "providers": [
+        "CPUExecutionProvider"
+      ],
+      "raw_model_phonemes": [
+        {
+          "end_seconds": 0.144,
+          "phoneme": "w",
+          "start_seconds": 0.094
+        },
+        {
+          "end_seconds": 0.194,
+          "phoneme": "ˈ",
+          "start_seconds": 0.144
+        },
+        {
+          "end_seconds": 0.219,
+          "phoneme": "ɑ",
+          "start_seconds": 0.194
+        },
+        {
+          "end_seconds": 0.269,
+          "phoneme": "ː",
+          "start_seconds": 0.219
+        },
+        {
+          "end_seconds": 0.319,
+          "phoneme": "t",
+          "start_seconds": 0.269
+        },
+        {
+          "end_seconds": 0.344,
+          "phoneme": "ʃ",
+          "start_seconds": 0.319
+        },
+        {
+          "end_seconds": 0.369,
+          "phoneme": " ",
+          "start_seconds": 0.344
+        },
+        {
+          "end_seconds": 0.394,
+          "phoneme": "ɐ",
+          "start_seconds": 0.369
+        },
+        {
+          "end_seconds": 0.444,
+          "phoneme": " ",
+          "start_seconds": 0.394
+        },
+        {
+          "end_seconds": 0.494,
+          "phoneme": "p",
+          "start_seconds": 0.444
+        },
+        {
+          "end_seconds": 0.569,
+          "phoneme": "ˈ",
+          "start_seconds": 0.494
+        },
+        {
+          "end_seconds": 0.619,
+          "phoneme": "ɔ",
+          "start_seconds": 0.569
+        },
+        {
+          "end_seconds": 0.669,
+          "phoneme": "ɪ",
+          "start_seconds": 0.619
+        },
+        {
+          "end_seconds": 0.719,
+          "phoneme": "n",
+          "start_seconds": 0.669
+        },
+        {
+          "end_seconds": 0.744,
+          "phoneme": "t",
+          "start_seconds": 0.719
+        },
+        {
+          "end_seconds": 0.819,
+          "phoneme": " ",
+          "start_seconds": 0.744
+        },
+        {
+          "end_seconds": 0.869,
+          "phoneme": "t",
+          "start_seconds": 0.819
+        },
+        {
+          "end_seconds": 0.894,
+          "phoneme": "ɹ",
+          "start_seconds": 0.869
+        },
+        {
+          "end_seconds": 0.969,
+          "phoneme": "ˈ",
+          "start_seconds": 0.894
+        },
+        {
+          "end_seconds": 1.019,
+          "phoneme": "æ",
+          "start_seconds": 0.969
+        },
+        {
+          "end_seconds": 1.069,
+          "phoneme": "v",
+          "start_seconds": 1.019
+        },
+        {
+          "end_seconds": 1.119,
+          "phoneme": "ə",
+          "start_seconds": 1.069
+        },
+        {
+          "end_seconds": 1.169,
+          "phoneme": "l",
+          "start_seconds": 1.119
+        },
+        {
+          "end_seconds": 1.219,
+          "phoneme": " ",
+          "start_seconds": 1.169
+        },
+        {
+          "end_seconds": 1.269,
+          "phoneme": "ɚ",
+          "start_seconds": 1.219
+        },
+        {
+          "end_seconds": 1.294,
+          "phoneme": "ɹ",
+          "start_seconds": 1.269
+        },
+        {
+          "end_seconds": 1.344,
+          "phoneme": "ˈ",
+          "start_seconds": 1.294
+        },
+        {
+          "end_seconds": 1.369,
+          "phoneme": "a",
+          "start_seconds": 1.344
+        },
+        {
+          "end_seconds": 1.394,
+          "phoneme": "ʊ",
+          "start_seconds": 1.369
+        },
+        {
+          "end_seconds": 1.419,
+          "phoneme": "n",
+          "start_seconds": 1.394
+        },
+        {
+          "end_seconds": 1.444,
+          "phoneme": "d",
+          "start_seconds": 1.419
+        },
+        {
+          "end_seconds": 1.469,
+          "phoneme": " ",
+          "start_seconds": 1.444
+        },
+        {
+          "end_seconds": 1.494,
+          "phoneme": "ɐ",
+          "start_seconds": 1.469
+        },
+        {
+          "end_seconds": 1.544,
+          "phoneme": " ",
+          "start_seconds": 1.494
+        },
+        {
+          "end_seconds": 1.594,
+          "phoneme": "s",
+          "start_seconds": 1.544
+        },
+        {
+          "end_seconds": 1.644,
+          "phoneme": "ˈ",
+          "start_seconds": 1.594
+        },
+        {
+          "end_seconds": 1.694,
+          "phoneme": "ɜ",
+          "start_seconds": 1.644
+        },
+        {
+          "end_seconds": 1.744,
+          "phoneme": "ː",
+          "start_seconds": 1.694
+        },
+        {
+          "end_seconds": 1.794,
+          "phoneme": "k",
+          "start_seconds": 1.744
+        },
+        {
+          "end_seconds": 1.869,
+          "phoneme": "ə",
+          "start_seconds": 1.794
+        },
+        {
+          "end_seconds": 2.244,
+          "phoneme": "l",
+          "start_seconds": 1.869
+        },
+        {
+          "end_seconds": 2.319,
+          "phoneme": ".",
+          "start_seconds": 2.244
+        },
+        {
+          "end_seconds": 2.394,
+          "phoneme": " ",
+          "start_seconds": 2.319
+        },
+        {
+          "end_seconds": 2.444,
+          "phoneme": "ɪ",
+          "start_seconds": 2.394
+        },
+        {
+          "end_seconds": 2.494,
+          "phoneme": "t",
+          "start_seconds": 2.444
+        },
+        {
+          "end_seconds": 2.519,
+          "phoneme": "s",
+          "start_seconds": 2.494
+        },
+        {
+          "end_seconds": 2.569,
+          "phoneme": " ",
+          "start_seconds": 2.519
+        },
+        {
+          "end_seconds": 2.594,
+          "phoneme": "h",
+          "start_seconds": 2.569
+        },
+        {
+          "end_seconds": 2.644,
+          "phoneme": "ˈ",
+          "start_seconds": 2.594
+        },
+        {
+          "end_seconds": 2.694,
+          "phoneme": "a",
+          "start_seconds": 2.644
+        },
+        {
+          "end_seconds": 2.769,
+          "phoneme": "ɪ",
+          "start_seconds": 2.694
+        },
+        {
+          "end_seconds": 2.819,
+          "phoneme": "t",
+          "start_seconds": 2.769
+        },
+        {
+          "end_seconds": 2.894,
+          "phoneme": " ",
+          "start_seconds": 2.819
+        },
+        {
+          "end_seconds": 2.944,
+          "phoneme": "ɹ",
+          "start_seconds": 2.894
+        },
+        {
+          "end_seconds": 3.019,
+          "phoneme": "ˈ",
+          "start_seconds": 2.944
+        },
+        {
+          "end_seconds": 3.094,
+          "phoneme": "a",
+          "start_seconds": 3.019
+        },
+        {
+          "end_seconds": 3.169,
+          "phoneme": "ɪ",
+          "start_seconds": 3.094
+        },
+        {
+          "end_seconds": 3.244,
+          "phoneme": "z",
+          "start_seconds": 3.169
+        },
+        {
+          "end_seconds": 3.394,
+          "phoneme": "ᵻ",
+          "start_seconds": 3.244
+        },
+        {
+          "end_seconds": 3.544,
+          "phoneme": "z",
+          "start_seconds": 3.394
+        },
+        {
+          "end_seconds": 3.619,
+          "phoneme": ",",
+          "start_seconds": 3.544
+        },
+        {
+          "end_seconds": 3.7039999999999997,
+          "phoneme": " ",
+          "start_seconds": 3.6290000000000004
+        },
+        {
+          "end_seconds": 3.7540000000000004,
+          "phoneme": "f",
+          "start_seconds": 3.7039999999999997
+        },
+        {
+          "end_seconds": 3.854,
+          "phoneme": "ˈ",
+          "start_seconds": 3.7540000000000004
+        },
+        {
+          "end_seconds": 3.904,
+          "phoneme": "ɔ",
+          "start_seconds": 3.854
+        },
+        {
+          "end_seconds": 4.0040000000000004,
+          "phoneme": "ː",
+          "start_seconds": 3.904
+        },
+        {
+          "end_seconds": 4.104,
+          "phoneme": "l",
+          "start_seconds": 4.0040000000000004
+        },
+        {
+          "end_seconds": 4.154,
+          "phoneme": "z",
+          "start_seconds": 4.104
+        },
+        {
+          "end_seconds": 4.178999999999999,
+          "phoneme": ",",
+          "start_seconds": 4.154
+        },
+        {
+          "end_seconds": 4.229,
+          "phoneme": " ",
+          "start_seconds": 4.178999999999999
+        },
+        {
+          "end_seconds": 4.254,
+          "phoneme": "æ",
+          "start_seconds": 4.229
+        },
+        {
+          "end_seconds": 4.279,
+          "phoneme": "n",
+          "start_seconds": 4.254
+        },
+        {
+          "end_seconds": 4.303999999999999,
+          "phoneme": "d",
+          "start_seconds": 4.279
+        },
+        {
+          "end_seconds": 4.354,
+          "phoneme": " ",
+          "start_seconds": 4.303999999999999
+        },
+        {
+          "end_seconds": 4.404,
+          "phoneme": "ɹ",
+          "start_seconds": 4.354
+        },
+        {
+          "end_seconds": 4.479,
+          "phoneme": "ˈ",
+          "start_seconds": 4.404
+        },
+        {
+          "end_seconds": 4.529,
+          "phoneme": "a",
+          "start_seconds": 4.479
+        },
+        {
+          "end_seconds": 4.604,
+          "phoneme": "ɪ",
+          "start_seconds": 4.529
+        },
+        {
+          "end_seconds": 4.678999999999999,
+          "phoneme": "z",
+          "start_seconds": 4.604
+        },
+        {
+          "end_seconds": 4.729,
+          "phoneme": "ᵻ",
+          "start_seconds": 4.678999999999999
+        },
+        {
+          "end_seconds": 4.779,
+          "phoneme": "z",
+          "start_seconds": 4.729
+        },
+        {
+          "end_seconds": 4.829,
+          "phoneme": " ",
+          "start_seconds": 4.779
+        },
+        {
+          "end_seconds": 4.879,
+          "phoneme": "ɐ",
+          "start_seconds": 4.829
+        },
+        {
+          "end_seconds": 4.928999999999999,
+          "phoneme": "ɡ",
+          "start_seconds": 4.879
+        },
+        {
+          "end_seconds": 5.004,
+          "phoneme": "ˈ",
+          "start_seconds": 4.928999999999999
+        },
+        {
+          "end_seconds": 5.079,
+          "phoneme": "ɛ",
+          "start_seconds": 5.004
+        },
+        {
+          "end_seconds": 5.454,
+          "phoneme": "n",
+          "start_seconds": 5.079
+        },
+        {
+          "end_seconds": 5.553999999999999,
+          "phoneme": ".",
+          "start_seconds": 5.454
+        },
+        {
+          "end_seconds": 5.629,
+          "phoneme": " ",
+          "start_seconds": 5.553999999999999
+        },
+        {
+          "end_seconds": 5.678999999999999,
+          "phoneme": "p",
+          "start_seconds": 5.629
+        },
+        {
+          "end_seconds": 5.704,
+          "phoneme": "l",
+          "start_seconds": 5.678999999999999
+        },
+        {
+          "end_seconds": 5.754,
+          "phoneme": "ˈ",
+          "start_seconds": 5.704
+        },
+        {
+          "end_seconds": 5.779,
+          "phoneme": "ɑ",
+          "start_seconds": 5.754
+        },
+        {
+          "end_seconds": 5.829,
+          "phoneme": "ː",
+          "start_seconds": 5.779
+        },
+        {
+          "end_seconds": 5.854,
+          "phoneme": "t",
+          "start_seconds": 5.829
+        },
+        {
+          "end_seconds": 5.904,
+          "phoneme": " ",
+          "start_seconds": 5.854
+        },
+        {
+          "end_seconds": 5.979,
+          "phoneme": "ð",
+          "start_seconds": 5.904
+        },
+        {
+          "end_seconds": 6.029,
+          "phoneme": "æ",
+          "start_seconds": 5.979
+        },
+        {
+          "end_seconds": 6.053999999999999,
+          "phoneme": "t",
+          "start_seconds": 6.029
+        },
+        {
+          "end_seconds": 6.104,
+          "phoneme": " ",
+          "start_seconds": 6.053999999999999
+        },
+        {
+          "end_seconds": 6.129,
+          "phoneme": "h",
+          "start_seconds": 6.104
+        },
+        {
+          "end_seconds": 6.178999999999999,
+          "phoneme": "ˈ",
+          "start_seconds": 6.129
+        },
+        {
+          "end_seconds": 6.229,
+          "phoneme": "a",
+          "start_seconds": 6.178999999999999
+        },
+        {
+          "end_seconds": 6.279,
+          "phoneme": "ɪ",
+          "start_seconds": 6.229
+        },
+        {
+          "end_seconds": 6.303999999999999,
+          "phoneme": "t",
+          "start_seconds": 6.279
+        },
+        {
+          "end_seconds": 6.354,
+          "phoneme": " ",
+          "start_seconds": 6.303999999999999
+        },
+        {
+          "end_seconds": 6.404,
+          "phoneme": "ɐ",
+          "start_seconds": 6.354
+        },
+        {
+          "end_seconds": 6.454,
+          "phoneme": "ɡ",
+          "start_seconds": 6.404
+        },
+        {
+          "end_seconds": 6.504,
+          "phoneme": "ˈ",
+          "start_seconds": 6.454
+        },
+        {
+          "end_seconds": 6.529,
+          "phoneme": "ɛ",
+          "start_seconds": 6.504
+        },
+        {
+          "end_seconds": 6.579,
+          "phoneme": "n",
+          "start_seconds": 6.529
+        },
+        {
+          "end_seconds": 6.629,
+          "phoneme": "s",
+          "start_seconds": 6.579
+        },
+        {
+          "end_seconds": 6.654,
+          "phoneme": "t",
+          "start_seconds": 6.629
+        },
+        {
+          "end_seconds": 6.678999999999999,
+          "phoneme": " ",
+          "start_seconds": 6.654
+        },
+        {
+          "end_seconds": 6.704,
+          "phoneme": "ð",
+          "start_seconds": 6.678999999999999
+        },
+        {
+          "end_seconds": 6.754,
+          "phoneme": "ɪ",
+          "start_seconds": 6.704
+        },
+        {
+          "end_seconds": 6.803999999999999,
+          "phoneme": " ",
+          "start_seconds": 6.754
+        },
+        {
+          "end_seconds": 6.879,
+          "phoneme": "ˈ",
+          "start_seconds": 6.803999999999999
+        },
+        {
+          "end_seconds": 6.928999999999999,
+          "phoneme": "æ",
+          "start_seconds": 6.879
+        },
+        {
+          "end_seconds": 6.979,
+          "phoneme": "ŋ",
+          "start_seconds": 6.928999999999999
+        },
+        {
+          "end_seconds": 7.029,
+          "phoneme": "ɡ",
+          "start_seconds": 6.979
+        },
+        {
+          "end_seconds": 7.104,
+          "phoneme": "ə",
+          "start_seconds": 7.029
+        },
+        {
+          "end_seconds": 7.329,
+          "phoneme": "l",
+          "start_seconds": 7.104
+        },
+        {
+          "end_seconds": 7.404,
+          "phoneme": ",",
+          "start_seconds": 7.329
+        },
+        {
+          "end_seconds": 7.534,
+          "phoneme": " ",
+          "start_seconds": 7.484
+        },
+        {
+          "end_seconds": 7.559,
+          "phoneme": "æ",
+          "start_seconds": 7.534
+        },
+        {
+          "end_seconds": 7.584,
+          "phoneme": "n",
+          "start_seconds": 7.559
+        },
+        {
+          "end_seconds": 7.609,
+          "phoneme": "d",
+          "start_seconds": 7.584
+        },
+        {
+          "end_seconds": 7.6339999999999995,
+          "phoneme": " ",
+          "start_seconds": 7.609
+        },
+        {
+          "end_seconds": 7.684,
+          "phoneme": "ɐ",
+          "start_seconds": 7.6339999999999995
+        },
+        {
+          "end_seconds": 7.7589999999999995,
+          "phoneme": " ",
+          "start_seconds": 7.684
+        },
+        {
+          "end_seconds": 7.784,
+          "phoneme": "w",
+          "start_seconds": 7.7589999999999995
+        },
+        {
+          "end_seconds": 7.834,
+          "phoneme": "ˈ",
+          "start_seconds": 7.784
+        },
+        {
+          "end_seconds": 7.909,
+          "phoneme": "e",
+          "start_seconds": 7.834
+        },
+        {
+          "end_seconds": 7.984,
+          "phoneme": "ɪ",
+          "start_seconds": 7.909
+        },
+        {
+          "end_seconds": 8.034,
+          "phoneme": "v",
+          "start_seconds": 7.984
+        },
+        {
+          "end_seconds": 8.084,
+          "phoneme": " ",
+          "start_seconds": 8.034
+        },
+        {
+          "end_seconds": 8.134,
+          "phoneme": "ɐ",
+          "start_seconds": 8.084
+        },
+        {
+          "end_seconds": 8.184,
+          "phoneme": "p",
+          "start_seconds": 8.134
+        },
+        {
+          "end_seconds": 8.259,
+          "phoneme": "ˈ",
+          "start_seconds": 8.184
+        },
+        {
+          "end_seconds": 8.334,
+          "phoneme": "ɪ",
+          "start_seconds": 8.259
+        },
+        {
+          "end_seconds": 8.459,
+          "phoneme": "ɹ",
+          "start_seconds": 8.334
+        },
+        {
+          "end_seconds": 8.959,
+          "phoneme": "z",
+          "start_seconds": 8.459
+        },
+        {
+          "end_seconds": 9.059,
+          "phoneme": ".",
+          "start_seconds": 8.959
+        },
+        {
+          "end_seconds": 9.159,
+          "phoneme": " ",
+          "start_seconds": 9.059
+        },
+        {
+          "end_seconds": 9.209,
+          "phoneme": "w",
+          "start_seconds": 9.159
+        },
+        {
+          "end_seconds": 9.259,
+          "phoneme": "ˈ",
+          "start_seconds": 9.209
+        },
+        {
+          "end_seconds": 9.309,
+          "phoneme": "ʌ",
+          "start_seconds": 9.259
+        },
+        {
+          "end_seconds": 9.359,
+          "phoneme": "n",
+          "start_seconds": 9.309
+        },
+        {
+          "end_seconds": 9.409,
+          "phoneme": " ",
+          "start_seconds": 9.359
+        },
+        {
+          "end_seconds": 9.459,
+          "phoneme": "k",
+          "start_seconds": 9.409
+        },
+        {
+          "end_seconds": 9.509,
+          "phoneme": "ə",
+          "start_seconds": 9.459
+        },
+        {
+          "end_seconds": 9.584,
+          "phoneme": "m",
+          "start_seconds": 9.509
+        },
+        {
+          "end_seconds": 9.634,
+          "phoneme": "p",
+          "start_seconds": 9.584
+        },
+        {
+          "end_seconds": 9.659,
+          "phoneme": "l",
+          "start_seconds": 9.634
+        },
+        {
+          "end_seconds": 9.709,
+          "phoneme": "ˈ",
+          "start_seconds": 9.659
+        },
+        {
+          "end_seconds": 9.734,
+          "phoneme": "i",
+          "start_seconds": 9.709
+        },
+        {
+          "end_seconds": 9.784,
+          "phoneme": "ː",
+          "start_seconds": 9.734
+        },
+        {
+          "end_seconds": 9.809,
+          "phoneme": "t",
+          "start_seconds": 9.784
+        },
+        {
+          "end_seconds": 9.884,
+          "phoneme": " ",
+          "start_seconds": 9.809
+        },
+        {
+          "end_seconds": 9.934,
+          "phoneme": "t",
+          "start_seconds": 9.884
+        },
+        {
+          "end_seconds": 10.009,
+          "phoneme": "ˈ",
+          "start_seconds": 9.934
+        },
+        {
+          "end_seconds": 10.084,
+          "phoneme": "ɜ",
+          "start_seconds": 10.009
+        },
+        {
+          "end_seconds": 10.159,
+          "phoneme": "ː",
+          "start_seconds": 10.084
+        },
+        {
+          "end_seconds": 10.209,
+          "phoneme": "n",
+          "start_seconds": 10.159
+        },
+        {
+          "end_seconds": 10.259,
+          "phoneme": " ",
+          "start_seconds": 10.209
+        },
+        {
+          "end_seconds": 10.309,
+          "phoneme": "k",
+          "start_seconds": 10.259
+        },
+        {
+          "end_seconds": 10.359,
+          "phoneme": "ɹ",
+          "start_seconds": 10.309
+        },
+        {
+          "end_seconds": 10.384,
+          "phoneme": "i",
+          "start_seconds": 10.359
+        },
+        {
+          "end_seconds": 10.409,
+          "phoneme": "ː",
+          "start_seconds": 10.384
+        },
+        {
+          "end_seconds": 10.434,
+          "phoneme": "ˈ",
+          "start_seconds": 10.409
+        },
+        {
+          "end_seconds": 10.459,
+          "phoneme": "e",
+          "start_seconds": 10.434
+        },
+        {
+          "end_seconds": 10.509,
+          "phoneme": "ɪ",
+          "start_seconds": 10.459
+        },
+        {
+          "end_seconds": 10.559,
+          "phoneme": "t",
+          "start_seconds": 10.509
+        },
+        {
+          "end_seconds": 10.609,
+          "phoneme": "s",
+          "start_seconds": 10.559
+        },
+        {
+          "end_seconds": 10.684,
+          "phoneme": " ",
+          "start_seconds": 10.609
+        },
+        {
+          "end_seconds": 10.734,
+          "phoneme": "w",
+          "start_seconds": 10.684
+        },
+        {
+          "end_seconds": 10.784,
+          "phoneme": "ˈ",
+          "start_seconds": 10.734
+        },
+        {
+          "end_seconds": 10.834,
+          "phoneme": "ʌ",
+          "start_seconds": 10.784
+        },
+        {
+          "end_seconds": 10.884,
+          "phoneme": "n",
+          "start_seconds": 10.834
+        },
+        {
+          "end_seconds": 10.934,
+          "phoneme": " ",
+          "start_seconds": 10.884
+        },
+        {
+          "end_seconds": 10.984,
+          "phoneme": "k",
+          "start_seconds": 10.934
+        },
+        {
+          "end_seconds": 11.034,
+          "phoneme": "ə",
+          "start_seconds": 10.984
+        },
+        {
+          "end_seconds": 11.109,
+          "phoneme": "m",
+          "start_seconds": 11.034
+        },
+        {
+          "end_seconds": 11.159,
+          "phoneme": "p",
+          "start_seconds": 11.109
+        },
+        {
+          "end_seconds": 11.184,
+          "phoneme": "l",
+          "start_seconds": 11.159
+        },
+        {
+          "end_seconds": 11.234,
+          "phoneme": "ˈ",
+          "start_seconds": 11.184
+        },
+        {
+          "end_seconds": 11.284,
+          "phoneme": "i",
+          "start_seconds": 11.234
+        },
+        {
+          "end_seconds": 11.334,
+          "phoneme": "ː",
+          "start_seconds": 11.284
+        },
+        {
+          "end_seconds": 11.384,
+          "phoneme": "t",
+          "start_seconds": 11.334
+        },
+        {
+          "end_seconds": 11.434,
+          "phoneme": " ",
+          "start_seconds": 11.384
+        },
+        {
+          "end_seconds": 11.484,
+          "phoneme": "s",
+          "start_seconds": 11.434
+        },
+        {
+          "end_seconds": 11.559,
+          "phoneme": "ˈ",
+          "start_seconds": 11.484
+        },
+        {
+          "end_seconds": 11.609,
+          "phoneme": "a",
+          "start_seconds": 11.559
+        },
+        {
+          "end_seconds": 11.659,
+          "phoneme": "ɪ",
+          "start_seconds": 11.609
+        },
+        {
+          "end_seconds": 11.709,
+          "phoneme": "n",
+          "start_seconds": 11.659
+        },
+        {
+          "end_seconds": 11.759,
+          "phoneme": " ",
+          "start_seconds": 11.709
+        },
+        {
+          "end_seconds": 11.809,
+          "phoneme": "s",
+          "start_seconds": 11.759
+        },
+        {
+          "end_seconds": 11.859,
+          "phoneme": "ˈ",
+          "start_seconds": 11.809
+        },
+        {
+          "end_seconds": 11.909,
+          "phoneme": "a",
+          "start_seconds": 11.859
+        },
+        {
+          "end_seconds": 11.959,
+          "phoneme": "ɪ",
+          "start_seconds": 11.909
+        },
+        {
+          "end_seconds": 12.009,
+          "phoneme": "k",
+          "start_seconds": 11.959
+        },
+        {
+          "end_seconds": 12.084,
+          "phoneme": "ə",
+          "start_seconds": 12.009
+        },
+        {
+          "end_seconds": 12.186,
+          "phoneme": "l",
+          "start_seconds": 12.084
+        },
+        {
+          "end_seconds": 12.186,
+          "phoneme": ".",
+          "start_seconds": 12.186
+        }
+      ],
+      "real_time_factor": 0.7575020166451205,
+      "resampled": {
+        "channels": 1,
+        "duration_seconds": 12.376,
+        "peak_pcm": 14166,
+        "rms_dbfs": -24.36021656359563,
+        "sample_count": 594048,
+        "sample_rate": 48000,
+        "sample_width_bytes": 2,
+        "sha256": "0b2c2e5e97c2c70ee0926485df90274e435231f3b27090d2835bc17d8389238b"
+      },
+      "resampled_wav_path": "narration.wav",
+      "seed": 42,
+      "segment_id": "sine_intro",
+      "speed": 1,
+      "text": "Watch a point travel around a circle. Its height rises, falls, and rises again. Plot that height against the angle, and a wave appears. One complete turn creates one complete sine cycle.",
+      "text_sha256": "61e189174be5ea72ebdcdd3769d32fadae12d31e8f2f910f73dc614a2e1f28ab",
+      "timing_method": "phoneme_predictions_only_word_alignment_required",
+      "unknown_word_ids": [
+        "w001",
+        "w002",
+        "w003",
+        "w004",
+        "w005",
+        "w006",
+        "w007",
+        "w008",
+        "w009",
+        "w010",
+        "w011",
+        "w012",
+        "w013",
+        "w014",
+        "w015",
+        "w016",
+        "w017",
+        "w018",
+        "w019",
+        "w020",
+        "w021",
+        "w022",
+        "w023",
+        "w024",
+        "w025",
+        "w026",
+        "w027",
+        "w028",
+        "w029",
+        "w030",
+        "w031",
+        "w032"
+      ],
+      "voice_id": "af_heart",
+      "voice_pack_sha256": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d",
+      "word_ids": [
+        "w001",
+        "w002",
+        "w003",
+        "w004",
+        "w005",
+        "w006",
+        "w007",
+        "w008",
+        "w009",
+        "w010",
+        "w011",
+        "w012",
+        "w013",
+        "w014",
+        "w015",
+        "w016",
+        "w017",
+        "w018",
+        "w019",
+        "w020",
+        "w021",
+        "w022",
+        "w023",
+        "w024",
+        "w025",
+        "w026",
+        "w027",
+        "w028",
+        "w029",
+        "w030",
+        "w031",
+        "w032"
+      ],
+      "word_intervals": []
+    },
+    "full_decode": "PASS",
+    "human_listening": "NOT_RUN",
+    "inference": {
+      "final_owned_bytes": 508921413,
+      "sampled_peak_owned_storage_bytes": 509589763,
+      "sampled_peak_tree_rss_bytes": 721379328,
+      "wall_seconds": 11.832
+    },
+    "network": "CI_NETNS_DROPPED_UID",
+    "production_approved": false,
+    "scope": "synthetic_development_only",
+    "setup": {
+      "assets": {
+        "commercial_release": "BLOCKED_VOICE_SPECIFIC_PROVENANCE_REVIEW",
+        "files": {
+          "kokoro-v1.0.onnx": {
+            "actual_bytes": 325505369,
+            "actual_sha256": "beb0d1848dee9a49da392cc3df26958d46cfa35d321edf434f52949153f0df3a",
+            "max_bytes": 350000000,
+            "sha256": "beb0d1848dee9a49da392cc3df26958d46cfa35d321edf434f52949153f0df3a",
+            "url": "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1/kokoro-v1.0.onnx"
+          },
+          "voices-v1.0.bin": {
+            "actual_bytes": 28214398,
+            "actual_sha256": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d",
+            "max_bytes": 35000000,
+            "sha256": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d",
+            "url": "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1/voices-v1.0.bin"
+          }
+        },
+        "license": "Upstream Kokoro Apache-2.0; ONNX wrapper MIT",
+        "notes": "Full precision FP32 converted model, not guaranteed acoustic identity with PyTorch. Published release SHA-256 pins; voice pack provenance and training-source attribution still need commercial review.",
+        "release": "model-files-v1.1",
+        "repository": "thewh1teagle/kokoro-onnx",
+        "scope": "development_only",
+        "voice": "af_heart"
+      },
+      "lock_mode": "generated_candidate",
+      "lock_sha256": "73a66fedc718ac33328ab6d5d435d03a26d38958c7c79f09f27cf81f16cb41ce",
+      "metrics": {
+        "kokoro-v1.0.onnx": {
+          "final_owned_bytes": 475646682,
+          "sampled_peak_owned_storage_bytes": 475646682,
+          "sampled_peak_tree_rss_bytes": 24281088,
+          "wall_seconds": 1.046
+        },
+        "lock": {
+          "final_owned_bytes": 5220671,
+          "sampled_peak_owned_storage_bytes": 5220671,
+          "sampled_peak_tree_rss_bytes": 40669184,
+          "wall_seconds": 0.218
+        },
+        "pip_check": {
+          "final_owned_bytes": 150141421,
+          "sampled_peak_owned_storage_bytes": 150141421,
+          "sampled_peak_tree_rss_bytes": 46108672,
+          "wall_seconds": 0.292
+        },
+        "sync": {
+          "final_owned_bytes": 150140610,
+          "sampled_peak_owned_storage_bytes": 150140610,
+          "sampled_peak_tree_rss_bytes": 72052736,
+          "wall_seconds": 0.969
+        },
+        "voices-v1.0.bin": {
+          "final_owned_bytes": 503861080,
+          "sampled_peak_owned_storage_bytes": 503861080,
+          "sampled_peak_tree_rss_bytes": 13225984,
+          "wall_seconds": 0.293
+        }
+      },
+      "owned_bytes": 503861080,
+      "preflight": {
+        "available_memory_bytes": 15630856192,
+        "cpu": 4
+      },
+      "production_approved": false,
+      "wall_budget_seconds": 480
+    }
+  },
+  "independent_local_verification": {
+    "archive_and_six_file_hashes": "PASS",
+    "pcm_wave_format": "PASS",
+    "native_samples": 297024,
+    "resampled_samples": 594048,
+    "native_rate": 24000,
+    "resampled_rate": 48000,
+    "channels": 1,
+    "pcm_bits": 16,
+    "full_decode_both": "PASS",
+    "lock_review": "14 entries including virtual root, Linux x86_64 only; candidate lock recovered from exact log with same byte length; pinned SHA-256 enforced during next CI",
+    "human_listening": "NOT_RUN"
+  },
+  "prior_rejection": "docs/evidence/N04.01/pytorch-rejected.json",
+  "limits": [
+    "No acoustic judgment from metrics; owner listening required",
+    "Word timings unknown until N04.02; phoneme predictions retained",
+    "Voice-specific commercial rights not qualified",
+    "No Windows voice qualification",
+    "No production approval"
+  ],
+  "next": "rerun with committed lock, verify actual waveform hash, human listening review"
+}

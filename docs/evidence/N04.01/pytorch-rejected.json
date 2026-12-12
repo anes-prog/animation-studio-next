@@ -1,0 +1,20 @@
+{
+  "task_id": "N04.01",
+  "result": "REJECTED_SETUP_STORAGE_BUDGET",
+  "source_commit": "8eb6273835f829ea1a3b6e7a0b47a0aedea4bccf",
+  "run_id": 48977457006,
+  "job_id": 150642111361,
+  "tests": {
+    "passed": 142,
+    "platform_skips": 2,
+    "failed": 0
+  },
+  "phase": "uv sync --locked --no-dev --no-cache",
+  "error": "RuntimeError: STORAGE_BUDGET",
+  "storage_cap_bytes": 2147483648,
+  "actual_peak_bytes": "not logged by first guard",
+  "audio_generated": false,
+  "artifact_id": 16617429100,
+  "artifact_sha256": "d04fd916dccbc4cdb93eb271fdc06cba62c2b539d66754c9c4a5f4f6385f9f04",
+  "decision": "Try plan-authorized ONNX full precision alternative under identical limits; preserve previous source via commit."
+}

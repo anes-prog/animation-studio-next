@@ -2,7 +2,7 @@
   "schema_version": 1,
   "role": "public-renderer",
   "plan_version": "1.0",
-  "next_task": "N04.01",
+  "next_task": "N04.02",
   "tasks": [
     {
       "id": "R01.01",
@@ -290,8 +290,14 @@
       "paths": "profiles/voice/; src/animation_studio/audio/tts.py",
       "implementation": "Recheck Kokoro source and voice/model rights; lock tested CPU profile; compare ONNX only if needed. Generate real PCM WAV at model rate; resample deterministically to 48k mono, save exact hashes, timings, model/version/voice/seed. Preserve narration text and word IDs.",
       "acceptance": "Real WAV and audible sample; duration/sample count checked, voice provenance status explicit; no fabricated word timings.",
-      "status": "PENDING",
-      "evidence": []
+      "status": "COMPLETED",
+      "evidence": [
+        "docs/evidence/N04.01/report.json",
+        "docs/evidence/N04.01/onnx-candidate-report.json",
+        "docs/evidence/N04.01/pytorch-rejected.json",
+        "docs/evidence/N04.01/test-log.txt",
+        "docs/VOICE.md"
+      ]
     },
     {
       "id": "N04.02",
