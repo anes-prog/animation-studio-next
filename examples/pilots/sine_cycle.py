@@ -14,8 +14,10 @@ CX=-.25
 CY=2.8
 GY=-1.65
 R=1.45
-X0=-3.45
-X1=2.95
+X0=-3.20
+X1=2.65
+# R04.01 approved inclusive pixel bounds on 540x960 grid; never widen in a fixture.
+SAFE_AREA=(40,90,450,775)
 FONT=Path("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf")
 LICENSE=Path("/usr/share/doc/fonts-dejavu-core/copyright")
 GOLD="#F4C44E"
@@ -42,24 +44,24 @@ def prepare(template,out,revision):
     progress=[v/cumulative[-1] for v in cumulative]
     progress[-1]=1.
     objects=[
-        label("title","FROM CIRCLE TO WAVE",6.4,46),
-        label("subtitle","One turn. One sine cycle.",5.65,36,c="#B6C6D9"),
+        label("title","FROM CIRCLE TO WAVE",6.03,46),
+        label("subtitle","One turn. One sine cycle.",5.28,36,c="#B6C6D9"),
         obj("ring","polyline",[0,0],points=ring,style=stroke("#536A80",4)),
         line("circle_x",[CX-1.8,CY],[CX+1.8,CY],"#536A80",2),
         line("circle_y",[CX,CY-1.8],[CX,CY+1.8],"#536A80",2),
         obj("origin","circle",[CX,CY],radius=.055,style=fill(WHITE)),
         obj("arm","line",[CX,CY],start=[0,0],end=[R,0],style=stroke(CYAN,6),z_index=1),
         obj("orbit_dot","circle",[CX+R,CY],radius=.14,style=fill(GOLD),z_index=5),
-        label("circle_label","Vertical height = sin(theta)",.7,40),
+        label("circle_label","Height / radius = sin(theta)",.7,36),
         line("baseline",[X0-.12,GY],[X1+.12,GY],"#536A80",3),
         line("axis",[X0,GY-R-.15],[X0,GY+R+.15],"#536A80",3),
         obj("curve","curve",[0,0],points=points,style=stroke(CYAN,5),z_index=1),
         obj("wave_dot","circle",points[0],radius=.14,style=fill(GOLD),z_index=5),
-        label("phase0","0",-3.55,31,x=X0,c="#B6C6D9"),
-        label("phase1","pi",-3.55,31,x=(X0+X1)/2,c="#B6C6D9"),
-        label("phase2","2pi",-3.55,31,x=X1,c="#B6C6D9"),
-        label("takeaway","Same height, same phase.",-4.4,43),
-        label("footer","SINE  /  A PERIOD OF 2pi",-5.15,30,c="#B6C6D9"),
+        label("phase0","0",-3.43,31,x=X0,c="#B6C6D9"),
+        label("phase1","pi",-3.43,31,x=(X0+X1)/2,c="#B6C6D9"),
+        label("phase2","2pi",-3.43,31,x=X1,c="#B6C6D9"),
+        label("takeaway","Same normalized height.",-4.04,40),
+        label("footer","SINE  /  PERIOD = 2pi",-4.70,30,c="#B6C6D9"),
     ]
     events=[event("turn","animate_variable","theta",0,N,{"from":0,"to":2*math.pi}),
             event("arm_turn","rotate","arm",0,N,{"from":0,"to":2*math.pi})]
@@ -84,6 +86,11 @@ def prepare(template,out,revision):
         "geometry_and_text":"Original procedural geometry and original wording generated in this task; no third-party imagery, audio or footage.",
         "scientific_reference":["https://openstax.org/books/precalculus-2e/pages/5-2-unit-circle-sine-and-cosine-functions","https://openstax.org/books/algebra-and-trigonometry-2e/pages/8-1-graphs-of-the-sine-and-cosine-functions"],
         "license_source":"https://dejavu-fonts.github.io/License.html","release_approval":False},indent=2))
+
+def within_safe_area(bounds):
+    left,top,right,bottom=bounds
+    x0,y0,x1,y1=SAFE_AREA
+    return x0<=left<=right<=x1 and y0<=top<=bottom<=y1
 
 def verify(preview_root,final_root,inputs,out):
     import numpy as np
@@ -119,7 +126,7 @@ def verify(preview_root,final_root,inputs,out):
             assert (r["width"],r["height"],r["frame_count"],r["fps"],r["pts"],r["decode"])==(w,h,N,"30/1","PASS","PASS")
             assert hashlib.sha256(v.read_bytes()).hexdigest()==r["sha256"]
             cmd=["/usr/bin/ffmpeg","-hide_banner","-loglevel","error","-nostdin","-threads","2","-i",str(v),"-vf","scale=540:960:flags=area","-f","rawvideo","-pix_fmt","rgb24","-threads","2","pipe:1"]
-            errors=[]; tracks[mode]=[]; safe=0; labels=[]
+            errors=[]; tracks[mode]=[]; safe=0; labels=[]; bounds=[]
             sheet=[]
             with subprocess.Popen(cmd,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL) as proc:
                 for i in range(N):
@@ -130,15 +137,17 @@ def verify(preview_root,final_root,inputs,out):
                     ea,eb=expected(i)
                     errors.append([math.dist(a,ea),math.dist(b,eb)])
                     tracks[mode].append([a,b])
-                    # Bright foreground and muted graph stay in the defined pilot safe area.
-                    bright=(f.max(axis=2)>120)
-                    yy,xx=np.nonzero(bright)
-                    assert xx.min()>=35 and xx.max()<=470 and yy.min()>=55 and yy.max()<=820,("safe bounds",mode,i,xx.min(),xx.max(),yy.min(),yy.max())
+                    # Include muted foreground, not only the bright text/markers.
+                    foreground=np.max(np.abs(f.astype(np.int16)-np.array([16,24,32],dtype=np.int16)),axis=2)>24
+                    yy,xx=np.nonzero(foreground)
+                    box=(int(xx.min()),int(yy.min()),int(xx.max()),int(yy.max()))
+                    assert within_safe_area(box),("R04 safe bounds",mode,i,box)
+                    bounds.append(box)
                     safe+=1
                     if i in (0,120,240,360,479):
                         from PIL import Image
                         sheet.append(Image.fromarray(f.copy()).resize((270,480)))
-                        title=f[65:125,35:470]
+                        title=f[90:145,40:451]
                         labels.append(int(((title[:,:,0]>185)&(title[:,:,1]>185)&(title[:,:,2]>185)).sum()))
                 assert not proc.stdout.read(1),"extra frame"
                 assert proc.wait(timeout=10)==0
@@ -152,13 +161,13 @@ def verify(preview_root,final_root,inputs,out):
             shutil.copyfile(store.manifest,out/(mode+"-manifest.json"))
             (out/(mode+"-worker.json")).write_text(json.dumps(r,indent=2))
             results[mode]={"worker":r,"all_frames_checked":N,"max_orbit_error_px_on_common_grid":max(e[0] for e in errors),
-                           "max_wave_error_px_on_common_grid":max(e[1] for e in errors),"safe_area_frames":safe,"title_pixels_samples":labels}
+                           "max_wave_error_px_on_common_grid":max(e[1] for e in errors),"safe_area_frames":safe,"foreground_bounds":[min(b[0] for b in bounds),min(b[1] for b in bounds),max(b[2] for b in bounds),max(b[3] for b in bounds)],"title_pixels_samples":labels}
     difference=max(math.dist(p,q) for a,b in zip(tracks["preview"],tracks["final"]) for p,q in zip(a,b))
     assert difference<=2,difference
     for name in ("job.json","font-copyright.txt","rights.json"): shutil.copyfile(inputs/name,out/name)
     result={"scope":"technical_pilot_review_not_human_playback","all_checks":"PASS","duration_seconds":N/30,"preview_final_max_marker_delta_px":difference,"results":results,
             "scientific_oracle":"phase-matched orbit and sine; 60 chord samples, every decoded frame checked against analytic sine",
-            "safe_area_common_grid":[35,55,470,820],"human_playback":"REQUIRED_NOT_RUN","production_approved":False}
+            "safe_area_common_grid":list(SAFE_AREA),"foreground_mask":"max absolute RGB difference from background #101820 >24","human_playback":"REQUIRED_NOT_RUN","production_approved":False}
     (out/"report.json").write_text(json.dumps(result,indent=2))
     print("N02_PILOT="+json.dumps(result,sort_keys=True))
 
