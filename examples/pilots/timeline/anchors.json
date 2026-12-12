@@ -1,0 +1,70 @@
+{
+  "scene_id": "sine_timing",
+  "events": [
+    {
+      "id": "start_rotation",
+      "start": {
+        "word_id": "w003",
+        "edge": "start",
+        "offset_samples": 0
+      },
+      "end": {
+        "word_id": "w007",
+        "edge": "end",
+        "offset_samples": 0
+      }
+    },
+    {
+      "id": "first_rise",
+      "start": {
+        "word_id": "w010",
+        "edge": "start",
+        "offset_samples": 0
+      },
+      "end": {
+        "word_id": "w011",
+        "edge": "start",
+        "offset_samples": 0
+      }
+    },
+    {
+      "id": "second_rise",
+      "start": {
+        "word_id": "w013",
+        "edge": "start",
+        "offset_samples": 0
+      },
+      "end": {
+        "word_id": "w014",
+        "edge": "end",
+        "offset_samples": 0
+      }
+    },
+    {
+      "id": "wave_trace",
+      "start": {
+        "word_id": "w015",
+        "edge": "start",
+        "offset_samples": 0
+      },
+      "end": {
+        "word_id": "w024",
+        "edge": "end",
+        "offset_samples": 0
+      }
+    },
+    {
+      "id": "cycle_summary",
+      "start": {
+        "word_id": "w025",
+        "edge": "start",
+        "offset_samples": 0
+      },
+      "end": {
+        "word_id": "w032",
+        "edge": "end",
+        "offset_samples": 0
+      }
+    }
+  ]
+}

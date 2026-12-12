@@ -2,7 +2,7 @@
   "schema_version": 1,
   "role": "public-renderer",
   "plan_version": "1.0",
-  "next_task": "N04.02",
+  "next_task": "N04.03",
   "tasks": [
     {
       "id": "R01.01",
@@ -310,8 +310,12 @@
       "paths": "src/animation_studio/timeline/{align,compile}.py",
       "implementation": "Map anchor IDs to real word intervals; classify predicted vs independently aligned. Use monotonic sample indices, 1600 samples/frame at 48k/30, ceil total with bounded final silence; variable scene spans; resolve authored relative/word-linked timing before render. Fail if words missing or event span impossible. Optional alignment worker.",
       "acceptance": "Repeated phrases resolved by IDs, not string search; monotonic/no overlap, frame counts exact; changed audio invalidates dependent scenes only.",
-      "status": "PENDING",
-      "evidence": []
+      "status": "COMPLETED",
+      "evidence": [
+        "docs/evidence/N04.02/report.json",
+        "docs/evidence/N04.02/test-log.txt",
+        "docs/TIMELINE.md"
+      ]
     },
     {
       "id": "N04.03",
