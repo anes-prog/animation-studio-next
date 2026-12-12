@@ -20,6 +20,7 @@ from ...runtime.store import RunStore
 from ...runtime.manifest import NodeSpec,digest,node_input_digest
 from ...runtime.locks import StoreError
 from .compiler import check_scene
+from .fonts import verify_font
 
 LOG_LIMIT=65536
 
@@ -113,6 +114,7 @@ def execute(raw,root,lock,revision):
     inventory=inspect(MATH_2D,lock_file=lock,scratch_dir=root)
     select(raw,{MATH_2D.id:inventory},development_probe=True)
     check_scene(data["scenes"][0])
+    verify_font(data)
     policy=resource("budgets.example.json")
     budget=policy["budget"]
     ffmpeg,ffprobe=(shutil.which(x) for x in ("ffmpeg","ffprobe"))

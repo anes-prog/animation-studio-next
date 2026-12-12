@@ -14,3 +14,6 @@ Worker verifies video format, every frame timestamp/count, full decode; supervis
 From an installed, compatible locked Python 3.12 environment on Linux:
 `python -I -m animation_studio.engines.manim_ce.supervisor JOB --work-dir EXISTING_OWNED_ROOT --lock-file profiles/math-2d/uv.lock --renderer-commit EXACT_TESTED_GIT_HEAD --development-probe`
 Job must be a new silent asset-free synthetic pilot, single scene, approved development budget ID, matching renderer commit, and supported graph. The commit argument is trusted local configuration, not independently measured installation identity; CI binds it to exact checkout and installed wheel. Existing work dirs never overwritten. No automatic retry. Error codes follow contract. All real test output belongs in the evidence report; no production approval inferred.
+
+## N02.02 extension
+The original N02.01 subset descriptions above are historical. See [current reusable visual operations](VISUAL_OPERATIONS.md) for the expanded compiler, trusted local font, path reveal, morph, group and camera restrictions and actual acceptance evidence. Production remains unapproved; generic CLI execution is still blocked.

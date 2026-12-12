@@ -13,26 +13,8 @@ class Selection:
     render_ready: bool = False
 
 
-def supported(scene):
-    # Initial subset deliberately narrower than the design catalog. Later
-    # qualification expands this list; no silent conversion to static imagery.
-    objects={o["id"]:o for o in scene["objects"]}
-    if any(o["type"] not in {"circle","rect","line","polyline","curve"} for o in objects.values()):
-        return False
-    if scene["camera"]["type"]!="fixed":
-        return False
-    if any(e["op"] not in {"create","fade","move","rotate","scale","animate_variable"} for e in scene["events"]):
-        return False
-    if any(r["type"]!="orbit" for r in scene["relations"]):
-        return False
-    if any(m["kind"] not in {"orbit","move","rotate","scale"} for m in scene["expected_motion"]):
-        return False
-    # Orbit endpoints may not have concurrent geometry or motion changes until
-    # composition semantics are implemented. Allow only the variable driver.
-    endpoints={r[k] for r in scene["relations"] for k in ("child","center")}
-    if any(e["target_id"] in endpoints for e in scene["events"]):
-        return False
-    return True
+from .manim_ce.support import supported
+from .manim_ce.fonts import check_font_manifest
 
 
 def select(raw: bytes, inventories, *, development_probe=False, profiles=None):
@@ -47,8 +29,9 @@ def select(raw: bytes, inventories, *, development_probe=False, profiles=None):
         raise ValidationError(3,"PROFILE_NOT_APPROVED","/scenes")
     if checked.legacy_fixture_budget:
         raise ValidationError(5,"LEGACY_FIXTURE_NOT_EXECUTABLE","/budget_id")
-    if data["audio_mode"]!="silent" or data["asset_manifest"]:
+    if data["audio_mode"]!="silent":
         raise ValidationError(3,"ASSET_OR_AUDIO_PROBE_UNSUPPORTED","/asset_manifest")
+    check_font_manifest(data)
     chosen=[]
     for i,scene in enumerate(data["scenes"]):
         pointer=f"/scenes/{i}"
