@@ -60,6 +60,13 @@ class RunStore:
             except FileExistsError as exc:
                 raise StoreError(8,"JOB_ALREADY_EXISTS") from exc
         plain(self.directory,directory=True)
+        if not self.create:
+            # Do not create a lock in an arbitrary existing uninitialized directory.
+            try:
+                plain(self.objects,directory=True)
+                plain(self.manifest)
+            except OSError as exc:
+                raise StoreError(7,"UNINITIALIZED_JOB_DIRECTORY") from exc
         lock=JobLock(self.directory/"job.lock")
         lock.__enter__()
         self.lock=lock
@@ -132,6 +139,14 @@ class RunStore:
                     self._verify_blob(meta)
         return {"run_id":self._data["run_id"],"succeeded":sum(r["state"]=="succeeded" for r in nodes.values()),
                 "nodes":len(nodes),"scope":"checkpoint_integrity_only"}
+
+    def output_path(self,node_id,name):
+        """Return a verified owned content-addressed path to a trusted local consumer."""
+        self.verify()
+        r=self._node(self._data,node_id)
+        require(r["state"]=="succeeded" and identifier(name) and name in r["outputs"],
+                "OUTPUT_NOT_COMMITTED",7)
+        return self.objects/r["outputs"][name]["sha256"]
 
     def recover(self):
         """Mark interrupted local work failed; never automatically rerun anything."""
