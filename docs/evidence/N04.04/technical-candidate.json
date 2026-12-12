@@ -1,0 +1,192 @@
+{
+  "schema_version": 1,
+  "task_id": "N04.04",
+  "result": "PASS_TECHNICAL_FRESH_NATIVE_NARRATED_PREVIEW_PENDING_OWNER_PLAYBACK",
+  "tested_source_commit": "f2ab059cf508f8a6c4455bdd97f9139fa78f5ef5",
+  "base_commit": "c616366de3b7a09537337fabf2032f02e63d4a5e",
+  "workflow_run": 49034957812,
+  "workflow_job": 150827486821,
+  "source_blobs": {
+    "examples/pilots/narrated/pilot.py": "a4c7425bb126d1724d66710574292719b609c28a",
+    "examples/pilots/narrated/lexical-map.json": "e5e137e8eaa6aabd3d542fe9083aa14af24814a3",
+    "examples/pilots/narrated/narration.json": "cd55f06f8548ecf14c6b905dd678705569fef47b",
+    "tests/unit/test_narrated_plan.py": "8c6ae76257ab2de63ef8549ee5ee272311c29736",
+    "profiles/math-2d/uv.lock": "8165d338c8707c2b88ddabb21ab0386a5e25ff1c",
+    ".github/workflows/n04-narrated.yml": "ec8a4774e5fc02f65a9377ed7b1c2bec08919d0e"
+  },
+  "tests": {
+    "passed": 160,
+    "skipped": 2,
+    "failed": 0
+  },
+  "actual": {
+    "active_caption_frames": 481,
+    "audio_sha256": "a0572944d8a50dcf2145bbe31ad5b0fabf43b631f4f9d7e0b368ad501e433dd2",
+    "caption_presence_all_frames": "PASS",
+    "commercial_voice_release": "BLOCKED",
+    "duration_seconds": 16.133333333333333,
+    "final_pad_samples": 546,
+    "frame_count": 484,
+    "full_decode": "PASS",
+    "human_playback": "NOT_RUN",
+    "independent_acoustic_alignment": "NOT_RUN",
+    "max_graph_marker_error_px": 0.7146262899627456,
+    "max_orbit_marker_error_px": 0.623203138097223,
+    "production_approved": false,
+    "scope": "fresh native Manim visual plus extended real speech and captions; development candidate",
+    "source_commit": "f2ab059cf508f8a6c4455bdd97f9139fa78f5ef5",
+    "speech_seconds": 16.121958333333332,
+    "timing_method": "predicted",
+    "video_pts": "PASS",
+    "video_sha256": "6050347296c0c63c3928896d00da57748bd489db1a0dfe388e8fe2b96ad4257c",
+    "word_count": 40,
+    "worker": {
+      "bytes": 146980,
+      "codec": "h264",
+      "decode": "PASS",
+      "fps": "30/1",
+      "frame_count": 484,
+      "height": 960,
+      "job_sha256": "bcd38bb1cb7d5bd9b0db8d3d41cbd67251c3811289e4b959c06de1a2d4e891f4",
+      "metrics": {
+        "captured_log_bytes": 0,
+        "log_limit_bytes": 65536,
+        "sample_interval_seconds": 0.2,
+        "sampled_peak_scratch_bytes": 213171,
+        "sampled_peak_tree_rss_bytes": 269410304,
+        "wall_seconds": 26.177
+      },
+      "pixel_format": "yuv420p",
+      "production_approved": false,
+      "profile_lock_sha256": "768014becc4a9db7261d2192ada9687f1c8c192c183ac6955e733f92a1d3afc6",
+      "pts": "PASS",
+      "renderer_commit": "f2ab059cf508f8a6c4455bdd97f9139fa78f5ef5",
+      "sar": "1:1",
+      "scene_id": "narrated_sine",
+      "scope": "synthetic_development_preview",
+      "sha256": "91694e42173f5f67c9da5d1143646c41e00d8efb6d97e092efe540e2fdece740",
+      "width": 540
+    }
+  },
+  "artifact": {
+    "id": 16643230269,
+    "bytes": 467625,
+    "archive_sha256": "sha256:29e9d561ab1d902eea572c5d5eb559d1cd7450b4677774ff264b362439807261",
+    "expires_at": "2027-01-11T22:34:56Z",
+    "files_sha256": {
+      "captions.ass": "51fdf09a4287286c0f59eab534a48440ea23e681636dc2addc279e03eedc2dc9",
+      "captions.json": "a9571f1582fce19832142c8349339274a1784f2b4691eb727efc0d8afcfa3e5a",
+      "captions.srt": "f328da0e2792eee269b26b286fd8ace75c267f35a121a51834a4f09aec2dd336",
+      "contact.jpg": "e0fb8436534a8a14869b2b1c6c854150d8c8c49acf5b745e2b540ea1fa13352a",
+      "font-copyright.txt": "63d3ba759d12804c5b31a9d5940d855c1820d1f5999e6b0872eb1c7ff045fbc9",
+      "input.json": "79602ff1c929c2c45fe5fdea5f0def1c5706d9b4894ddfabae57a1aef05c8990",
+      "job.json": "9ab69d98694c40ad913b041e7986c8d283e52c1a527cd314938611741f1d45ff",
+      "narrated.mp4": "6050347296c0c63c3928896d00da57748bd489db1a0dfe388e8fe2b96ad4257c",
+      "phase.json": "6e67bf9c176ad5ab25ba5b3e51310afd6ff2205f40be7f0383e4e5a03090d18a",
+      "report.json": "3b16851ca249c07544c03774f83ef8ae0fc11e5ca886b281e96e17d521bb47d6",
+      "rights.json": "62a150069ec10a6700d9310f9024a06e2954884b80c316f3a74afb5999f4114f",
+      "timeline.json": "617700c13ad815fd4c85761a46e19c48cc8efb056bd479d04ef3bc759336ce26"
+    }
+  },
+  "extended_voice_evidence": "docs/evidence/N04.04/extended-voice.json",
+  "setup": {
+    "math_2d_venv_bytes": 401750689,
+    "uv_cache_bytes": 45644709,
+    "setup_total_bytes": 447395398,
+    "manim": "0.22.1",
+    "numpy": "2.4.2",
+    "python": "3.12.16",
+    "network": "offline namespace with dropped UID for native render and verification"
+  },
+  "local_verification": {
+    "archive_and_all_12_entry_hashes": "PASS",
+    "full_decode": "PASS",
+    "exact_video_pts_all_484": "PASS",
+    "audio_container_samples": 774400,
+    "decoded_aac_samples": 775168,
+    "original_pcm_samples": 773854,
+    "decoded_aac_correlation_first_original_samples": 0.9994078602895352,
+    "caption_word_ids_order_coverage": "40/40",
+    "cue_count": 7,
+    "cue_warnings": [],
+    "max_cps": 18.98,
+    "caption_presence_frames": 481,
+    "decoded_caption_glyph_bounds_540": [
+      93,
+      692,
+      401,
+      740
+    ],
+    "max_orbit_error_px": 0.623203138097223,
+    "max_graph_error_px": 0.7146262899627456,
+    "phase_knots": [
+      [
+        0,
+        0
+      ],
+      [
+        13,
+        0
+      ],
+      [
+        67,
+        0.7853981633974483
+      ],
+      [
+        87,
+        0.7853981633974483
+      ],
+      [
+        107,
+        1.5707963267948966
+      ],
+      [
+        132,
+        4.71238898038469
+      ],
+      [
+        166,
+        6.283185307179586
+      ],
+      [
+        171,
+        6.283185307179586
+      ],
+      [
+        380,
+        12.566370614359172
+      ],
+      [
+        385,
+        12.566370614359172
+      ],
+      [
+        479,
+        18.84955592153876
+      ],
+      [
+        484,
+        18.84955592153876
+      ]
+    ],
+    "editorial_review": "Six actual sampled frames inspected: circle, moving radius and point, later two-cycle sine graph and captions visible; no visible clipping in sampled frames. Composition intentionally sparse; no actual phone or normal-speed human listening/playback claimed."
+  },
+  "gates": {
+    "A10": "PASS_DEVELOPMENT_ACTUAL_WAV",
+    "A11": "PASS_INTEGER_GRID_AND_WORD_ANCHORS_PREDICTED",
+    "A12": "PASS_TECHNICAL_PENDING_HUMAN",
+    "full_playback": "PENDING_OWNER_ATTESTATION",
+    "independent_acoustic_alignment": "NOT_RUN",
+    "commercial_release": "BLOCKED",
+    "production": "NOT_APPROVED"
+  },
+  "limits": [
+    "540x960 development preview only, no full-resolution or Windows qualification in this run.",
+    "Model-predicted word times are not independently acoustically aligned; owner full playback/readability/synchronization gate remains pending.",
+    "A16 loudness mastering and N06 final assembly validation not completed; AAC decoder padding beyond exact intended container duration remains distinct.",
+    "Native render peak tree RSS and scratch sampled; full mux/verification peak RSS not measured.",
+    "N04.03 is still open; PR20 stacked on exact caption candidate. Main/task registry unchanged; no approval by inference from request to execute."
+  ],
+  "api_requests": 0,
+  "publication": false
+}
