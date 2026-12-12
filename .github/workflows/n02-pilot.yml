@@ -1,0 +1,80 @@
+name: N02 original sine pilot
+on:
+  push:
+    branches: ['n02-03/full-resolution-pilot']
+    paths:
+      - '.github/workflows/n02-pilot.yml'
+      - 'src/animation_studio/engines/manim_ce/**'
+      - 'tests/engines/**'
+      - 'src/animation_studio/engines/selector.py'
+      - 'src/animation_studio/engines/registry.py'
+      - 'examples/pilots/sine_cycle.py'
+permissions:
+  contents: read
+concurrency:
+  group: n02-pilot-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      UV_NO_PROGRESS: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Lightweight software regression before native setup
+        run: |
+          python -m pip install --disable-pip-version-check .
+          python -m compileall -q src tests/engines
+          git diff --check 3baf0571966fa8542df80e638de30eb0e589b196 HEAD
+          git rev-parse HEAD
+          git hash-object src/animation_studio/engines/manim_ce/*.py src/animation_studio/engines/selector.py src/animation_studio/engines/registry.py tests/engines/test_pilot_resolution.py tests/engines/test_operations.py tests/engines/test_manim_worker.py examples/pilots/sine_cycle.py profiles/math-2d/uv.lock
+          python --version
+          python -m pip freeze
+          for suite in runtime engines contracts unit; do
+            env -i PATH="$PATH" HOME="$HOME" python -m unittest discover -s "tests/$suite" -p 'test_*.py' -v
+          done
+          env -i PATH="$PATH" HOME="$HOME" python -m unittest discover -s tests -p 'test_protocol*_v1.py' -v
+      - name: Explicit bounded dependency setup
+        env:
+          UV_CACHE_DIR: ${{ runner.temp }}/astudio-n02-cache
+        run: |
+          timeout 480 bash -euc '
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends build-essential python3-dev pkg-config libcairo2-dev libpango1.0-dev ffmpeg fontconfig fonts-dejavu-core time
+            python -m pip install --disable-pip-version-check uv==0.10.0
+            echo "768014becc4a9db7261d2192ada9687f1c8c192c183ac6955e733f92a1d3afc6  profiles/math-2d/uv.lock" | sha256sum -c -
+            PYTHON="$(command -v python)"
+            (cd profiles/math-2d && uv sync --locked --no-dev --python "$PYTHON")
+            uv pip install --python profiles/math-2d/.venv/bin/python .
+            echo "768014becc4a9db7261d2192ada9687f1c8c192c183ac6955e733f92a1d3afc6  profiles/math-2d/uv.lock" | sha256sum -c -
+            uv pip check --python profiles/math-2d/.venv/bin/python
+            du -sb profiles/math-2d/.venv "$UV_CACHE_DIR"
+            test "$(du -sb profiles/math-2d/.venv "$UV_CACHE_DIR" | awk "{s+=\$1} END {print s}")" -le 2147483648
+          '
+          ffmpeg -version | head -n 1
+          ffprobe -version | head -n 1
+          pkg-config --modversion cairo pango
+          profiles/math-2d/.venv/bin/python -c 'import manim,numpy; print("MANIM",manim.__version__,"NUMPY",numpy.__version__)'
+      - name: Render preview then full-resolution candidate
+        run: |
+          PY="$PWD/profiles/math-2d/.venv/bin/python"
+          mkdir -p "$RUNNER_TEMP/pilot-preview" "$RUNNER_TEMP/pilot-final" "$RUNNER_TEMP/pilot-home"
+          "$PY" examples/pilots/sine_cycle.py prepare examples/contracts/orbit-v1.json "$RUNNER_TEMP/pilot-inputs" "$(git rev-parse HEAD)"
+          for mode in preview final; do
+            env -i HOME="$RUNNER_TEMP/pilot-home" PATH="/usr/bin:/bin" LANG=C.UTF-8 "$PY" -I -m animation_studio.engines.manim_ce.supervisor "$RUNNER_TEMP/pilot-inputs/job.json" --work-dir "$RUNNER_TEMP/pilot-$mode" --lock-file profiles/math-2d/uv.lock --renderer-commit "$(git rev-parse HEAD)" --development-probe --resolution "$mode"
+          done
+          timeout 120 env -i HOME="$RUNNER_TEMP/pilot-home" PATH="/usr/bin:/bin" LANG=C.UTF-8 OPENBLAS_NUM_THREADS=2 OMP_NUM_THREADS=2 "$PY" examples/pilots/sine_cycle.py verify "$RUNNER_TEMP/pilot-preview" "$RUNNER_TEMP/pilot-final" "$RUNNER_TEMP/pilot-inputs" "$RUNNER_TEMP/pilot-artifact"
+          (cd "$RUNNER_TEMP/pilot-artifact" && sha256sum *)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: n02-03-sine-pilot
+          path: ${{ runner.temp }}/pilot-artifact/
+          if-no-files-found: error
+          retention-days: 30

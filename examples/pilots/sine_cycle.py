@@ -42,7 +42,7 @@ def prepare(template,out,revision):
     progress=[v/cumulative[-1] for v in cumulative]
     progress[-1]=1.
     objects=[
-        label("title","FROM CIRCLE TO WAVE",6.4,58),
+        label("title","FROM CIRCLE TO WAVE",6.4,46),
         label("subtitle","One turn. One sine cycle.",5.65,36,c="#B6C6D9"),
         obj("ring","polyline",[0,0],points=ring,style=stroke("#536A80",4)),
         line("circle_x",[CX-1.8,CY],[CX+1.8,CY],"#536A80",2),
@@ -100,8 +100,6 @@ def verify(preview_root,final_root,inputs,out):
     def screen(x,y): return (269.5+60*x,479.5-60*y)
     def expected(i):
         theta=2*math.pi*i/N
-        j=min(59,i//8)
-        f=(i-j*8)/8
         # Independent analytic interpolation bound: sine chord max error <= (2pi/60)^2/8.
         y=R*math.sin(theta)
         return screen(CX+R*math.cos(theta),CY+y),screen(X0+(X1-X0)*i/N,GY+y)
