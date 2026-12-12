@@ -69,6 +69,40 @@ def main():
     cpus=sorted(os.sched_getaffinity(0))
     os.sched_setaffinity(0,set(cpus[:2]))
     render()
+    verify_media(sys.argv[1],sys.argv[2])
+
+def verify_media(ffmpeg,ffprobe):
+    from fractions import Fraction
+    job=validate(Path("job.json").read_bytes()).job
+    expected=job.total_frames
+    raw=subprocess.check_output([ffprobe,"-v","error","-select_streams","v:0",
+        "-show_streams","-show_frames","-show_entries",
+        "stream=width,height,codec_name,pix_fmt,sample_aspect_ratio,r_frame_rate,avg_frame_rate,time_base:frame=best_effort_timestamp",
+        "-of","json","segment.mp4"],timeout=30)
+    info=json.loads(raw)
+    streams=info["streams"]
+    s=streams[0]
+    if len(streams)!=1 or (s["width"],s["height"],s["codec_name"],s["pix_fmt"],s["sample_aspect_ratio"])!=(540,960,"h264","yuv420p","1:1"):
+        raise RuntimeError("media shape")
+    if Fraction(s["r_frame_rate"])!=30 or Fraction(s["avg_frame_rate"])!=30:
+        raise RuntimeError("frame rate")
+    frames=info["frames"]
+    times=[int(f["best_effort_timestamp"])*Fraction(s["time_base"]) for f in frames]
+    if len(times)!=expected or any(t!=Fraction(i,30) for i,t in enumerate(times)):
+        raise RuntimeError("frame grid")
+    subprocess.run([ffmpeg,"-hide_banner","-loglevel","error","-xerror","-nostdin",
+                    "-threads","2","-i","segment.mp4","-f","null","-"],
+                   check=True,timeout=40)
+    path=Path("segment.mp4")
+    h=hashlib.sha256()
+    with path.open("rb") as stream:
+        for chunk in iter(lambda:stream.read(1048576),b""):
+            h.update(chunk)
+    result={"job_sha256":job.sha256,"scene_id":job.scene_ids[0],"frame_count":expected,
+            "width":540,"height":960,"fps":"30/1","sar":"1:1","codec":"h264",
+            "pixel_format":"yuv420p","decode":"PASS","pts":"PASS",
+            "sha256":h.hexdigest(),"bytes":path.stat().st_size}
+    Path("worker.json").write_text(json.dumps(result,sort_keys=True),encoding="utf-8")
 
 if __name__=="__main__":
     try:
