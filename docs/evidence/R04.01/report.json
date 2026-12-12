@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "task_id": "R04.01",
-  "scope": "HISTORICAL_MEASUREMENTS_CURRENT_SANDBOX_INVENTORY_AND_PROPOSED_BUDGET",
-  "result": "BLOCKED_PENDING_APPROVAL_AND_TARGET_PREFLIGHT",
+  "scope": "HISTORICAL_BASELINE_APPROVED_BUDGET_AND_ACTUAL_SELECTED_TARGET_CAPACITY",
+  "result": "PASS_APPROVED_BUDGET_AND_CAPACITY_SCOPE",
   "source_commit": "c20a81d0ad237107f96cdb7ba8b991ca1149333e",
   "budget_blob": "f059a6d676d3982e571e014213700c59692977f2",
   "acceptance_blob": "728ecacf24d4fd0e49fd09c189c98ca1b9862efe",
@@ -55,20 +55,66 @@
     "sandbox_inventory": "PASS",
     "proposal_consistency": "PASS_7_CHECKS",
     "negative_mutations": "PASS_6_REJECTIONS",
-    "user_approval": "BLOCKED",
-    "selected_target_preflight": "NOT_RUN",
-    "new_pilot_calibration": "NOT_RUN"
+    "user_approval": "PASS",
+    "selected_target_preflight": "PASS_CAPACITY_SCOPE_ONLY",
+    "new_pilot_calibration": "NOT_RUN",
+    "dependency_readiness": "BLOCKED_FFMPEG_FFPROBE_ABSENT_MANIM_SETUP_NOT_RUN"
   },
   "limits": [
-    "Selected Linux synthetic candidate has historical development evidence only; current target and user PC capacity not verified",
     "No formal full JSON Schema validation run for proposal wrapper; consistency check against nested budget keys and limits only",
     "Proposed bounds not observed new-pilot consumption",
     "No human playback or rights approval",
-    "Archived disk-before/disk-after files not available at attempted repository paths"
+    "Archived disk-before/disk-after files not available at attempted repository paths",
+    "Capacity passed on one ephemeral runner; fresh setup and preflight mandatory; no pilot rerender or new-pilot performance calibration."
   ],
   "api_requests": 0,
   "render_runs": 0,
-  "github_actions_runs_started": 0,
-  "approval": null,
-  "next_task": "R04.01"
+  "github_actions_runs_started": 1,
+  "approval": {
+    "actor": "project_owner",
+    "date": "2026-12-12",
+    "method": "explicit confirmation in project conversation",
+    "scope": "Linux GitHub synthetic development pilot only; production local; no paid services",
+    "approved_proposal_blob": "f059a6d676d3982e571e014213700c59692977f2"
+  },
+  "next_task": "N01.01",
+  "approved_budget_blob": "a7ac41be40f8ca4fc32dcf189a1a7ab7ffdb4828",
+  "updated_acceptance_blob": "859fa1d7d276ab6b01f3f1bba88af5cc639e5bcb",
+  "selected_target_capacity": {
+    "source_commit": "b291ed577a88b14d5528fbea75b003958807896d",
+    "run_id": 48907860228,
+    "job_id": 150415335212,
+    "script_blob": "3848046edd057d6a8ec2fa92bb5f7c79b5bc610f",
+    "tested_budget_blob": "1998529addde42351c234549cf343f65e584f7e2",
+    "command": "env -i PATH=\"$PATH\" HOME=\"$HOME\" python tools/probe_pilot_capacity.py",
+    "measurement": {
+      "actual_manim_setup": "NOT_RUN",
+      "actual_render": "NOT_RUN",
+      "affinity_cpus": 4,
+      "arch": "x86_64",
+      "cgroup_available_memory_bounds_bytes": [],
+      "cgroup_cpu_limits": [],
+      "checks": {
+        "approval_recorded": true,
+        "cpu": true,
+        "linux_x86_64": true,
+        "memory": true,
+        "no_paid_or_live": true,
+        "python_312": true,
+        "scratch": true
+      },
+      "effective_available_memory_bytes": 15530598400,
+      "effective_cpu_threads": 4,
+      "ffmpeg": null,
+      "ffprobe": null,
+      "free_scratch_bytes": 94445858816,
+      "host_available_memory_bytes": 15530598400,
+      "os": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+      "python": "3.12.16",
+      "result": "PASS_CAPACITY_SCOPE",
+      "scope": "CAPACITY_ONLY_NOT_RENDERER_READINESS"
+    },
+    "log_excerpt": "2026-12-12T00:43:49.6788896Z R04_CAPACITY_JSON={\"actual_manim_setup\": \"NOT_RUN\", \"actual_render\": \"NOT_RUN\", \"affinity_cpus\": 4, \"arch\": \"x86_64\", \"cgroup_available_memory_bounds_bytes\": [], \"cgroup_cpu_limits\": [], \"checks\": {\"approval_recorded\": true, \"cpu\": true, \"linux_x86_64\": true, \"memory\": true, \"no_paid_or_live\": true, \"python_312\": true, \"scratch\": true}, \"effective_available_memory_bytes\": 15530598400, \"effective_cpu_threads\": 4, \"ffmpeg\": null, \"ffprobe\": null, \"free_scratch_bytes\": 94445858816, \"host_available_memory_bytes\": 15530598400, \"os\": \"Linux-7.0.0-1018-aws-x86_64-with-glibc2.39\", \"python\": \"3.12.16\", \"result\": \"PASS_CAPACITY_SCOPE\", \"scope\": \"CAPACITY_ONLY_NOT_RENDERER_READINESS\"}"
+  },
+  "next_integrated_task": "C04.01"
 }
