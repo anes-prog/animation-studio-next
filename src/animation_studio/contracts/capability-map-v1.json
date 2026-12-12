@@ -1,0 +1,777 @@
+{
+  "schema_version": "1.0",
+  "protocol_schema_blob": "f3836fe0b7ed47614dc6e9ac8900499531a220c5",
+  "source_revision": "16ea443e2a5f1d79db0a721161411ce916d6e733",
+  "scope": "DESIGN_ONLY",
+  "approved_profiles": [],
+  "profiles": [
+    {
+      "id": "math-2d",
+      "state": "candidate",
+      "renderer": "ManimCE 0.22.1 Cairo",
+      "python": "3.12 candidate",
+      "os": "Linux development probe only",
+      "dependency_lock": "profiles/math-2d/uv.lock",
+      "lock_sha256": "768014becc4a9db7261d2192ada9687f1c8c192c183ac6955e733f92a1d3afc6",
+      "dependencies": [
+        "ManimCE",
+        "NumPy",
+        "Pycairo/Cairo",
+        "ManimPango/Pango",
+        "FFmpeg",
+        "approved local fonts"
+      ],
+      "not_approved": [
+        "production",
+        "Windows",
+        "commercial rights",
+        "all mapped features"
+      ]
+    }
+  ],
+  "sources": {
+    "arc": {
+      "repo": "ManimCommunity/manim",
+      "revision": "16ea443e2a5f1d79db0a721161411ce916d6e733",
+      "path": "manim/mobject/geometry/arc.py",
+      "blob": "a347f765ed2b5ac6782cd5aaebc2a9e7caebccb6"
+    },
+    "rect": {
+      "repo": "ManimCommunity/manim",
+      "revision": "16ea443e2a5f1d79db0a721161411ce916d6e733",
+      "path": "manim/mobject/geometry/polygram.py",
+      "blob": "fde6474bb57022c5cf832918f2645b48c93cca91"
+    },
+    "line": {
+      "repo": "ManimCommunity/manim",
+      "revision": "16ea443e2a5f1d79db0a721161411ce916d6e733",
+      "path": "manim/mobject/geometry/line.py",
+      "blob": "8ba7b5ea4fcc4199c30f2f2faffca7bdf2e437d8"
+    },
+    "vm": {
+      "repo": "ManimCommunity/manim",
+      "revision": "16ea443e2a5f1d79db0a721161411ce916d6e733",
+      "path": "manim/mobject/types/vectorized_mobject.py",
+      "blob": "700f1bf4895e0bd8df6f67860b6f210a9bc2a764"
+    },
+    "text": {
+      "repo": "ManimCommunity/manim",
+      "revision": "16ea443e2a5f1d79db0a721161411ce916d6e733",
+      "path": "manim/mobject/text/text_mobject.py",
+      "blob": "62e7d8e463c11caaa0f7ea2a313c21b0ebc8b73d"
+    },
+    "axes": {
+      "repo": "ManimCommunity/manim",
+      "revision": "16ea443e2a5f1d79db0a721161411ce916d6e733",
+      "path": "manim/mobject/graphing/coordinate_systems.py",
+      "blob": "bfbe80bbcdc7e51b350c2363c2db6f60e0ede372"
+    },
+    "tracker": {
+      "repo": "ManimCommunity/manim",
+      "revision": "16ea443e2a5f1d79db0a721161411ce916d6e733",
+      "path": "manim/mobject/value_tracker.py",
+      "blob": "947a3c001feb9c2191ffbae9cb5bd3834ce64d8a"
+    },
+    "create": {
+      "repo": "ManimCommunity/manim",
+      "revision": "16ea443e2a5f1d79db0a721161411ce916d6e733",
+      "path": "manim/animation/creation.py",
+      "blob": "f79b6ec1976011161588fbe55e29657f8ca5bdd8"
+    },
+    "fade": {
+      "repo": "ManimCommunity/manim",
+      "revision": "16ea443e2a5f1d79db0a721161411ce916d6e733",
+      "path": "manim/animation/fading.py",
+      "blob": "19da90ba2deb4e6f556b3cec53c6f31883994de4"
+    },
+    "rotate": {
+      "repo": "ManimCommunity/manim",
+      "revision": "16ea443e2a5f1d79db0a721161411ce916d6e733",
+      "path": "manim/animation/rotation.py",
+      "blob": "f47b0b69457a2c88986f64222bea7db2602b3895"
+    },
+    "path": {
+      "repo": "ManimCommunity/manim",
+      "revision": "16ea443e2a5f1d79db0a721161411ce916d6e733",
+      "path": "manim/animation/movement.py",
+      "blob": "c00f45e3c537802a7d6ca9f88d6fd1d3716e6464"
+    },
+    "mobject": {
+      "repo": "ManimCommunity/manim",
+      "revision": "16ea443e2a5f1d79db0a721161411ce916d6e733",
+      "path": "manim/mobject/mobject.py",
+      "blob": "a68ae33bbd893bf8186abe509aac467b7ab38a18"
+    },
+    "camera": {
+      "repo": "ManimCommunity/manim",
+      "revision": "16ea443e2a5f1d79db0a721161411ce916d6e733",
+      "path": "manim/camera/moving_camera.py",
+      "blob": "3bb61120d229f0999f720f230ebb4574e371a79f"
+    },
+    "rate": {
+      "repo": "ManimCommunity/manim",
+      "revision": "16ea443e2a5f1d79db0a721161411ce916d6e733",
+      "path": "manim/utils/rate_functions.py",
+      "blob": "8b0ff66a2241f82e7aefacb371100345914b1cbf"
+    },
+    "transform": {
+      "repo": "ManimCommunity/manim",
+      "revision": "16ea443e2a5f1d79db0a721161411ce916d6e733",
+      "path": "manim/animation/transform.py",
+      "blob": "e33114812c14d709a30ae4b340a2ace86dbac5f4"
+    },
+    "scene": {
+      "repo": "ManimCommunity/manim",
+      "revision": "16ea443e2a5f1d79db0a721161411ce916d6e733",
+      "path": "manim/scene/scene.py",
+      "blob": "29f69d5c52be26c99b91d52a9943ee860613fb7a"
+    },
+    "moving_scene": {
+      "repo": "ManimCommunity/manim",
+      "revision": "16ea443e2a5f1d79db0a721161411ce916d6e733",
+      "path": "manim/scene/moving_camera_scene.py",
+      "blob": "70157898eff88f895b95ff4578eed852c167ed32"
+    }
+  },
+  "entries": [
+    {
+      "kind": "object",
+      "id": "circle",
+      "capabilities": [
+        "geometry"
+      ],
+      "status": "candidate",
+      "profile_id": "math-2d",
+      "api": "Circle(radius=r); move_to(center)",
+      "sources": [
+        "arc",
+        "mobject"
+      ],
+      "constraints": "Finite positive radius; native 3-vector z=0; set absolute transforms from base geometry.",
+      "acceptance": "A03,A07,A08"
+    },
+    {
+      "kind": "object",
+      "id": "rect",
+      "capabilities": [
+        "geometry"
+      ],
+      "status": "candidate",
+      "profile_id": "math-2d",
+      "api": "Rectangle(width=w,height=h); move_to(center)",
+      "sources": [
+        "rect",
+        "mobject"
+      ],
+      "constraints": "Finite positive dimensions; immutable base geometry.",
+      "acceptance": "A03,A07,A08"
+    },
+    {
+      "kind": "object",
+      "id": "line",
+      "capabilities": [
+        "geometry"
+      ],
+      "status": "candidate",
+      "profile_id": "math-2d",
+      "api": "Line(start,end)",
+      "sources": [
+        "line"
+      ],
+      "constraints": "Distinct endpoints in local logical coordinates; reject zero-length line.",
+      "acceptance": "A03,A07"
+    },
+    {
+      "kind": "object",
+      "id": "polyline",
+      "capabilities": [
+        "geometry"
+      ],
+      "status": "candidate",
+      "profile_id": "math-2d",
+      "api": "VMobject().set_points_as_corners(points)",
+      "sources": [
+        "vm"
+      ],
+      "constraints": "At least two distinct points; points local to object origin; reject degenerate path.",
+      "acceptance": "A03,A07"
+    },
+    {
+      "kind": "object",
+      "id": "text",
+      "capabilities": [
+        "geometry",
+        "text"
+      ],
+      "status": "candidate",
+      "profile_id": "math-2d",
+      "api": "Text(text, font=trusted_family, disable_ligatures=...)",
+      "sources": [
+        "text",
+        "vm"
+      ],
+      "constraints": "Font ID resolves to verified local font and family; font size in logical/pixel mapping calibrated; plain text only, no MarkupText or TeX; block missing font; alignment via measured bbox.",
+      "acceptance": "A08,A18"
+    },
+    {
+      "kind": "object",
+      "id": "axes",
+      "capabilities": [
+        "geometry",
+        "graph"
+      ],
+      "status": "candidate",
+      "profile_id": "math-2d",
+      "api": "Axes(x_range=[min,max,step], y_range=[min,max,step], x_length=..., y_length=...) ; c2p",
+      "sources": [
+        "axes"
+      ],
+      "constraints": "Trusted style sets lengths/tick budget; finite bounded ranges; reject excessive ticks; separate logical positions from numeric data coordinates.",
+      "acceptance": "A03,A09"
+    },
+    {
+      "kind": "object",
+      "id": "curve",
+      "capabilities": [
+        "geometry",
+        "graph"
+      ],
+      "status": "candidate",
+      "profile_id": "math-2d",
+      "api": "VMobject().set_points_as_corners(sampled_points)",
+      "sources": [
+        "vm"
+      ],
+      "constraints": "Sampled points only; no arbitrary callable/function string; no smoothing that changes numeric meaning.",
+      "acceptance": "A07,A09"
+    },
+    {
+      "kind": "object",
+      "id": "group",
+      "capabilities": [
+        "geometry",
+        "group"
+      ],
+      "status": "candidate",
+      "profile_id": "math-2d",
+      "api": "VGroup(*resolved_children)",
+      "sources": [
+        "vm",
+        "mobject"
+      ],
+      "constraints": "Acyclic, one parent, deterministic order. Define local-to-world transforms; candidate subset excludes group/descendant concurrent transforms and relation endpoints inside transformed groups until qualified.",
+      "acceptance": "A03,A07"
+    },
+    {
+      "kind": "event",
+      "id": "create",
+      "capabilities": [
+        "geometry",
+        "continuous_motion"
+      ],
+      "status": "candidate",
+      "profile_id": "math-2d",
+      "api": "Create(obj,run_time=n/30,rate_func=trusted_easing)",
+      "sources": [
+        "create",
+        "scene"
+      ],
+      "constraints": "Only path-bearing leaf VMobject initial reveal; text/group/axes creation unsupported until qualified. No simultaneous visibility write. Exact boundary lifecycle.",
+      "acceptance": "A03,A07,A11"
+    },
+    {
+      "kind": "event",
+      "id": "fade",
+      "capabilities": [
+        "geometry",
+        "continuous_motion"
+      ],
+      "status": "candidate",
+      "profile_id": "math-2d",
+      "api": "VMobject.set_opacity from explicit start/end values; FadeIn/FadeOut only where lifecycle matches",
+      "sources": [
+        "vm",
+        "fade"
+      ],
+      "constraints": "Opacity interpolation must preserve base style alpha; object ID remains registered even when invisible. Group fade plus child visibility writes unsupported.",
+      "acceptance": "A03,A07,A17"
+    },
+    {
+      "kind": "event",
+      "id": "move",
+      "capabilities": [
+        "geometry",
+        "continuous_motion"
+      ],
+      "status": "candidate",
+      "profile_id": "math-2d",
+      "api": "Mobject.move_to(absolute_position)",
+      "sources": [
+        "mobject"
+      ],
+      "constraints": "Evaluate position from endpoints per frame; no cumulative shift; reject relation-owned position or conflicting ancestor transform.",
+      "acceptance": "A03,A07"
+    },
+    {
+      "kind": "event",
+      "id": "rotate",
+      "capabilities": [
+        "geometry",
+        "continuous_motion"
+      ],
+      "status": "candidate",
+      "profile_id": "math-2d",
+      "api": "Rotate or Mobject.rotate(angle,about_point=trusted_pivot)",
+      "sources": [
+        "rotate",
+        "mobject"
+      ],
+      "constraints": "Radians, z axis, pivot object center; reconstruct from immutable base and absolute angle, not incremental rotation; reject conflicting relation/group semantics.",
+      "acceptance": "A03,A07"
+    },
+    {
+      "kind": "event",
+      "id": "scale",
+      "capabilities": [
+        "geometry",
+        "continuous_motion"
+      ],
+      "status": "candidate",
+      "profile_id": "math-2d",
+      "api": "Mobject.scale(factor,about_point=trusted_pivot)",
+      "sources": [
+        "mobject",
+        "vm"
+      ],
+      "constraints": "Absolute positive scale; ratio against baseline, not repeated cumulative scaling; geometry and stroke scaling policy explicit.",
+      "acceptance": "A03,A07"
+    },
+    {
+      "kind": "event",
+      "id": "style",
+      "capabilities": [
+        "geometry",
+        "continuous_motion",
+        "style"
+      ],
+      "status": "candidate",
+      "profile_id": "math-2d",
+      "api": "VMobject.set_fill / set_stroke",
+      "sources": [
+        "vm"
+      ],
+      "constraints": "Resolved style defaults, interpolate explicit colors/width; unsupported gradient, missing style semantics, cross-family changes block; no visual replacement.",
+      "acceptance": "A03,A07,A17"
+    },
+    {
+      "kind": "event",
+      "id": "morph",
+      "capabilities": [
+        "geometry",
+        "continuous_motion",
+        "morph"
+      ],
+      "status": "candidate",
+      "profile_id": "math-2d",
+      "api": "Transform(source,target.copy(),run_time=n/30)",
+      "sources": [
+        "transform",
+        "scene"
+      ],
+      "constraints": "Candidate only leaf circle/rect/path pairs with validated topology and no relation/group involvement; retain source ID; destination is a template geometry snapshot, not second active visible instance; block ambiguous target lifecycle.",
+      "acceptance": "A03,A07"
+    },
+    {
+      "kind": "event",
+      "id": "animate_variable",
+      "capabilities": [
+        "continuous_motion"
+      ],
+      "status": "candidate",
+      "profile_id": "math-2d",
+      "api": "ValueTracker.set_value or trusted absolute frame sampler",
+      "sources": [
+        "tracker",
+        "mobject"
+      ],
+      "constraints": "Only referenced bounded variables, start/end values continuous or explicit transition; owning-object updater dependency order; no arbitrary callback.",
+      "acceptance": "A03,A07,A09"
+    },
+    {
+      "kind": "event",
+      "id": "camera_pan",
+      "capabilities": [
+        "camera",
+        "continuous_motion"
+      ],
+      "status": "candidate",
+      "profile_id": "math-2d",
+      "api": "MovingCameraScene.camera.frame.move_to",
+      "sources": [
+        "camera",
+        "moving_scene",
+        "mobject"
+      ],
+      "constraints": "Animated camera only; absolute world center; shared pan+zoom combined by trusted frame state, not conflicting animate calls; screen captions separate.",
+      "acceptance": "A08,A17,A21"
+    },
+    {
+      "kind": "event",
+      "id": "camera_zoom",
+      "capabilities": [
+        "camera",
+        "continuous_motion"
+      ],
+      "status": "candidate",
+      "profile_id": "math-2d",
+      "api": "MovingCameraScene.camera.frame.scale or set_width from base width/zoom",
+      "sources": [
+        "camera",
+        "moving_scene",
+        "mobject"
+      ],
+      "constraints": "Zoom positive; maintain 9:16; zoom>1 narrows world width; reject unsupported camera composition; sample screen coordinates.",
+      "acceptance": "A08,A17,A21"
+    },
+    {
+      "kind": "relation",
+      "id": "orbit",
+      "capabilities": [
+        "geometry",
+        "continuous_motion"
+      ],
+      "status": "candidate",
+      "profile_id": "math-2d",
+      "api": "math.sin/cos + ValueTracker + owning-object move_to",
+      "sources": [
+        "tracker",
+        "mobject"
+      ],
+      "constraints": "Center plus r*[cos(theta),sin(theta)]; evaluate dependency DAG in world space, leaf endpoints only; no physics claim; no relation position collision.",
+      "acceptance": "A03,A07,A09"
+    },
+    {
+      "kind": "relation",
+      "id": "follow_path",
+      "capabilities": [
+        "geometry",
+        "continuous_motion"
+      ],
+      "status": "candidate",
+      "profile_id": "math-2d",
+      "api": "VMobject.set_points_as_corners; Mobject.move_to(trusted arc-length sample)",
+      "sources": [
+        "vm",
+        "path",
+        "mobject"
+      ],
+      "constraints": "Progress [0,1]; deterministic piecewise-linear arc length including transformed world points; nonzero length; MoveAlongPath not used unless parameterization proven equivalent. No group/animated-path ambiguity until tested.",
+      "acceptance": "A03,A07,A09"
+    },
+    {
+      "kind": "camera",
+      "id": "fixed",
+      "capabilities": [
+        "geometry"
+      ],
+      "status": "candidate",
+      "profile_id": "math-2d",
+      "api": "Scene + fixed logical frame",
+      "sources": [
+        "scene"
+      ],
+      "constraints": "Default center/zoom only unless fixed transformed frame qualified; forbid camera events.",
+      "acceptance": "A08"
+    },
+    {
+      "kind": "camera",
+      "id": "animated",
+      "capabilities": [
+        "camera"
+      ],
+      "status": "candidate",
+      "profile_id": "math-2d",
+      "api": "MovingCameraScene; camera.frame",
+      "sources": [
+        "camera",
+        "moving_scene"
+      ],
+      "constraints": "Pan/zoom only; no 3D rotation; measured moving-camera budget.",
+      "acceptance": "A08,A21"
+    },
+    {
+      "kind": "easing",
+      "id": "linear",
+      "capabilities": [
+        "continuous_motion"
+      ],
+      "status": "candidate",
+      "profile_id": "math-2d",
+      "api": "alpha",
+      "sources": [
+        "rate"
+      ],
+      "constraints": "alpha=clamp((f-start)/(end-start),0,1); end state carried, not extra frame.",
+      "acceptance": "A03,A11"
+    },
+    {
+      "kind": "easing",
+      "id": "smooth",
+      "capabilities": [
+        "continuous_motion"
+      ],
+      "status": "candidate",
+      "profile_id": "math-2d",
+      "api": "alpha*alpha*(3-2*alpha) (trusted compiler cubic)",
+      "sources": [
+        "rate"
+      ],
+      "constraints": "Explicit cubic smoothstep; not Manim smooth logistic; adapter consumes sampled values or matching trusted rate_func.",
+      "acceptance": "A03,A11"
+    },
+    {
+      "kind": "easing",
+      "id": "ease_in",
+      "capabilities": [
+        "continuous_motion"
+      ],
+      "status": "candidate",
+      "profile_id": "math-2d",
+      "api": "ease_in_quad(alpha) = alpha**2",
+      "sources": [
+        "rate"
+      ],
+      "constraints": "No model-selected function; fixed quadratic.",
+      "acceptance": "A03,A11"
+    },
+    {
+      "kind": "easing",
+      "id": "ease_out",
+      "capabilities": [
+        "continuous_motion"
+      ],
+      "status": "candidate",
+      "profile_id": "math-2d",
+      "api": "ease_out_quad(alpha) = 1-(1-alpha)**2",
+      "sources": [
+        "rate"
+      ],
+      "constraints": "No model-selected function; fixed quadratic.",
+      "acceptance": "A03,A11"
+    },
+    {
+      "kind": "expected_motion",
+      "id": "orbit",
+      "capabilities": [
+        "geometry",
+        "continuous_motion"
+      ],
+      "status": "candidate",
+      "profile_id": "math-2d",
+      "api": "Independent verifier: world centroid relative to center and expected angle",
+      "sources": [
+        "scene"
+      ],
+      "constraints": "Declaration is a quality assertion, not executable action. Reject unsupported or absent intended motion; allow justified holds only with explicit review.",
+      "acceptance": "A07,A17"
+    },
+    {
+      "kind": "expected_motion",
+      "id": "path",
+      "capabilities": [
+        "geometry",
+        "continuous_motion"
+      ],
+      "status": "candidate",
+      "profile_id": "math-2d",
+      "api": "Independent verifier: centroid vs cumulative arc-length oracle",
+      "sources": [
+        "scene"
+      ],
+      "constraints": "Declaration is a quality assertion, not executable action. Reject unsupported or absent intended motion; allow justified holds only with explicit review.",
+      "acceptance": "A07,A17"
+    },
+    {
+      "kind": "expected_motion",
+      "id": "move",
+      "capabilities": [
+        "geometry",
+        "continuous_motion"
+      ],
+      "status": "candidate",
+      "profile_id": "math-2d",
+      "api": "Independent verifier: absolute centroid trajectory",
+      "sources": [
+        "scene"
+      ],
+      "constraints": "Declaration is a quality assertion, not executable action. Reject unsupported or absent intended motion; allow justified holds only with explicit review.",
+      "acceptance": "A07,A17"
+    },
+    {
+      "kind": "expected_motion",
+      "id": "rotate",
+      "capabilities": [
+        "geometry",
+        "continuous_motion"
+      ],
+      "status": "candidate",
+      "profile_id": "math-2d",
+      "api": "Independent verifier: orientation of asymmetric geometry",
+      "sources": [
+        "scene"
+      ],
+      "constraints": "Declaration is a quality assertion, not executable action. Reject unsupported or absent intended motion; allow justified holds only with explicit review.",
+      "acceptance": "A07,A17"
+    },
+    {
+      "kind": "expected_motion",
+      "id": "scale",
+      "capabilities": [
+        "geometry",
+        "continuous_motion"
+      ],
+      "status": "candidate",
+      "profile_id": "math-2d",
+      "api": "Independent verifier: bbox/area against expected scale",
+      "sources": [
+        "scene"
+      ],
+      "constraints": "Declaration is a quality assertion, not executable action. Reject unsupported or absent intended motion; allow justified holds only with explicit review.",
+      "acceptance": "A07,A17"
+    },
+    {
+      "kind": "expected_motion",
+      "id": "morph",
+      "capabilities": [
+        "geometry",
+        "continuous_motion",
+        "morph"
+      ],
+      "status": "candidate",
+      "profile_id": "math-2d",
+      "api": "Independent verifier: outline and area checkpoints plus identity",
+      "sources": [
+        "scene"
+      ],
+      "constraints": "Declaration is a quality assertion, not executable action. Reject unsupported or absent intended motion; allow justified holds only with explicit review.",
+      "acceptance": "A07,A17"
+    },
+    {
+      "kind": "expected_motion",
+      "id": "style",
+      "capabilities": [
+        "geometry",
+        "continuous_motion",
+        "style"
+      ],
+      "status": "candidate",
+      "profile_id": "math-2d",
+      "api": "Independent verifier: fill/stroke region samples, not only pixel difference",
+      "sources": [
+        "scene"
+      ],
+      "constraints": "Declaration is a quality assertion, not executable action. Reject unsupported or absent intended motion; allow justified holds only with explicit review.",
+      "acceptance": "A07,A17"
+    },
+    {
+      "kind": "expected_motion",
+      "id": "graph",
+      "capabilities": [
+        "geometry",
+        "continuous_motion",
+        "graph"
+      ],
+      "status": "candidate",
+      "profile_id": "math-2d",
+      "api": "Independent verifier: numeric sample vs pixel-space projection",
+      "sources": [
+        "scene"
+      ],
+      "constraints": "Declaration is a quality assertion, not executable action. Reject unsupported or absent intended motion; allow justified holds only with explicit review.",
+      "acceptance": "A07,A17"
+    },
+    {
+      "kind": "expected_motion",
+      "id": "camera",
+      "capabilities": [
+        "camera",
+        "continuous_motion"
+      ],
+      "status": "candidate",
+      "profile_id": "math-2d",
+      "api": "Independent verifier: screen-space projection of fixed target",
+      "sources": [
+        "scene"
+      ],
+      "constraints": "Declaration is a quality assertion, not executable action. Reject unsupported or absent intended motion; allow justified holds only with explicit review.",
+      "acceptance": "A07,A17"
+    }
+  ],
+  "extension_policy": {
+    "status": "unsupported_in_v1",
+    "equations": {
+      "candidate": "SymPy typed AST -> trusted numeric samples or reviewed equation renderer",
+      "allowed_nodes": [
+        "literal",
+        "var",
+        "add",
+        "mul",
+        "div",
+        "sin",
+        "cos"
+      ],
+      "forbidden": [
+        "sympify string",
+        "parse_expr string",
+        "eval",
+        "raw LaTeX",
+        "dynamic imports"
+      ],
+      "guards": [
+        "versioned closed AST schema",
+        "depth/node/exponent/sample/time limits",
+        "finite numeric oracle",
+        "safe TeX pipeline if separately approved"
+      ]
+    },
+    "ode": {
+      "candidate": "SciPy solve_ivp with trusted RHS built from typed AST; t_eval=frame grid",
+      "guards": [
+        "units",
+        "initial conditions",
+        "solver success",
+        "finite values",
+        "error tolerance"
+      ]
+    },
+    "rigid_body": {
+      "candidate": "Pymunk Space.step(1/120), four substeps/frame at 30fps",
+      "guards": [
+        "fixed seed and ordering",
+        "bounded bodies/contacts",
+        "unit conversion",
+        "measured numeric tolerance"
+      ]
+    },
+    "sources": [
+      "https://docs.sympy.org/latest/modules/core.html",
+      "https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.solve_ivp.html",
+      "https://www.pymunk.org/en/7.2.0/pymunk.html"
+    ],
+    "future_task": "N07"
+  },
+  "selection_policy": {
+    "approved_only": true,
+    "unknown_capability": "BLOCK_UNSUPPORTED",
+    "unsupported_combination": "BLOCK_UNSUPPORTED",
+    "unapproved_profile": "BLOCK_UNAPPROVED",
+    "missing_dependency": "BLOCK_DEPENDENCY",
+    "budget_exceeded": "BLOCK_BUDGET",
+    "automatic_fallback": false,
+    "model_controls_package": false,
+    "derive_capabilities_from_graph": true,
+    "declared_capabilities_must_cover_derived": true,
+    "stable_tie_break": "trusted priority then profile ID",
+    "runtime_selector_task": "N01.03"
+  }
+}

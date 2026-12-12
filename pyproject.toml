@@ -16,4 +16,4 @@ astudio = "animation_studio.cli:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-animation_studio = ["defaults.json", "_protocol/schemas/*.json"]
+animation_studio = ["defaults.json", "_protocol/schemas/*.json", "contracts/*.json"]

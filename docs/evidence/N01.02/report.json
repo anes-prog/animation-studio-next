@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "task_id": "N01.02",
+  "scope": "INSTALLED_OFFLINE_STATIC_SEMANTIC_VALIDATOR_AND_AFFECTED_REGRESSION",
+  "result": "PASS_STATIC_SEMANTIC_SCOPE",
+  "source_commit": "5bce21f70911d110f6afc2b5327036d9df251b7a",
+  "base_commit": "e77ed4fa757f627331f3a57a0361520e01104187",
+  "workflow_run": 48911620229,
+  "workflow_job": 150428163587,
+  "environment": {
+    "os": "Ubuntu 24.04 Linux",
+    "python": "3.12.16",
+    "jsonschema": "4.26.0",
+    "attrs": "26.1.0",
+    "referencing": "0.37.0",
+    "rpds_py": "2026.9.1",
+    "jsonschema_specifications": "2025.9.1",
+    "typing_extensions": "4.16.0"
+  },
+  "commands": [
+    "python -m pip install --disable-pip-version-check .",
+    "python -m compileall -q src tests/unit tests/contracts",
+    "git diff --check e77ed4fa757f627331f3a57a0361520e01104187 HEAD",
+    "installed CLI smoke outside checkout",
+    "env -i PATH=\"$PATH\" HOME=\"$HOME\" python -m unittest discover -s tests/contracts -p 'test_*.py' -v",
+    "env -i PATH=\"$PATH\" HOME=\"$HOME\" python -m unittest discover -s tests/unit -p 'test_*.py' -v",
+    "env -i PATH=\"$PATH\" HOME=\"$HOME\" python -m unittest discover -s tests -p 'test_protocol*_v1.py' -v"
+  ],
+  "source_blobs": {
+    "src/animation_studio/contracts/semantic.py": "935b10363094f065fd6195cf5ed406f8604f1e70",
+    "src/animation_studio/contracts/capability-map-v1.json": "ff047f9e26e33488794400517250555586980fd5",
+    "src/animation_studio/contracts/budgets.example.json": "a7ac41be40f8ca4fc32dcf189a1a7ab7ffdb4828",
+    "tests/contracts/test_semantic.py": "e7e859a189de247decf5073f3a05a31826b9f66e",
+    "pyproject.toml": "f62ef4eae22414ffcdd527bfb493abba26620fa6",
+    "src/animation_studio/cli.py": "25757544190229f7793d206751afd3f43ef63fe4",
+    "src/animation_studio/defaults.json": "4a1bce832fdefdd53693a88c5930d546a0945b13",
+    "tests/unit/test_cli.py": "3b8baa38384e5d6d05cfe8c5d3230364cb9bcaf9",
+    "src/animation_studio/_protocol/tools/validate_protocol_v1.py": "c38b4bf513ef991eb9515e710f0190f81823c821",
+    "src/animation_studio/_protocol/schemas/protocol-v1.schema.json": "f3836fe0b7ed47614dc6e9ac8900499531a220c5"
+  },
+  "wheel": {
+    "name": "animation_studio_next-0.1.0-py3-none-any.whl",
+    "bytes": 25989,
+    "sha256": "a5052022ce919e2f10dac9a9256c2b88279adb1bb0123a2cadeb2edbe7abb79f",
+    "artifact_retained": false
+  },
+  "tests": {
+    "targeted_passed": 21,
+    "cli_regression_passed": 17,
+    "protocol_regression_passed": 32,
+    "total_passed": 70,
+    "failed": 0,
+    "skipped": 0,
+    "targeted_seconds": 1.71,
+    "cli_seconds": 0.859,
+    "protocol_seconds": 8.747
+  },
+  "checks": {
+    "A01_static_input": "PASS",
+    "A02_lexical_asset_paths_and_closed_schema": "PASS",
+    "A02_worker_symlink_and_race_safe_open": "NOT_RUN",
+    "A03_graph_and_geometry": "PASS_STATIC",
+    "A04_catalog_capability_declarations": "PASS_STATIC",
+    "A04_profile_selection": "PENDING_N01_03",
+    "A05_static_counts": "PASS",
+    "A05_runtime_resource_enforcement": "NOT_RUN",
+    "canonical_fixture_compatibility": "PASS",
+    "structurally_distinct_scenes": "PASS",
+    "installed_cli": "PASS",
+    "actual_asset_bytes": "NOT_RUN",
+    "actual_render": "NOT_RUN",
+    "windows": "NOT_RUN"
+  },
+  "limits": [
+    "Only the approved synthetic pilot budget applies; production remains blocked",
+    "Lexical asset path and declared-byte checks are not actual file verification or sandbox isolation",
+    "Cross-field semantic errors may identify a whole scene or root rather than an individual field",
+    "Approved profiles, unsupported combinations, dependency/resource preflight and execution belong to N01.03 and later tasks",
+    "No media quality or scientific correctness inferred from validation"
+  ],
+  "api_requests": 0,
+  "render_runs": 0,
+  "github_actions_runs_started": 1,
+  "publication": false,
+  "next_task": "N01.03"
+}
