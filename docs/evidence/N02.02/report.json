@@ -1,0 +1,419 @@
+{
+  "schema_version": 1,
+  "task_id": "N02.02",
+  "scope": "ACTUAL_LINUX_REUSABLE_VISUAL_OPERATION_DEVELOPMENT_PREVIEWS",
+  "result": "PASS_DEVELOPMENT_OPERATION_SCOPE",
+  "base_commit": "b889731ae9c75df2b8fdd90c6fad04ffdfb94ae9",
+  "source_commit": "591d1d7dab7e951e90d5cf629769daa28fd91c26",
+  "workflow_run": 48917004730,
+  "workflow_job": 150446465294,
+  "previous_attempts": [
+    {
+      "run_id": 48916630748,
+      "source_commit": "95358f07dc5e59dc106c9d8275b65d9c484bd022",
+      "result": "FAIL_DECODED_REVEAL_ORACLE",
+      "rendered_frames": 1800,
+      "all_four_worker_technical_checks": "PASS",
+      "observed_width_px": [
+        0,
+        17,
+        17,
+        17,
+        236,
+        236
+      ],
+      "cause": "Native partial path and thin compressed red stroke combination failed decoded oracle; exact root cause not separately isolated. Reconstruct explicit arc-length prefix, use legible 6-unit stroke in test fixture and crop dedicated ROI; expected tolerance unchanged."
+    },
+    {
+      "run_id": 48916927765,
+      "source_commit": "df25a49dac0a24815e2268747013a9b0a0c375da",
+      "result": "cancelled",
+      "scope": "Intermediate push superseded by atomic correction"
+    }
+  ],
+  "environment": {
+    "os": "Ubuntu 24.04 Linux",
+    "python": "3.12.16",
+    "manim": "0.22.1",
+    "numpy": "2.4.2",
+    "pycairo": "1.29.2",
+    "manimpango": "0.7.1",
+    "jsonschema": "4.26.0",
+    "ffmpeg": "6.1.1-3ubuntu5",
+    "uv": "0.10.0",
+    "lock_sha256": "768014becc4a9db7261d2192ada9687f1c8c192c183ac6955e733f92a1d3afc6",
+    "installed_env_bytes": 401698950,
+    "cache_bytes": 45620315
+  },
+  "commands": [
+    "python -m pip install --disable-pip-version-check .",
+    "python -m compileall -q src tests/engines",
+    "git diff --check b889731ae9c75df2b8fdd90c6fad04ffdfb94ae9 HEAD",
+    "for suite in runtime engines contracts unit; do env -i PATH=\"$PATH\" HOME=\"$HOME\" python -m unittest discover -s tests/$suite -p 'test_*.py' -v; done",
+    "env -i PATH=\"$PATH\" HOME=\"$HOME\" python -m unittest discover -s tests -p 'test_protocol*_v1.py' -v",
+    "timeout 480 bash -euc <explicit locked setup from workflow>",
+    "<locked Python> tools/verify_n02_02_operations.py prepare examples/contracts/orbit-v1.json <jobs> <git HEAD>",
+    "for each geometry graph camera orbit: sanitized env <locked Python> -I -m animation_studio.engines.manim_ce.supervisor <job> --work-dir <owned root> --lock-file profiles/math-2d/uv.lock --renderer-commit <git HEAD> --development-probe",
+    "<locked Python> tools/verify_n02_02_operations.py verify <root> <jobs> <artifact>",
+    "find . -type f -print0 | sort -z | xargs -0 sha256sum"
+  ],
+  "source_blobs": {
+    "src/animation_studio/engines/manim_ce/__init__.py": "39aea404543fc12f3e169718534fcaed04ad949f",
+    "src/animation_studio/engines/manim_ce/compiler.py": "dd51ff29cad125776986aebb209795923fb2f1cf",
+    "src/animation_studio/engines/manim_ce/fonts.py": "6e85bc1a5f1c04b3328650fb74b41de8f1521e6f",
+    "src/animation_studio/engines/manim_ce/objects.py": "75e404f45d3656e2fc0fe1672a53b7998d51bb04",
+    "src/animation_studio/engines/manim_ce/supervisor.py": "0bb045193a89dfc4b68985369a4efe79b96b6c52",
+    "src/animation_studio/engines/manim_ce/support.py": "3461db2e524f4c52d63edfcab37e919f3bc3912c",
+    "src/animation_studio/engines/manim_ce/worker.py": "20f8ee2954ee96a4ffcfe17126cf2ed116bee606",
+    "src/animation_studio/engines/selector.py": "67adb0bf883447cfa705534f462d6d61276187a7",
+    "src/animation_studio/engines/registry.py": "683b32cce7147d26323f28f3cdee1d5f2a826a26",
+    "tests/engines/test_operations.py": "e321dac3fa6ad81bd25d9ae465a87f1da1ea3814",
+    "tests/engines/test_manim_worker.py": "7dd01148e667f3d01875ddadc4304d42c9dd0976",
+    "tools/verify_n02_02_operations.py": "1804a7d7d89a5b3133c89e1dfe486ad94eb97006",
+    "profiles/math-2d/uv.lock": "8165d338c8707c2b88ddabb21ab0386a5e25ff1c",
+    ".github/workflows/n02-operations-probe.yml": "62b0d544c44c5443dda6dc48e5b80c4291fceaa8"
+  },
+  "tests": {
+    "new_passed": 12,
+    "regression_passed": 109,
+    "total_passed": 121,
+    "failed": 0,
+    "skipped": 0,
+    "seconds": {
+      "runtime": 0.25,
+      "engines": 3.963,
+      "contracts": 1.055,
+      "unit": 0.53,
+      "protocol": 5.269
+    }
+  },
+  "render": {
+    "actual_accepted_development_previews": 4,
+    "frames_verified": 1800,
+    "decoded_motion_samples": 24,
+    "results": {
+      "all_checks": "PASS",
+      "human_playback": "NOT_RUN",
+      "production_approved": false,
+      "reports": {
+        "camera": {
+          "marker_errors_px": [
+            0.03297122691696681,
+            0.011532780390524161,
+            0.03107033207636554,
+            0.07734796817129462,
+            0.01081697726721308,
+            0.06632812078067785
+          ],
+          "max_error_px": 0.07734796817129462,
+          "samples": [
+            0,
+            75,
+            150,
+            225,
+            300,
+            449
+          ],
+          "worker": {
+            "bytes": 84052,
+            "codec": "h264",
+            "decode": "PASS",
+            "fps": "30/1",
+            "frame_count": 450,
+            "height": 960,
+            "job_sha256": "3055af01028f8d2d855e426946c40253fd4e5abacb5899e265a53abb19d63a29",
+            "metrics": {
+              "captured_log_bytes": 0,
+              "log_limit_bytes": 65536,
+              "sample_interval_seconds": 0.2,
+              "sampled_peak_scratch_bytes": 86295,
+              "sampled_peak_tree_rss_bytes": 405905408,
+              "wall_seconds": 4.529
+            },
+            "pixel_format": "yuv420p",
+            "production_approved": false,
+            "profile_lock_sha256": "768014becc4a9db7261d2192ada9687f1c8c192c183ac6955e733f92a1d3afc6",
+            "pts": "PASS",
+            "renderer_commit": "591d1d7dab7e951e90d5cf629769daa28fd91c26",
+            "sar": "1:1",
+            "scene_id": "camera",
+            "scope": "synthetic_development_preview",
+            "sha256": "1feac72a052be15f2a0bc8090c06f720a5524669b412ef51d15070d97ca2518b",
+            "width": 540
+          },
+          "zoom_marker_area_px": [
+            670,
+            795,
+            926,
+            1064,
+            1214,
+            1527
+          ]
+        },
+        "geometry": {
+          "group_child_error_px": [
+            0.11825692080961331,
+            0.4744537138241781,
+            0.2050783044654194,
+            0.19996001153534107,
+            0.02840586484729528,
+            0.11253627012836265
+          ],
+          "marker_errors_px": [
+            0.008395427416378137,
+            0.06608319146560422,
+            0.09298926784983809,
+            0.05529998157249448,
+            0.017720910250732542,
+            0.16836542003215882
+          ],
+          "max_error_px": 0.16836542003215882,
+          "morph_area_px": [
+            14400,
+            12181,
+            10874,
+            10545,
+            11153,
+            11179
+          ],
+          "samples": [
+            0,
+            75,
+            150,
+            225,
+            300,
+            449
+          ],
+          "style_rgb": [
+            [
+              239,
+              63,
+              79
+            ],
+            [
+              242,
+              110,
+              123
+            ],
+            [
+              247,
+              159,
+              166
+            ],
+            [
+              250,
+              205,
+              209
+            ],
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ],
+          "worker": {
+            "bytes": 85551,
+            "codec": "h264",
+            "decode": "PASS",
+            "fps": "30/1",
+            "frame_count": 450,
+            "height": 960,
+            "job_sha256": "59cd6f531d74d87779833aae559950dfb440c80cd039db0ae5873b80542dee25",
+            "metrics": {
+              "captured_log_bytes": 0,
+              "log_limit_bytes": 65536,
+              "sample_interval_seconds": 0.2,
+              "sampled_peak_scratch_bytes": 89168,
+              "sampled_peak_tree_rss_bytes": 263098368,
+              "wall_seconds": 3.705
+            },
+            "pixel_format": "yuv420p",
+            "production_approved": false,
+            "profile_lock_sha256": "768014becc4a9db7261d2192ada9687f1c8c192c183ac6955e733f92a1d3afc6",
+            "pts": "PASS",
+            "renderer_commit": "591d1d7dab7e951e90d5cf629769daa28fd91c26",
+            "sar": "1:1",
+            "scene_id": "geometry",
+            "scope": "synthetic_development_preview",
+            "sha256": "1ad51f7cbcb15344c45e61895e407fc10c4226e6659ace4a23626f619b8e0593",
+            "width": 540
+          }
+        },
+        "graph": {
+          "label_visible_pixels": [
+            1430,
+            1430,
+            1430,
+            1430,
+            1439,
+            1439
+          ],
+          "marker_errors_px": [
+            0.10506006510735591,
+            0.010827437792432282,
+            0.23683304098715824,
+            0.08600261451924224,
+            0.1814856329123553,
+            0.14838194181416517
+          ],
+          "max_error_px": 0.23683304098715824,
+          "revealed_line_width_px": [
+            0,
+            60,
+            120,
+            180,
+            240,
+            240
+          ],
+          "samples": [
+            0,
+            75,
+            150,
+            225,
+            300,
+            449
+          ],
+          "worker": {
+            "bytes": 57024,
+            "codec": "h264",
+            "decode": "PASS",
+            "fps": "30/1",
+            "frame_count": 450,
+            "height": 960,
+            "job_sha256": "34e19d28cce5a8752c9dc4011bde1c4f53b75d5517781cae1304d27b208f26ca",
+            "metrics": {
+              "captured_log_bytes": 0,
+              "log_limit_bytes": 65536,
+              "sample_interval_seconds": 0.2,
+              "sampled_peak_scratch_bytes": 75711,
+              "sampled_peak_tree_rss_bytes": 264900608,
+              "wall_seconds": 9.874
+            },
+            "pixel_format": "yuv420p",
+            "production_approved": false,
+            "profile_lock_sha256": "768014becc4a9db7261d2192ada9687f1c8c192c183ac6955e733f92a1d3afc6",
+            "pts": "PASS",
+            "renderer_commit": "591d1d7dab7e951e90d5cf629769daa28fd91c26",
+            "sar": "1:1",
+            "scene_id": "graph",
+            "scope": "synthetic_development_preview",
+            "sha256": "d8038cabd44b2a46244fa8b17bcc807f3b1f27102dcd65390465603764139a30",
+            "width": 540
+          }
+        },
+        "orbit": {
+          "marker_errors_px": [
+            0.004132231404980757,
+            0.045470732036816286,
+            0.08612415233651984,
+            0.22238652703005185,
+            0.06478051187618221,
+            0.06055387915107483
+          ],
+          "max_error_px": 0.22238652703005185,
+          "samples": [
+            0,
+            75,
+            150,
+            225,
+            300,
+            449
+          ],
+          "worker": {
+            "bytes": 37881,
+            "codec": "h264",
+            "decode": "PASS",
+            "fps": "30/1",
+            "frame_count": 450,
+            "height": 960,
+            "job_sha256": "fb45bdb3c7ac2e36646b68800126dccb1e048a57cb0979e92dfe519a1a2c2c06",
+            "metrics": {
+              "captured_log_bytes": 0,
+              "log_limit_bytes": 65536,
+              "sample_interval_seconds": 0.2,
+              "sampled_peak_scratch_bytes": 40116,
+              "sampled_peak_tree_rss_bytes": 264884224,
+              "wall_seconds": 3.297
+            },
+            "pixel_format": "yuv420p",
+            "production_approved": false,
+            "profile_lock_sha256": "768014becc4a9db7261d2192ada9687f1c8c192c183ac6955e733f92a1d3afc6",
+            "pts": "PASS",
+            "renderer_commit": "591d1d7dab7e951e90d5cf629769daa28fd91c26",
+            "sar": "1:1",
+            "scene_id": "orbit_demo",
+            "scope": "synthetic_development_preview",
+            "sha256": "cd4c9a4cd938d8f85e5b31f721c14950376512b7cc837d3851f78bdf1053d5b6",
+            "width": 540
+          }
+        }
+      },
+      "scope": "four_distinct_synthetic_development_previews"
+    },
+    "previous_orbit_byte_identity": "PASS"
+  },
+  "artifact": {
+    "id": 16592076503,
+    "name": "n02-02-operation-previews",
+    "bytes": 232951,
+    "archive_sha256": "sha256:b725a27d1ba1e501545bfb56d47494b9f30bf33205a6f3bf26166b76626326c8",
+    "expires_at": "2027-01-11T02:07:08Z",
+    "files_sha256": {
+      "camera/job.json": "03572a08eb8323b0e40f9a3240a53edc05d9f643cfe8e0c257825c9372e044c4",
+      "camera/manifest.json": "e7fa77aca8ae36294b5f21b9ac8eb2e61f8e05daa33b56a8b3e77307d5c664ef",
+      "camera/segment.mp4": "1feac72a052be15f2a0bc8090c06f720a5524669b412ef51d15070d97ca2518b",
+      "camera/worker.json": "e99acfed89c3edc141e8ccf8a477bb6ef3d0100c8cd4d731a09f327f1de0f8e3",
+      "geometry/job.json": "3b170e0417ee32d5f97602e14e05e89205719f3e7a221eb0eb7ed62677318b01",
+      "geometry/manifest.json": "4d2297451a72ad710d16820ccd18ca83c964c748f543653bb41ec3fe4c9cae92",
+      "geometry/segment.mp4": "1ad51f7cbcb15344c45e61895e407fc10c4226e6659ace4a23626f619b8e0593",
+      "geometry/worker.json": "170bdbfdcf99c7629aad90bc868a858ff2fc2553fdd8057d97baab025240dca9",
+      "graph/job.json": "ca5cee2e6bd80b1bc3c1386f59cc093145ce4b106351682e5ac99d3f6593296e",
+      "graph/manifest.json": "59309c00c4fff98025e18a858590b54acf4a603214e06ca5b83842e528a77dca",
+      "graph/segment.mp4": "d8038cabd44b2a46244fa8b17bcc807f3b1f27102dcd65390465603764139a30",
+      "graph/worker.json": "ce20dee533066b8a304b5b8078ec5dcebcf2ca1b86a563caa03ab472457a74b6",
+      "orbit/job.json": "e7b064637151e0f5525d6a9bc5be690216ba81d8719fbda4efe1926ac84dc37e",
+      "orbit/manifest.json": "6f9e77d802be5149d0f964ae115f5d3c704bc8dbe5b2c4494f014a3eff35c1ee",
+      "orbit/segment.mp4": "cd4c9a4cd938d8f85e5b31f721c14950376512b7cc837d3851f78bdf1053d5b6",
+      "orbit/worker.json": "114f0a5b49f32b1e15dffd393f83a1f218da4568a72d114741ceb818a5962de2",
+      "report.json": "09c0164b7a7bea8d3d61b9048758d2a705e5c3ed7bfc44cde3f7f0d63de6aa8f"
+    },
+    "local_download_verified": false
+  },
+  "checks": {
+    "geometry": "PASS",
+    "group_child_transform": "PASS_6_SAMPLES",
+    "morph": "PASS_AREA_SAMPLES",
+    "style": "PASS_RGB_SAMPLES",
+    "arc_length_path": "PASS_6_SAMPLES",
+    "stroke_reveal": "PASS_WIDTH_SAMPLES",
+    "text": "PASS_VISIBLE_PIXELS_AND_FONT_MATCH",
+    "camera": "PASS_PROJECTION_AND_AREA_SAMPLES",
+    "orbit": "PASS_BYTE_IDENTICAL_TO_N02_01",
+    "exact_frames_pts_decode": "PASS",
+    "full_human_playback": "NOT_RUN",
+    "final_resolution": "NOT_RUN",
+    "windows": "NOT_RUN",
+    "commercial_font_rights": "NOT_APPROVED",
+    "production_profile": "NOT_APPROVED"
+  },
+  "limits": [
+    "Only approved synthetic silent preview scope, no final resolution or human editorial review",
+    "Text restricted to printable ASCII and trusted development DejaVu Sans, actual font hash bound to job on runner; not a reproducible cross-platform font pin or general asset ingestion",
+    "Axes have fixed logical extent and no numeric labels; equations/TeX, physics solver, arbitrary code and 3D unsupported",
+    "Only hidden-template circle/rect morph with matching pose/style; open-path create; explicit RGB style, restricted group/relation composition",
+    "Actual decoded oracles sample selected frames; not exhaustive all-operation combinations, exact label glyph verification or proof of general quality",
+    "Native setup and sampled process guard retain N02.01 limitations; no kernel sandbox or production approval",
+    "First run failed reveal oracle; intermediate push superseded; final corrected run verified without changing geometric acceptance tolerance",
+    "Artifacts verified in CI, not locally downloaded or full-playback reviewed; archive expires"
+  ],
+  "api_requests": 0,
+  "github_actions_runs_started": 3,
+  "actual_render_runs": 8,
+  "publication": false,
+  "next_task": "N02.03"
+}
