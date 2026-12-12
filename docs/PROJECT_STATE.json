@@ -3,9 +3,9 @@
   "project": "Animation Studio Next",
   "date": "2026-12-12",
   "plan_version": "1.0",
-  "status": "N01_EXECUTABLE_FOUNDATION_COMPLETE",
+  "status": "N02_MANIM_DEVELOPMENT_WORKER_COMPLETE",
   "next_milestone": "N02",
-  "next_task": "N02.01",
+  "next_task": "N02.02",
   "implementation_status": "IMPLEMENTATION_IN_PROGRESS",
   "approved_profiles": [],
   "paid_services_allowed": false,
@@ -78,6 +78,13 @@
       "result": "PASS_LOCAL_STORE_SCOPE",
       "run_id": 48913903104,
       "evidence": "docs/evidence/N01.04/report.json"
+    },
+    {
+      "task": "N02.01",
+      "scope": "actual Linux Manim silent preview, exact 450 frames, full decode and five decoded motion checkpoints; 109 software tests",
+      "result": "PASS_DEVELOPMENT_WORKER_SCOPE",
+      "run_id": 48915342386,
+      "evidence": "docs/evidence/N02.01/report.json"
     }
   ],
   "rendered_videos": [
@@ -102,6 +109,17 @@
       "frames": 120,
       "duration_seconds": 4,
       "artifact_id": 16575677789
+    },
+    {
+      "task": "N02.01",
+      "scope": "single synthetic schematic orbit preview",
+      "duration_seconds": 15,
+      "frames": 450,
+      "width": 540,
+      "height": 960,
+      "sha256": "cd4c9a4cd938d8f85e5b31f721c14950376512b7cc837d3851f78bdf1053d5b6",
+      "artifact_id": 16589308795,
+      "production_approved": false
     }
   ],
   "milestones": {
@@ -111,7 +129,7 @@
     "R03": "COMPLETED",
     "R04": "COMPLETED",
     "N01": "COMPLETED",
-    "N02": "PENDING",
+    "N02": "IN_PROGRESS",
     "N03": "PENDING",
     "N04": "PENDING",
     "N05": "PENDING",
@@ -122,5 +140,5 @@
   },
   "role": "public-renderer",
   "task_registry": "docs/plan/TASKS.json",
-  "note": "N01 foundation complete: package, static validation, registry/preflight, local checkpoint store. Next N02.01 real Manim adapter and isolated worker. No production approval; Windows, worker integration, actual media verification and CLI execution/resume remain pending."
+  "note": "Actual Manim single-scene development preview and bounded process worker passed. Next N02.02 reusable visual operations. No production profile approved; final resolution, full visual operation coverage, human review, kernel sandbox and Windows remain pending."
 }
