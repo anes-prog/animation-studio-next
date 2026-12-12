@@ -1,6 +1,6 @@
 """Explicit synthetic Linux development probe; no provider or production execution."""
 import argparse
-import hashlib
+from importlib.resources import files
 import json
 import os
 from pathlib import Path
@@ -41,7 +41,10 @@ def scratch_bytes(root):
     for parent,dirs,files in os.walk(root,followlinks=False):
         for name in dirs+files:
             p=Path(parent)/name
-            s=p.lstat()
+            try:
+                s=p.lstat()
+            except FileNotFoundError:
+                continue
             if stat.S_ISLNK(s.st_mode):
                 raise StoreError(7,"WORKER_SYMLINK")
             if stat.S_ISREG(s.st_mode):
@@ -119,7 +122,7 @@ def execute(raw,root,lock,revision):
     # Store only verified outputs. This is a new synthetic run, not auto-resume.
     with RunStore(root,job.job_id,create=True) as store:
         fingerprint=node_input_digest(normalized_input_sha256=job.sha256,
-            schema_sha256=digest(b"protocol-v1:"+b"f3836fe0b7ed47614dc6e9ac8900499531a220c5"),
+            schema_sha256=digest(files("animation_studio").joinpath("_protocol/schemas/protocol-v1.schema.json").read_bytes()),
             engine_commit=revision,profile_lock_sha256=MATH_2D.lock_sha256,
             settings_sha256=digest(json.dumps(budget,sort_keys=True).encode()),seed=data["seed"])
         store.reconcile((NodeSpec("render_scene",fingerprint),))
@@ -134,6 +137,9 @@ def execute(raw,root,lock,revision):
             # A small development preview only: bound the in-memory commit.
             if video.stat().st_size>64*1024**2:
                 raise StoreError(5,"PREVIEW_OUTPUT_TOO_LARGE")
+            from ...runtime.locks import plain
+            plain(video)
+            plain(stage/"worker.json")
             blob=video.read_bytes()
             if (result["job_sha256"]!=job.sha256 or result["scene_id"]!=job.scene_ids[0]
                 or result["frame_count"]!=job.total_frames or result["sha256"]!=digest(blob)
