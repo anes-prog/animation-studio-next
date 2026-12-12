@@ -15,8 +15,8 @@ import wave
 RATE=24000
 TARGET=48000
 SEED=42
-MODEL_SHA="496dba118d1a58f5f3db2efc88dbdc216e0483fc89fe6e47ee1f2c53f18ad1e4"
-VOICE_SHA="0ab5709b8ffab19bfd849cd11d98f75b60af7733253ad0d67b12382a102cb4ff"
+MODEL_SHA="beb0d1848dee9a49da392cc3df26958d46cfa35d321edf434f52949153f0df3a"
+VOICE_SHA="bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d"
 WORD=re.compile(r"[A-Za-z]+(?:'[A-Za-z]+)?")
 ID=re.compile(r"[a-z][a-z0-9_]{0,63}")
 
@@ -71,32 +71,28 @@ def wav_info(path,rate):
     return {"sha256":sha(path),"sample_rate":rate,"sample_count":n,"channels":1,"sample_width_bytes":2,"duration_seconds":n/rate,"peak_pcm":peak,"rms_dbfs":20*math.log10(rms)}
 
 def synthesize(segment,assets,out,ffmpeg):
-    words=validate_segment(segment)
-    for name,digest in (("kokoro-v1_0.pth",MODEL_SHA),("af_heart.pt",VOICE_SHA)):
+    validate_segment(segment)
+    for name,digest in (("kokoro-v1.0.onnx",MODEL_SHA),("voices-v1.0.bin",VOICE_SHA)):
         path=assets/name
         if path.is_symlink() or not path.is_file() or sha(path)!=digest:raise ValueError("MODEL_OR_VOICE_HASH_MISMATCH")
-    config=assets/"config.json"
-    if config.is_symlink() or config.stat().st_size>100000:raise ValueError("CONFIG_INVALID")
-    json.loads(config.read_bytes())
-    # Force offline use before importing any native or model libraries.
-    os.environ.update(HF_HUB_OFFLINE="1",TRANSFORMERS_OFFLINE="1",TORCH_FORCE_WEIGHTS_ONLY_LOAD="1",CUDA_VISIBLE_DEVICES="")
+    os.environ.update(HF_HUB_OFFLINE="1",TRANSFORMERS_OFFLINE="1",CUDA_VISIBLE_DEVICES="")
     import numpy as np
-    import torch
-    import spacy
-    from kokoro import KModel,KPipeline
-    if md.version("kokoro")!="0.9.4" or md.version("torch")!="2.8.0+cpu" or md.version("misaki")!="0.9.4":raise ValueError("LIBRARY_VERSION_MISMATCH")
-    if not spacy.util.is_package("en_core_web_sm"):raise ValueError("G2P_MODEL_MISSING")
-    torch.set_num_threads(2);torch.set_num_interop_threads(1);torch.manual_seed(SEED);np.random.seed(SEED)
-    model=KModel(repo_id="hexgrad/Kokoro-82M",config=str(config),model=str(assets/"kokoro-v1_0.pth")).to("cpu").eval()
-    pipe=KPipeline(lang_code="a",repo_id="hexgrad/Kokoro-82M",model=model,device="cpu")
-    voice=torch.load(assets/"af_heart.pt",map_location="cpu",weights_only=True)
+    import onnxruntime as ort
+    from kokoro_onnx import Kokoro
+    if md.version("kokoro-onnx")!="0.6.1" or md.version("onnxruntime")!="1.29.0":raise ValueError("LIBRARY_VERSION_MISMATCH")
+    np.random.seed(SEED)
+    options=ort.SessionOptions()
+    options.intra_op_num_threads=2
+    options.inter_op_num_threads=1
+    options.execution_mode=ort.ExecutionMode.ORT_SEQUENTIAL
+    session=ort.InferenceSession(str(assets/"kokoro-v1.0.onnx"),sess_options=options,providers=["CPUExecutionProvider"])
+    if session.get_providers()!=["CPUExecutionProvider"]:raise ValueError("NON_CPU_PROVIDER")
+    engine=Kokoro.from_session(session,str(assets/"voices-v1.0.bin"))
     started=time.monotonic()
-    with torch.inference_mode():
-        chunks=list(pipe(segment["text"],voice=voice,speed=1.0,split_pattern=None))
+    audio,rate,timings=engine.create_timed(segment["text"],voice="af_heart",speed=1.0,lang="en-us")
     elapsed=time.monotonic()-started
-    if len(chunks)!=1:raise ValueError("MULTICHUNK_NOT_QUALIFIED")
-    result=chunks[0]
-    audio=result.audio.detach().cpu().numpy()
+    if rate!=RATE:raise ValueError("NATIVE_SAMPLE_RATE_MISMATCH")
+    audio=np.asarray(audio)
     if audio.ndim!=1 or not np.isfinite(audio).all() or not 0<len(audio)<=RATE*40:raise ValueError("AUDIO_BOUNDS")
     if np.max(np.abs(audio))>=1:raise ValueError("MODEL_CLIPPED")
     pcm=np.rint(audio*32767).astype("<i2")
@@ -108,12 +104,17 @@ def synthesize(segment,assets,out,ffmpeg):
         "-af","aresample=48000:resampler=swr:dither_method=none","-ac","1","-c:a","pcm_s16le","-n",str(target)],check=True,timeout=30)
     n=wav_info(native,RATE);q=wav_info(target,TARGET)
     if q["sample_count"]!=2*n["sample_count"]:raise ValueError("RESAMPLE_COUNT_MISMATCH")
-    tokens=[{"text":t.text,"start_ts":getattr(t,"start_ts",None),"end_ts":getattr(t,"end_ts",None)} for t in (result.tokens or [])]
-    intervals,unknown=predicted_intervals(words,segment["word_ids"],tokens,n["sample_count"])
-    manifest={**segment,"text_sha256":hashlib.sha256(segment["text"].encode()).hexdigest(),"model_id":"hexgrad/Kokoro-82M:v1.0","voice_id":"af_heart","model_sha256":MODEL_SHA,"voice_sha256":VOICE_SHA,"config_sha256":sha(config),
-        "library_versions":{k:md.version(k) for k in ("kokoro","torch","misaki","numpy","transformers","spacy","en-core-web-sm")},"seed":SEED,"speed":1.0,
-        "device":"cpu","original":n,"resampled":q,"resampled_wav_path":"narration.wav","word_intervals":intervals,"unknown_word_ids":unknown,"raw_model_tokens":tokens,
-        "inference_seconds":round(elapsed,6),"real_time_factor":elapsed/n["duration_seconds"],"timing_method":"predicted_not_independently_aligned","commercial_release":"BLOCKED","human_listening":"NOT_RUN"}
+    # Preserve phoneme predictions without claiming independently aligned words.
+    phonemes=[{"phoneme":str(t.phoneme),"start_seconds":float(t.start),"end_seconds":float(t.end)} for t in timings]
+    if any(not math.isfinite(x) for t in phonemes for x in (t["start_seconds"],t["end_seconds"])):
+        raise ValueError("INVALID_PHONEME_TIMING")
+    manifest={**segment,"text_sha256":hashlib.sha256(segment["text"].encode()).hexdigest(),
+        "model_id":"Kokoro-82M:v1.0:ONNX-FP32","voice_id":"af_heart","model_sha256":MODEL_SHA,"voice_pack_sha256":VOICE_SHA,
+        "library_versions":{k:md.version(k) for k in ("kokoro-onnx","onnxruntime","numpy","phonemizer","espeakng-loader")},"seed":SEED,"speed":1.0,
+        "device":"cpu","providers":session.get_providers(),"original":n,"resampled":q,"resampled_wav_path":"narration.wav",
+        "word_intervals":[],"unknown_word_ids":list(segment["word_ids"]),"raw_model_phonemes":phonemes,
+        "inference_seconds":round(elapsed,6),"real_time_factor":elapsed/n["duration_seconds"],
+        "timing_method":"phoneme_predictions_only_word_alignment_required","commercial_release":"BLOCKED","human_listening":"NOT_RUN"}
     (out/"manifest.json").write_text(json.dumps(manifest,indent=2)+"\n")
     print("N04_TTS="+json.dumps(manifest,sort_keys=True))
     return manifest

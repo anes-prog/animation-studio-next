@@ -1,26 +1,21 @@
 {
   "scope": "development_only",
-  "repository": "hexgrad/Kokoro-82M",
+  "repository": "thewh1teagle/kokoro-onnx",
+  "release": "model-files-v1.1",
   "files": {
-    "kokoro-v1_0.pth": {
-      "revision": "3354499842599bdc250728ef7ddda928977e3705",
-      "sha256": "496dba118d1a58f5f3db2efc88dbdc216e0483fc89fe6e47ee1f2c53f18ad1e4",
+    "kokoro-v1.0.onnx": {
+      "url": "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1/kokoro-v1.0.onnx",
+      "sha256": "beb0d1848dee9a49da392cc3df26958d46cfa35d321edf434f52949153f0df3a",
       "max_bytes": 350000000
     },
-    "af_heart.pt": {
-      "revision": "30618d04b530efb8e3ac3bace784f9d4a8dcaa01",
-      "upstream_path": "voices/af_heart.pt",
-      "sha256": "0ab5709b8ffab19bfd849cd11d98f75b60af7733253ad0d67b12382a102cb4ff",
-      "max_bytes": 1000000
-    },
-    "config.json": {
-      "revision": "3354499842599bdc250728ef7ddda928977e3705",
-      "sha256": null,
-      "max_bytes": 100000
+    "voices-v1.0.bin": {
+      "url": "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1/voices-v1.0.bin",
+      "sha256": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d",
+      "max_bytes": 35000000
     }
   },
-  "license": "Apache-2.0 upstream model and voice repository",
+  "license": "Upstream Kokoro Apache-2.0; ONNX wrapper MIT",
   "voice": "af_heart",
   "commercial_release": "BLOCKED_VOICE_SPECIFIC_PROVENANCE_REVIEW",
-  "notes": "Upstream model card lists permissive/public-domain/synthetic training sources and Koniwa tnc CC BY 3.0, SIWIS CC BY 4.0. Voice-specific training identity/consent details not established. No commercial approval. Config is immutable revision-pinned JSON; actual digest recorded at setup; independent pre-pinned digest pending."
+  "notes": "Full precision FP32 converted model, not guaranteed acoustic identity with PyTorch. Published release SHA-256 pins; voice pack provenance and training-source attribution still need commercial review."
 }

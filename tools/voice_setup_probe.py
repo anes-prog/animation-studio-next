@@ -30,7 +30,7 @@ def checked(argv,env,root,deadline,storage_cap,rss_cap=None):
                 peak_bytes=max(peak_bytes,bytes_used(root))
                 peak_rss=max(peak_rss,process_rss(p.pid))
                 if time.monotonic()>=deadline:raise RuntimeError("WALL_BUDGET")
-                if peak_bytes>=storage_cap:raise RuntimeError("STORAGE_BUDGET")
+                if peak_bytes>=storage_cap:raise RuntimeError(f"STORAGE_BUDGET measured={peak_bytes} cap={storage_cap}")
                 if rss_cap and peak_rss>=int(rss_cap*.9):raise RuntimeError("RSS_GUARD")
                 if p.poll() is not None:break
                 time.sleep(.2)
@@ -78,7 +78,7 @@ def main():
     py=a.root/"venv/bin/python"
     metrics["pip_check"]=checked([a.uv,"pip","check","--python",py],env,a.root,deadline,2*GIB)
     for name,m in manifest["files"].items():
-        url="https://huggingface.co/"+manifest["repository"]+"/resolve/"+m["revision"]+"/"+m.get("upstream_path",name)
+        url=m["url"]
         metrics[name]=checked(["/usr/bin/curl","--fail","--location","--silent","--show-error","--max-time","120","--max-filesize",str(m["max_bytes"]),"-o",assets/name,url],env,a.root,deadline,2*GIB)
         path=assets/name
         if not 0<path.stat().st_size<=m["max_bytes"] or (m["sha256"] and sha(path)!=m["sha256"]):raise RuntimeError("PINNED_ASSET_MISMATCH")
