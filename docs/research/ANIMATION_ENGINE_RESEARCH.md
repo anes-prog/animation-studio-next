@@ -346,3 +346,7 @@ R01 توافق وإصدارات وتراخيص؛ R02 تحليل أكواد ال�
 ## 22. فهرس المصادر وحدود البحث
 روابط الوثائق والاستدعاءات والأكواد موزعة أعلاه. مراجع إضافية: [Manim configuration](https://docs.manim.community/en/stable/guides/configuration.html)، [Blender Artists](https://blenderartists.org/)، [Awesome Manim](https://github.com/ManimCommunity/awesome-manim)، [SciPy](https://scipy.org/)، [NumPy](https://numpy.org/)، [SymPy](https://www.sympy.org/)، [NetworkX](https://networkx.org/)، [Shapely](https://shapely.readthedocs.io/).
 المراجعة استندت إلى الوثائق والكود المصدري لعدد من المكتبات والمستودعات والمواد المفهرسة من YouTube والمدونات ونقاشات المطورين. ليست حصر كل الإنترنت، ولا مشاهدة كاملة لجميع الفيديوهات أو تدقيق كل سطر في جميع المشاريع. الأمثلة توضيحية ولم تخضع كلها لاختبار التشغيل؛ راجع API والإصدار والمنصة والترخيص قبل التنفيذ. لا مقارنة أداء عملية لجميع المكتبات. لا توجد قياسات جديدة أو طلبات API أو تشغيل Actions نتيجة هذا الرفع. لا يعتبر نشر الوثيقة إكمال R01–R04 أو N01.
+
+
+## ملحق منظومة المتصفح وJavaScript — 2026-12-12
+[دراسة Three.js وInkworks ومحركات الرندر داخل المتصفح](BROWSER_RENDERING_RESEARCH.md). ملحق بحثي يكمل نطاق Python الأصلي؛ جميع الخيارات الجديدة مرشحة غير مؤهلة، والخطة التنفيذية الحالية دون تغيير.
