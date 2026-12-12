@@ -1,11 +1,12 @@
-# Shared protocol v1 — R03.01 candidate, not frozen
-Normative plan: docs/plan/DESIGN_CONTRACTS.md. Version 1.0 only; reject unsupported versions before dispatch. This is a design/test candidate, not an approved runtime, renderer release or provider schema.
+# Shared protocol v1 — R03.01 frozen design contract
+Normative plan: docs/plan/DESIGN_CONTRACTS.md. Version 1.0 only; reject unsupported versions before dispatch. This is the accepted design contract, not an approved runtime, renderer release or provider schema. Exact tested revision: f20ca409937589b002bafe3347053d0b8ac28557.
 
 ## Files and boundaries
 - schemas/protocol-v1.schema.json: Draft 2020-12, closed objects, tagged variants, job/scene/object/event/asset/narration/TTS/timeline plus budget/worker input/worker result/error envelopes. Only local schema references.
 - tools/validate_protocol_v1.py: validate_job(raw bytes), validate_envelope(raw bytes, kind), typed immutable ResolvedJob.parse(raw). No render, no external calls; trusted caller chooses envelope type. Runtime and filesystem validation remain separate.
 - examples/contracts/orbit-v1.json: explicit silent pilot fixture. narrated-v1.json: synthetic timing and hash metadata only, NOT an actual WAV or proof of voice rights.
-- tests/test_protocol_v1.py: targeted offline suite. Run from repo root: python -m unittest discover -s tests -p test_protocol_v1.py -v (Python 3.12 candidate, jsonschema 4.26.0 candidate).
+- tools/protocol_models_v1.py: immutable typed scene, asset, narration, timeline, budget and worker boundary models; parse and bind to verified job identity before dispatch.
+- tests/test_protocol_v1.py and tests/test_protocol_models_v1.py: targeted and affected regression, 32 passing tests. Run from repo root: python -m unittest discover -s tests -p 'test_protocol*_v1.py' -v (CI Python 3.12.16, jsonschema 4.26.0).
 - Budget is trusted runtime configuration; job carries only budget ID. R04 defines measured ceilings; schema validation is not resource enforcement. Worker request IDs and hashes must be checked against the trusted job/registry before worker launch. Worker result must be independently verified against expected frame counts/files; shape validity is not artifact verification.
 
 ## Normalization and units
@@ -16,4 +17,4 @@ Asset paths are portable relative names only (reject traversal, Windows device n
 
 ## Compatibility and handoff
 Public schema and fixture bytes must be pinned at reviewed contract revision; private repository must consume those exact bytes, not invent its own schema. C03.01 depends on R03.01/R03.02 and is the implementation stage for private bridge; runnable renderer pin remains null until reviewed release. A23 design fixture exchange must be recorded separately from integrated runtime acceptance.
-Remaining before freeze: actual targeted CI or matching-source local regression; private synthetic fixture consumption and reviewed schema compatibility evidence; review complete typed model coverage, trusted budget enforcement boundaries, group/relation/morph semantics and expected motion visibility (dynamic visibility is later quality gate); document any unsupported cases rather than silently accept. No R03.02 promotion without actual acceptance evidence.
+Design acceptance evidence: [report](evidence/R03.01/report.json), [actual test log excerpt](evidence/R03.01/test-log.txt). Both synthetic fixtures were transferred to the receiving private repository and byte/blob equality was checked after readback; canonical SHA-256 vectors are in the report. This establishes design-level exchange, not runtime integration. Runtime group/relation/morph behavior, dynamic visibility, actual asset checks and worker isolation remain later execution/quality gates. R03.02 maps capability support and fail-closed behavior; C03.01 implements the private compiler/bridge and runtime cross-repo tests. No production or publishing approval.
