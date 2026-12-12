@@ -64,17 +64,18 @@ def main():
     deadline=time.monotonic()+480
     metrics={}
     lock=project/"uv.lock"
-    if (ROOT/"profiles/voice/uv.lock").is_file():
-        shutil.copyfile(ROOT/"profiles/voice/uv.lock",lock)
-        lock_mode="committed"
-    else:
-        metrics["lock"]=checked([a.uv,"lock","--project",project,"--python",sys.executable],env,a.root,deadline,2*GIB)
-        lock_mode="generated_candidate"
+    expected_lock="73a66fedc718ac33328ab6d5d435d03a26d38958c7c79f09f27cf81f16cb41ce"
+    trusted_lock=ROOT/"profiles/voice/uv.lock"
+    if not trusted_lock.is_file() or sha(trusted_lock)!=expected_lock:
+        raise RuntimeError("VOICE_LOCK_MISSING_OR_MISMATCH")
+    shutil.copyfile(trusted_lock,lock)
+    lock_mode="committed"
     shutil.copyfile(lock,a.evidence/"uv.lock")
     print("VOICE_LOCK_BEGIN",flush=True)
     print(lock.read_text(),end="",flush=True)
     print("VOICE_LOCK_END",flush=True)
     metrics["sync"]=checked([a.uv,"sync","--locked","--no-dev","--no-cache","--project",project,"--python",sys.executable],env,a.root,deadline,2*GIB)
+    if sha(lock)!=expected_lock:raise RuntimeError("VOICE_LOCK_CHANGED_DURING_SYNC")
     py=a.root/"venv/bin/python"
     metrics["pip_check"]=checked([a.uv,"pip","check","--python",py],env,a.root,deadline,2*GIB)
     for name,m in manifest["files"].items():
