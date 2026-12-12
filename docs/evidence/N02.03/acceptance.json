@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "task_id": "N02.03",
+  "result": "PASS_SILENT_DEVELOPMENT_PILOT",
+  "date": "2026-12-12",
+  "source_commit": "50aafcdc9092602e04a32bd6973213c98eb76e84",
+  "artifact_id": 16593361011,
+  "final_sha256": "567c263ab0d2275f1a3353bfe8f70d4d2eb2b6054e15d5d83d4bb71fe89e22f2",
+  "archive_sha256": "7c2e6656d73ba7cf72bdfaa1c8a5bc66bc7ce836ba8477c85e0d24cb7279be5a",
+  "hash_rechecked_in_current_session": true,
+  "technical_evidence": "docs/evidence/N02.03/correction-report.json",
+  "rejected_attempt": "docs/evidence/N02.03/report.json",
+  "human_review": {
+    "reviewer": "project owner (user in conversation)",
+    "question": "هل شاهدت الفيديو كاملًا وتوافق على اعتماده من حيث الجمالية والوضوح وسلاسة الحركة؟",
+    "answer": "نعم",
+    "status": "OWNER_CONFIRMED_FULL_VIEW_AND_VISUAL_ACCEPTANCE",
+    "notes": "Owner confirms full viewing and accepts visual quality, clarity and motion. Playback is user-attested, not independently observed by assistant. No individual numeric ratings supplied by reviewer."
+  },
+  "rubric": {
+    "assessor": "assistant, separate technical/contact-sheet assessment, not a claimed human rating",
+    "basis": "Corrected technical report, actual five-frame contact sheet inspected again, owner full-view acceptance; no assistant normal-speed playback claimed",
+    "scores": [
+      {
+        "criterion": "scientific_accuracy",
+        "earned": 18,
+        "max": 20,
+        "notes": "Phase-matched normalized sine and analytic oracle verified all frames; simplified schematic, no explicit amplitude tick labels."
+      },
+      {
+        "criterion": "visual_relevance",
+        "earned": 18,
+        "max": 20,
+        "notes": "Corresponding gold points on circle and graph and cyan radius/curve directly communicate phase."
+      },
+      {
+        "criterion": "meaningful_motion",
+        "earned": 18,
+        "max": 20,
+        "notes": "Uniform phase and continuous meaningful motion verified; one repeated visual structure rather than staged explanatory beats."
+      },
+      {
+        "criterion": "design",
+        "earned": 12,
+        "max": 15,
+        "notes": "Readable hierarchy, coordinated colors, no obvious overlaps in inspected snapshots; subdued axes and large lower margin leave improvement room."
+      },
+      {
+        "criterion": "novelty",
+        "earned": 3,
+        "max": 5,
+        "notes": "Original procedural layout and wording; standard mathematical demonstration."
+      }
+    ],
+    "silent_total": 69,
+    "silent_max": 80,
+    "normalized_score": 86.25,
+    "threshold": 80,
+    "audio_captions": "NOT_APPLICABLE_SILENT_PILOT"
+  },
+  "gates": {
+    "A07": "PASS_ACTUAL_480_FRAMES_1080x1920",
+    "A08": "PASS_BOTH_NATIVE_SIZES",
+    "A18": "PASS_DEVELOPMENT_PROVENANCE_ONLY",
+    "A21": "PASS_SAMPLED_DEVELOPMENT_CAPS",
+    "human_review": "PASS_OWNER_ATTESTATION",
+    "commercial_release": "NOT_APPROVED",
+    "production_profiles": "NONE",
+    "windows": "NOT_RUN"
+  },
+  "profile_scope": "math-2d Linux development pilot evidence supports N03.01 development setup; no production approval or new installation authorization beyond existing R04 development scope",
+  "api_requests": 0,
+  "new_ci_runs": 0,
+  "publication": false,
+  "next_task": "N03.01"
+}

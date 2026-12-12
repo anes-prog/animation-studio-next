@@ -1,0 +1,27 @@
+Actual successful CI, not overall N02.03 acceptance.
+2026-12-12T02:25:06.5952003Z Ran 16 tests in 0.154s
+2026-12-12T02:25:06.5952231Z OK
+2026-12-12T02:25:10.4959234Z Ran 37 tests in 3.786s
+2026-12-12T02:25:10.4959511Z OK
+2026-12-12T02:25:11.5886613Z Ran 21 tests in 0.997s
+2026-12-12T02:25:11.5887157Z OK
+2026-12-12T02:25:12.1637924Z Ran 17 tests in 0.495s
+2026-12-12T02:25:12.1638393Z OK
+2026-12-12T02:25:17.3130340Z Ran 32 tests in 5.044s
+2026-12-12T02:25:17.3130622Z OK
+2026-12-12T02:25:56.9486508Z profiles/math-2d/uv.lock: OK
+2026-12-12T02:26:07.2569558Z profiles/math-2d/uv.lock: OK
+2026-12-12T02:27:37.1975894Z N02_PILOT={"all_checks": "PASS", "duration_seconds": 16.0, "human_playback": "REQUIRED_NOT_RUN", "preview_final_max_marker_delta_px": 0.47312196025652326, "production_approved": false, "results": {"final": {"all_frames_checked": 480, "max_orbit_error_px_on_common_grid": 0.2526237181713661, "max_wave_error_px_on_common_grid": 0.31996188274066834, "safe_area_frames": 480, "title_pixels_samples": [1877, 1877, 1877, 1892, 1892], "worker": {"bytes": 268183, "codec": "h264", "decode": "PASS", "fps": "30/1", "frame_count": 480, "height": 1920, "job_sha256": "7ccab507ee4c279f4932c21ab725d8e4e85c4054811efd9661c1730d728a4fe1", "metrics": {"captured_log_bytes": 0, "log_limit_bytes": 65536, "sample_interval_seconds": 0.2, "sampled_peak_scratch_bytes": 347170, "sampled_peak_tree_rss_bytes": 461209600, "wall_seconds": 38.791}, "pixel_format": "yuv420p", "production_approved": false, "profile_lock_sha256": "768014becc4a9db7261d2192ada9687f1c8c192c183ac6955e733f92a1d3afc6", "pts": "PASS", "renderer_commit": "81236e28cf4a0c1e278b509639b17664b6a5dd9d", "sar": "1:1", "scene_id": "sine_cycle", "scope": "synthetic_development_final", "sha256": "dc8dbbc66d72e48704152bc7661ccf201b2a9045a12d1d2497d8f28fa3508471", "width": 1080}}, "preview": {"all_frames_checked": 480, "max_orbit_error_px_on_common_grid": 0.4430098055413198, "max_wave_error_px_on_common_grid": 0.47232718600462553, "safe_area_frames": 480, "title_pixels_samples": [1864, 1864, 1864, 1867, 1867], "worker": {"bytes": 131719, "codec": "h264", "decode": "PASS", "fps": "30/1", "frame_count": 480, "height": 960, "job_sha256": "7ccab507ee4c279f4932c21ab725d8e4e85c4054811efd9661c1730d728a4fe1", "metrics": {"captured_log_bytes": 0, "log_limit_bytes": 65536, "sample_interval_seconds": 0.2, "sampled_peak_scratch_bytes": 210672, "sampled_peak_tree_rss_bytes": 270585856, "wall_seconds": 33.822}, "pixel_format": "yuv420p", "production_approved": false, "profile_lock_sha256": "768014becc4a9db7261d2192ada9687f1c8c192c183ac6955e733f92a1d3afc6", "pts": "PASS", "renderer_commit": "81236e28cf4a0c1e278b509639b17664b6a5dd9d", "sar": "1:1", "scene_id": "sine_cycle", "scope": "synthetic_development_preview", "sha256": "c3f03c329e772818b1aa8b80c6d3847bf97f7827d02045190f540238184f4d64", "width": 540}}}, "safe_area_common_grid": [35, 55, 470, 820], "scientific_oracle": "phase-matched orbit and sine; 60 chord samples, every decoded frame checked against analytic sine", "scope": "technical_pilot_review_not_human_playback"}
+2026-12-12T02:27:37.2156187Z 7574893b45192a2ccae09994c04f3d126456051a0b110107aa5b8ee0c48d3769  final-contact.jpg
+2026-12-12T02:27:37.2156950Z 9ae56b65022072d34e5f82b2c6d31b5ac0d3e425cf7b48d3c5f50b7598055741  final-manifest.json
+2026-12-12T02:27:37.2157752Z 2e49a8ed80d53cd1292229d9a05069196d32c538d0addf6c2fce2faf8ead7ed6  final-worker.json
+2026-12-12T02:27:37.2158464Z dc8dbbc66d72e48704152bc7661ccf201b2a9045a12d1d2497d8f28fa3508471  final.mp4
+2026-12-12T02:27:37.2159131Z 63d3ba759d12804c5b31a9d5940d855c1820d1f5999e6b0872eb1c7ff045fbc9  font-copyright.txt
+2026-12-12T02:27:37.2159770Z a49885fc554170c492a25c1e9f1bcaff06cf307e88b3a2e4c66286397df04723  job.json
+2026-12-12T02:27:37.2160303Z 6f9ed492ea57b87599b030d269a7ad1a35b897b0b38a59cbecd3022850207d31  preview-contact.jpg
+2026-12-12T02:27:37.2160752Z 9b92cfa7bd5c1202c74600640f779577e28e697bc267719819d93abd5450039f  preview-manifest.json
+2026-12-12T02:27:37.2161277Z 7f307b49cf597ada30c8d13f0a1ca224c47b4c027202585d196e955150dfc52a  preview-worker.json
+2026-12-12T02:27:37.2161752Z c3f03c329e772818b1aa8b80c6d3847bf97f7827d02045190f540238184f4d64  preview.mp4
+2026-12-12T02:27:37.2162461Z 3e37c521b0813d4d37b166db6bc0a1805607f7630bb25baa65518385a65607a5  report.json
+2026-12-12T02:27:37.2162962Z 4b4b263f1182366462165fcb775542fdc92253c0f7bb034ac6e58b93b649e4b2  rights.json
+Independent local verification: both video hashes, 960 exact PTS and full decode passed. Original R04 foreground safe area [40,90,450,775], measured both [55,84,457,795], 480/480 frames outside each. NO_GO. Human playback NOT_RUN.

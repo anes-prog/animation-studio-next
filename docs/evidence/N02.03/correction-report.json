@@ -1,0 +1,244 @@
+{
+  "schema_version": 1,
+  "task_id": "N02.03",
+  "result": "PASS_TECHNICAL_CORRECTION_PENDING_HUMAN_PLAYBACK",
+  "task_status": "PENDING",
+  "source_commit": "50aafcdc9092602e04a32bd6973213c98eb76e84",
+  "previous_rejected_evidence": "docs/evidence/N02.03/report.json",
+  "workflow_run": 48921050509,
+  "workflow_job": 150460074004,
+  "source_blobs": {
+    "examples/pilots/sine_cycle.py": "4ab06bfa1bc34be8f996bc26eb29e660bddee7f2",
+    "tests/engines/test_pilot_resolution.py": "2b0b85af7536a7c0f88619fb4e1cceef8c7829dc",
+    "src/animation_studio/engines/manim_ce/worker.py": "459d0e72fcb10ab5a5199cd013b3ffa4ec2b3ad7",
+    "src/animation_studio/engines/manim_ce/supervisor.py": "c8fde3ef09c4e7f25be15ec7232ad8843f3ce4ab",
+    "profiles/math-2d/uv.lock": "8165d338c8707c2b88ddabb21ab0386a5e25ff1c",
+    ".github/workflows/n02-pilot.yml": "e9c0d42b12104b30e0e446d3adcaad99a2f134bd"
+  },
+  "tests": {
+    "new_total_since_N02_02": 3,
+    "regression_passed": 121,
+    "total_passed": 124,
+    "failed": 0,
+    "skipped": 0
+  },
+  "correction": {
+    "changes": [
+      "title/subtitle moved inward",
+      "graph narrowed",
+      "phase and bottom labels repositioned",
+      "scientific wording clarifies height divided by radius",
+      "restored original R04 inclusive [40,90,450,775] bounds and added stronger foreground mask",
+      "negative unit regression rejects prior layout and all four boundary violations"
+    ],
+    "old_candidate_native_bounds_first_final_frame": [
+      108,
+      169,
+      916,
+      1592
+    ],
+    "old_candidate_native_gate": "REJECTED",
+    "engine_and_lock_unchanged_from_first_N02_03_candidate": true
+  },
+  "ci_result": {
+    "all_checks": "PASS",
+    "duration_seconds": 16,
+    "foreground_mask": "max absolute RGB difference from background #101820 >24",
+    "human_playback": "REQUIRED_NOT_RUN",
+    "preview_final_max_marker_delta_px": 0.4441922600269375,
+    "production_approved": false,
+    "results": {
+      "final": {
+        "all_frames_checked": 480,
+        "foreground_bounds": [
+          69,
+          106,
+          439,
+          769
+        ],
+        "max_orbit_error_px_on_common_grid": 0.23254150481698554,
+        "max_wave_error_px_on_common_grid": 0.26484924209062344,
+        "safe_area_frames": 480,
+        "title_pixels_samples": [
+          1892,
+          1893,
+          1893,
+          1894,
+          1894
+        ],
+        "worker": {
+          "bytes": 262063,
+          "codec": "h264",
+          "decode": "PASS",
+          "fps": "30/1",
+          "frame_count": 480,
+          "height": 1920,
+          "job_sha256": "0f0cdf39387223b14b69f36b39fdd1f7c73ce67ac8e857ac196ee56cbe0bb4ab",
+          "metrics": {
+            "captured_log_bytes": 0,
+            "log_limit_bytes": 65536,
+            "sample_interval_seconds": 0.2,
+            "sampled_peak_scratch_bytes": 342318,
+            "sampled_peak_tree_rss_bytes": 462368768,
+            "wall_seconds": 47.142
+          },
+          "pixel_format": "yuv420p",
+          "production_approved": false,
+          "profile_lock_sha256": "768014becc4a9db7261d2192ada9687f1c8c192c183ac6955e733f92a1d3afc6",
+          "pts": "PASS",
+          "renderer_commit": "50aafcdc9092602e04a32bd6973213c98eb76e84",
+          "sar": "1:1",
+          "scene_id": "sine_cycle",
+          "scope": "synthetic_development_final",
+          "sha256": "567c263ab0d2275f1a3353bfe8f70d4d2eb2b6054e15d5d83d4bb71fe89e22f2",
+          "width": 1080
+        }
+      },
+      "preview": {
+        "all_frames_checked": 480,
+        "foreground_bounds": [
+          68,
+          106,
+          439,
+          769
+        ],
+        "max_orbit_error_px_on_common_grid": 0.4265888957207031,
+        "max_wave_error_px_on_common_grid": 0.42754633267003095,
+        "safe_area_frames": 480,
+        "title_pixels_samples": [
+          1881,
+          1881,
+          1881,
+          1880,
+          1880
+        ],
+        "worker": {
+          "bytes": 130819,
+          "codec": "h264",
+          "decode": "PASS",
+          "fps": "30/1",
+          "frame_count": 480,
+          "height": 960,
+          "job_sha256": "0f0cdf39387223b14b69f36b39fdd1f7c73ce67ac8e857ac196ee56cbe0bb4ab",
+          "metrics": {
+            "captured_log_bytes": 0,
+            "log_limit_bytes": 65536,
+            "sample_interval_seconds": 0.2,
+            "sampled_peak_scratch_bytes": 211040,
+            "sampled_peak_tree_rss_bytes": 271384576,
+            "wall_seconds": 43.228
+          },
+          "pixel_format": "yuv420p",
+          "production_approved": false,
+          "profile_lock_sha256": "768014becc4a9db7261d2192ada9687f1c8c192c183ac6955e733f92a1d3afc6",
+          "pts": "PASS",
+          "renderer_commit": "50aafcdc9092602e04a32bd6973213c98eb76e84",
+          "sar": "1:1",
+          "scene_id": "sine_cycle",
+          "scope": "synthetic_development_preview",
+          "sha256": "16586b6dfb54fbfaf308a1038792b715c30a1ebd639394581805ea8031055550",
+          "width": 540
+        }
+      }
+    },
+    "safe_area_common_grid": [
+      40,
+      90,
+      450,
+      775
+    ],
+    "scientific_oracle": "phase-matched orbit and sine; 60 chord samples, every decoded frame checked against analytic sine",
+    "scope": "technical_pilot_review_not_human_playback"
+  },
+  "artifact": {
+    "id": 16593361011,
+    "archive_sha256": "7c2e6656d73ba7cf72bdfaa1c8a5bc66bc7ce836ba8477c85e0d24cb7279be5a",
+    "bytes": 487225,
+    "expires_at": "2027-01-11T02:47:54Z",
+    "files_sha256": {
+      "final-contact.jpg": "ca8825250def2ecdd86abf39aa0180c8bd3ec4ea6021a1bbdff72d5d2a92f980",
+      "final-manifest.json": "84157ca44e535b86f303ebdb324a3ac4ddb11bd8c1bf2cde5a95604a279e4702",
+      "final-worker.json": "cc866960a694f6e3b7bd624aeeec2a7f2564f82b572ac4642fc5b4236d994c5c",
+      "final.mp4": "567c263ab0d2275f1a3353bfe8f70d4d2eb2b6054e15d5d83d4bb71fe89e22f2",
+      "font-copyright.txt": "63d3ba759d12804c5b31a9d5940d855c1820d1f5999e6b0872eb1c7ff045fbc9",
+      "job.json": "8e450279948c4544462a6adaf51aa39a9ea70a7fe6860398ead6599cee0a0e51",
+      "preview-contact.jpg": "0503db2473b04232a6e1af9ed201179d7d7d91496be17c05a361b9957d0e5b2e",
+      "preview-manifest.json": "718214cbf93e711ea39ec6c61633ebdaf35e460e4dedc3a6bbaf3fe3a0fe8ec3",
+      "preview-worker.json": "cbeea4aebe39e389f0ce1667de5e51f3fce4f2fb0f5bf16cb3a2f609d8628a56",
+      "preview.mp4": "16586b6dfb54fbfaf308a1038792b715c30a1ebd639394581805ea8031055550",
+      "report.json": "cd6c9b9fb0988a0e7b4fd48f5629e55366813a7a8ed0c656da23e7165b12a222",
+      "rights.json": "4b4b263f1182366462165fcb775542fdc92253c0f7bb034ac6e58b93b649e4b2"
+    }
+  },
+  "independent_local_verification": {
+    "archive_sha256": "7c2e6656d73ba7cf72bdfaa1c8a5bc66bc7ce836ba8477c85e0d24cb7279be5a",
+    "files_verified": 12,
+    "native_checks": {
+      "preview": {
+        "native_bounds": [
+          68,
+          106,
+          439,
+          769
+        ],
+        "native_safe_area_frames": 480,
+        "full_decode": "PASS",
+        "pts": "PASS",
+        "sha256": "16586b6dfb54fbfaf308a1038792b715c30a1ebd639394581805ea8031055550",
+        "max_orbit_error_common_px": 0.4265888957207031,
+        "max_wave_error_common_px": 0.42754633267003095
+      },
+      "final": {
+        "native_bounds": [
+          138,
+          213,
+          880,
+          1538
+        ],
+        "native_safe_area_frames": 480,
+        "full_decode": "PASS",
+        "pts": "PASS",
+        "sha256": "567c263ab0d2275f1a3353bfe8f70d4d2eb2b6054e15d5d83d4bb71fe89e22f2",
+        "max_orbit_error_common_px": 0.18093573961857698,
+        "max_wave_error_common_px": 0.26289874703310584
+      }
+    },
+    "max_marker_delta_common_px": 0.4658616786589277,
+    "human_full_playback": "NOT_RUN",
+    "environment": "Linux sandbox, FFmpeg/ffprobe 7.1.5, NumPy 2.3.5",
+    "commands": [
+      "download GitHub Actions artifact 16593361011",
+      "Python zipfile verify exact archive SHA256 and all 12 entry SHA256",
+      "ffprobe -v error -show_streams -show_frames -show_entries stream=codec_name,codec_type,width,height,pix_fmt,sample_aspect_ratio,r_frame_rate,avg_frame_rate,time_base,duration:frame=best_effort_timestamp -of json <video>",
+      "ffmpeg -v error -xerror -threads 2 -i <video> -pix_fmt rgb24 -f rawvideo -threads 2 pipe:1"
+    ],
+    "method": "All 480 native-resolution RGB24 frames of each clip; foreground max absolute channel difference from [16,24,32] >24, equivalent channel comparisons; original inclusive R04 grid scaled to [80,180,901,1551] in final; analytic sine marker centroid measured on native grid and expressed in preview pixels; exact PTS fractions and single silent H264 stream checked; full decoder exit 0",
+    "contact_sheet": "Five final snapshots visually inspected; title, graph and labels legible and within frame, no obvious unintended overlap. Not a human full-playback review."
+  },
+  "review_required": {
+    "artifact_sha256": "567c263ab0d2275f1a3353bfe8f70d4d2eb2b6054e15d5d83d4bb71fe89e22f2",
+    "full_playback_at_normal_speed": "PENDING",
+    "rubric": {
+      "accuracy": 20,
+      "visual_relevance": 20,
+      "meaningful_motion": 20,
+      "design": 15,
+      "novelty": 5,
+      "total": 80,
+      "normalized_threshold": 80
+    },
+    "reviewer": null,
+    "score": null,
+    "notes": null
+  },
+  "limits": [
+    "No human full playback or editorial score yet; N02.03 cannot be closed",
+    "Development font provenance retained; no commercial release approval",
+    "Sampled resource metrics are not production benchmarks or hard peak guarantees",
+    "No Windows or production profile approval"
+  ],
+  "api_requests": 0,
+  "publication": false,
+  "production_approved": false,
+  "github_actions_runs_for_correction": 1
+}

@@ -1,0 +1,195 @@
+{
+  "schema_version": 1,
+  "task_id": "N02.03",
+  "result": "NO_GO_R04_SAFE_AREA_AND_HUMAN_REVIEW",
+  "scope": "Actual native full-resolution development candidate, technical CI success; independent local verification found mandatory gate mismatch",
+  "source_commit": "81236e28cf4a0c1e278b509639b17664b6a5dd9d",
+  "base_commit": "3baf0571966fa8542df80e638de30eb0e589b196",
+  "workflow_run": 48918997490,
+  "workflow_job": 150453138765,
+  "source_blobs": {
+    "src/animation_studio/engines/manim_ce/worker.py": "459d0e72fcb10ab5a5199cd013b3ffa4ec2b3ad7",
+    "src/animation_studio/engines/manim_ce/supervisor.py": "c8fde3ef09c4e7f25be15ec7232ad8843f3ce4ab",
+    "tests/engines/test_pilot_resolution.py": "b27f5df41220d3ecec2fe0e0b5baeb0038b29e05",
+    "examples/pilots/sine_cycle.py": "35dd249bb37d01c4a2543b9e738bf923f9f155bb",
+    "profiles/math-2d/uv.lock": "8165d338c8707c2b88ddabb21ab0386a5e25ff1c",
+    ".github/workflows/n02-pilot.yml": "e9c0d42b12104b30e0e446d3adcaad99a2f134bd"
+  },
+  "tests": {
+    "new_passed": 2,
+    "regression_passed": 121,
+    "total_passed": 123,
+    "failed": 0,
+    "skipped": 0
+  },
+  "environment": {
+    "CI": "Ubuntu 24.04, Python 3.12.16, Manim 0.22.1, NumPy 2.4.2, FFmpeg 6.1.1",
+    "independent_local": "Linux analysis sandbox FFmpeg/ffprobe 7.1.5"
+  },
+  "ci_result": {
+    "all_checks": "PASS",
+    "duration_seconds": 16,
+    "human_playback": "REQUIRED_NOT_RUN",
+    "preview_final_max_marker_delta_px": 0.47312196025652326,
+    "production_approved": false,
+    "results": {
+      "final": {
+        "all_frames_checked": 480,
+        "max_orbit_error_px_on_common_grid": 0.2526237181713661,
+        "max_wave_error_px_on_common_grid": 0.31996188274066834,
+        "safe_area_frames": 480,
+        "title_pixels_samples": [
+          1877,
+          1877,
+          1877,
+          1892,
+          1892
+        ],
+        "worker": {
+          "bytes": 268183,
+          "codec": "h264",
+          "decode": "PASS",
+          "fps": "30/1",
+          "frame_count": 480,
+          "height": 1920,
+          "job_sha256": "7ccab507ee4c279f4932c21ab725d8e4e85c4054811efd9661c1730d728a4fe1",
+          "metrics": {
+            "captured_log_bytes": 0,
+            "log_limit_bytes": 65536,
+            "sample_interval_seconds": 0.2,
+            "sampled_peak_scratch_bytes": 347170,
+            "sampled_peak_tree_rss_bytes": 461209600,
+            "wall_seconds": 38.791
+          },
+          "pixel_format": "yuv420p",
+          "production_approved": false,
+          "profile_lock_sha256": "768014becc4a9db7261d2192ada9687f1c8c192c183ac6955e733f92a1d3afc6",
+          "pts": "PASS",
+          "renderer_commit": "81236e28cf4a0c1e278b509639b17664b6a5dd9d",
+          "sar": "1:1",
+          "scene_id": "sine_cycle",
+          "scope": "synthetic_development_final",
+          "sha256": "dc8dbbc66d72e48704152bc7661ccf201b2a9045a12d1d2497d8f28fa3508471",
+          "width": 1080
+        }
+      },
+      "preview": {
+        "all_frames_checked": 480,
+        "max_orbit_error_px_on_common_grid": 0.4430098055413198,
+        "max_wave_error_px_on_common_grid": 0.47232718600462553,
+        "safe_area_frames": 480,
+        "title_pixels_samples": [
+          1864,
+          1864,
+          1864,
+          1867,
+          1867
+        ],
+        "worker": {
+          "bytes": 131719,
+          "codec": "h264",
+          "decode": "PASS",
+          "fps": "30/1",
+          "frame_count": 480,
+          "height": 960,
+          "job_sha256": "7ccab507ee4c279f4932c21ab725d8e4e85c4054811efd9661c1730d728a4fe1",
+          "metrics": {
+            "captured_log_bytes": 0,
+            "log_limit_bytes": 65536,
+            "sample_interval_seconds": 0.2,
+            "sampled_peak_scratch_bytes": 210672,
+            "sampled_peak_tree_rss_bytes": 270585856,
+            "wall_seconds": 33.822
+          },
+          "pixel_format": "yuv420p",
+          "production_approved": false,
+          "profile_lock_sha256": "768014becc4a9db7261d2192ada9687f1c8c192c183ac6955e733f92a1d3afc6",
+          "pts": "PASS",
+          "renderer_commit": "81236e28cf4a0c1e278b509639b17664b6a5dd9d",
+          "sar": "1:1",
+          "scene_id": "sine_cycle",
+          "scope": "synthetic_development_preview",
+          "sha256": "c3f03c329e772818b1aa8b80c6d3847bf97f7827d02045190f540238184f4d64",
+          "width": 540
+        }
+      }
+    },
+    "safe_area_common_grid": [
+      35,
+      55,
+      470,
+      820
+    ],
+    "scientific_oracle": "phase-matched orbit and sine; 60 chord samples, every decoded frame checked against analytic sine",
+    "scope": "technical_pilot_review_not_human_playback"
+  },
+  "artifact": {
+    "id": 16591813075,
+    "archive_sha256": "bb360b5d5b6270106fb2f4b2690c5a30715788b5e427ca9d0c8215c80d0719e2",
+    "bytes": 494143,
+    "files_sha256": {
+      "final-contact.jpg": "7574893b45192a2ccae09994c04f3d126456051a0b110107aa5b8ee0c48d3769",
+      "final-manifest.json": "9ae56b65022072d34e5f82b2c6d31b5ac0d3e425cf7b48d3c5f50b7598055741",
+      "final-worker.json": "2e49a8ed80d53cd1292229d9a05069196d32c538d0addf6c2fce2faf8ead7ed6",
+      "final.mp4": "dc8dbbc66d72e48704152bc7661ccf201b2a9045a12d1d2497d8f28fa3508471",
+      "font-copyright.txt": "63d3ba759d12804c5b31a9d5940d855c1820d1f5999e6b0872eb1c7ff045fbc9",
+      "job.json": "a49885fc554170c492a25c1e9f1bcaff06cf307e88b3a2e4c66286397df04723",
+      "preview-contact.jpg": "6f9ed492ea57b87599b030d269a7ad1a35b897b0b38a59cbecd3022850207d31",
+      "preview-manifest.json": "9b92cfa7bd5c1202c74600640f779577e28e697bc267719819d93abd5450039f",
+      "preview-worker.json": "7f307b49cf597ada30c8d13f0a1ca224c47b4c027202585d196e955150dfc52a",
+      "preview.mp4": "c3f03c329e772818b1aa8b80c6d3847bf97f7827d02045190f540238184f4d64",
+      "report.json": "3e37c521b0813d4d37b166db6bc0a1805607f7630bb25baa65518385a65607a5",
+      "rights.json": "4b4b263f1182366462165fcb775542fdc92253c0f7bb034ac6e58b93b649e4b2"
+    },
+    "downloaded_locally": true,
+    "all_12_file_hashes_matched": true
+  },
+  "local_verification": {
+    "archive_hash": "PASS",
+    "full_decode_both": "PASS",
+    "every_pts_both": "PASS_960_FRAMES",
+    "single_silent_video_stream_both": "PASS",
+    "native_sizes": "PASS",
+    "contact_sheet_review": "5 final frames inspected; readable title, coherent phase, unclipped in full raster; normalized height wording could be more explicit",
+    "full_human_playback": "NOT_RUN",
+    "safe_area": {
+      "reference": "docs/ACCEPTANCE.md on main",
+      "reference_blob": "859fa1d7d276ab6b01f3f1bba88af5cc639e5bcb",
+      "required_common_grid": [
+        40,
+        90,
+        450,
+        775
+      ],
+      "ci_used": [
+        35,
+        55,
+        470,
+        820
+      ],
+      "observed_bounding_box_both": [
+        55,
+        84,
+        457,
+        795
+      ],
+      "frames_outside_preview": 480,
+      "frames_outside_final": 480,
+      "method": "FFmpeg decode both files to 540x960 RGB24, foreground threshold max channel >120, measure extrema for every frame",
+      "result": "FAIL"
+    },
+    "font_rights": "Downloaded distribution copyright and rights.json match hashes; development provenance recorded, no commercial release approval"
+  },
+  "commands": [
+    "GitHub artifact download 16591813075",
+    "Python zipfile + SHA-256 verification of archive and 12 entries",
+    "ffprobe -v error -show_streams -show_frames -show_entries stream=codec_name,codec_type,width,height,pix_fmt,sample_aspect_ratio,r_frame_rate,avg_frame_rate,time_base,duration:frame=best_effort_timestamp -of json <video>",
+    "ffmpeg -v error -xerror -threads 2 -i <video> -f null -",
+    "ffmpeg -v error -threads 2 -i <video> -vf scale=540:960:flags=area -f rawvideo -pix_fmt rgb24 -threads 2 pipe:1; NumPy per-frame foreground bounds"
+  ],
+  "next_action": "Correct pilot layout and oracle to original R04 safe area, clarify schematic normalized height, rerender both resolutions under unchanged budget; review actual final MP4 in full before acceptance",
+  "task_status": "PENDING",
+  "api_requests": 0,
+  "publication": false,
+  "production_approved": false
+}

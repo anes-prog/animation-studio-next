@@ -2,7 +2,7 @@
   "schema_version": 1,
   "role": "public-renderer",
   "plan_version": "1.0",
-  "next_task": "N02.03",
+  "next_task": "N03.01",
   "tasks": [
     {
       "id": "R01.01",
@@ -236,8 +236,13 @@
       "paths": "examples/pilots/; docs/evidence/N02/",
       "implementation": "Choose original geometric proof or wave; 450–600 frames, first preview then final. Write visual goal, sources, motion ROI, expected states, contrast/safe zones, media hash; compare low/high resolution; review entire clip and resource report. If rejected, change only affected scene, not whole architecture.",
       "acceptance": "Actual playable 1080×1920 30 CFR clip, intended semantic motion, complete review and rights evidence; no paid request; N02 gate.",
-      "status": "PENDING",
-      "evidence": []
+      "status": "COMPLETED",
+      "evidence": [
+        "docs/evidence/N02.03/acceptance.json",
+        "docs/evidence/N02.03/correction-report.json",
+        "docs/evidence/N02.03/correction-test-log.txt",
+        "docs/evidence/N02.03/report.json"
+      ]
     },
     {
       "id": "N03.01",
