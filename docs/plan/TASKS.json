@@ -2,7 +2,7 @@
   "schema_version": 1,
   "role": "public-renderer",
   "plan_version": "1.0",
-  "next_task": "N01.01",
+  "next_task": "N01.02",
   "tasks": [
     {
       "id": "R01.01",
@@ -131,8 +131,13 @@
       "paths": "pyproject.toml; src/animation_studio/cli.py; tests/unit/",
       "implementation": "Create Python package, console entry astudio, doctor/validate/plan/render/resume/verify commands; typed exit codes; pathlib paths; config defaults; structured JSON logs; no network side effects at import. Set up lint/unit CI on explicit dev PRs, no secrets.",
       "acceptance": "CLI help and validation run without heavy deps; unit CI passes; docs identify unimplemented commands; no fake render.",
-      "status": "PENDING",
-      "evidence": []
+      "status": "COMPLETED",
+      "evidence": [
+        "docs/evidence/N01.01/report.json",
+        "docs/evidence/N01.01/test-log.txt",
+        "docs/CLI.md",
+        "pyproject.toml"
+      ]
     },
     {
       "id": "N01.02",
