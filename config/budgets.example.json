@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "status": "USER_APPROVED_PENDING_TARGET_PREFLIGHT",
+  "status": "APPROVED_DEVELOPMENT_BUDGET",
   "approval": {
     "actor": "project_owner",
     "date": "2026-12-12",
@@ -15,8 +15,11 @@
     "profile": "math-2d",
     "python": "3.12 candidate",
     "renderer": "ManimCE 0.22.1 Cairo",
-    "current_target_preflight": "NOT_RUN",
-    "production": false
+    "current_target_preflight": "PASS_CAPACITY_SCOPE",
+    "production": false,
+    "capacity_evidence": "docs/evidence/R04.01/target-capacity.json",
+    "dependency_readiness": "BLOCKED_UNTIL_SETUP_AND_PREFLIGHT",
+    "require_fresh_preflight": true
   },
   "budget": {
     "schema_version": "1.0",
