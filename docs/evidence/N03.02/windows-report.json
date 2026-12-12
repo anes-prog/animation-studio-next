@@ -1,0 +1,313 @@
+{
+  "schema_version": 1,
+  "task_id": "N03.02",
+  "result": "PASS_WINDOWS_NATIVE_GEOMETRY_DEVELOPMENT_CANDIDATE",
+  "source_commit": "507e7c3402f35a3a9b37e4202596cef10d63147e",
+  "workflow_run": 48976054610,
+  "workflow_job": 150637659268,
+  "source_blobs": {
+    "src/animation_studio/runtime/portability.py": "b864d29f4ab7e12aaf3c3f65a9aa67bec38f1781",
+    "src/animation_studio/runtime/windows_job.py": "d7bedb13564f58f994ffb59080397bbe38eff765",
+    "src/animation_studio/runtime/profiles.py": "2bef1cdc6ed6ec697ad81cfd60ce532b7810017b",
+    "src/animation_studio/runtime/setup.py": "cdf46edbb39fcf3a6f9d641f607c25dffde20713",
+    "src/animation_studio/engines/preflight.py": "8eded1361274044d29f7f48789c24b5076b2c02f",
+    "src/animation_studio/engines/manim_ce/supervisor.py": "5da3521c7b2d1ee21a166309d3bd819a78bd6a90",
+    "src/animation_studio/engines/manim_ce/worker.py": "5dd91330bab14aaf18109f8da36f507c154e5f5a",
+    "tests/runtime/test_portability.py": "50bdc1d1a69ef11245423f27df9b64f15cd7fd8a",
+    "tests/runtime/test_setup.py": "56ddf3b5b923059d71db89d2f3c42922610b1f34",
+    "tools/bootstrap.sh": "d2211f095db3a7b36e456e3ad7e239df06e704ec",
+    "tools/bootstrap.ps1": "61b3e256efdf57593fdb4dd25c80aed3a3ccadca",
+    "tools/verify_n03_02.py": "8244022d7e68eede188fc00208f0b6a4cccb297a",
+    "profiles/math-2d/uv.lock": "8165d338c8707c2b88ddabb21ab0386a5e25ff1c",
+    ".github/workflows/n03-portability.yml": "4c8bfadb96cdb971b1c5e62dd52718447393b473",
+    ".gitattributes": "d839afaa4cfb6824e71b1d94948724405f3d2e9e"
+  },
+  "tests": {
+    "passed": 136,
+    "skipped": 3
+  },
+  "platform": {
+    "checkpoint_reopen": "PASS",
+    "font_assets": "BLOCKED_WINDOWS",
+    "network_isolation": "NOT_TESTED_PLATFORM_PROBE",
+    "platform": "Windows-2025Server-10.0.26100-SP0",
+    "production_approved": false,
+    "python": "3.12.10",
+    "render": {
+      "bytes": 37880,
+      "codec": "h264",
+      "decode": "PASS",
+      "fps": "30/1",
+      "frame_count": 450,
+      "height": 960,
+      "job_sha256": "3127c01aeec69d1bc2fc58642bb0b027522239e5dabfb72301bc4ca49a9acfc8",
+      "metrics": {
+        "captured_log_bytes": 0,
+        "log_limit_bytes": 65536,
+        "sample_interval_seconds": 0.2,
+        "sampled_peak_scratch_bytes": 40116,
+        "sampled_peak_tree_rss_bytes": 252162048,
+        "wall_seconds": 2.406
+      },
+      "pixel_format": "yuv420p",
+      "production_approved": false,
+      "profile_lock_sha256": "768014becc4a9db7261d2192ada9687f1c8c192c183ac6955e733f92a1d3afc6",
+      "pts": "PASS",
+      "renderer_commit": "507e7c3402f35a3a9b37e4202596cef10d63147e",
+      "sar": "1:1",
+      "scene_id": "orbit_demo",
+      "scope": "synthetic_development_preview",
+      "sha256": "d7f8e3bb42b28b92284c0e3543172eb1f02cca1fe9be64b0a7e012d9ca5c92b7",
+      "width": 540
+    },
+    "setup": {
+      "cache_bytes": 296939249,
+      "core_distribution_hashes_pinned": false,
+      "environment_bytes": 307909357,
+      "fingerprint": "8f673e776057aaf83ac31bb9508a626456b54574692e525a8392602ed0277895",
+      "install_commands": 2,
+      "offline": false,
+      "owned_total_bytes": 604848643,
+      "packages": {
+        "animation-studio-next": "0.1.0",
+        "attrs": "26.1.0",
+        "av": "19.0.2",
+        "beautifulsoup4": "4.15.0",
+        "click": "8.5.1",
+        "cloup": "4.1.0",
+        "colorama": "0.4.6",
+        "decorator": "5.3.2",
+        "glcontext": "3.2.0",
+        "isosurfaces": "0.1.2",
+        "jsonschema": "4.26.0",
+        "jsonschema-specifications": "2025.9.1",
+        "manim": "0.22.1",
+        "manimpango": "0.7.1",
+        "mapbox-earcut": "2.1.0",
+        "markdown-it-py": "4.3.0",
+        "mdurl": "0.1.2",
+        "moderngl": "5.13.0",
+        "moderngl-window": "3.1.1",
+        "networkx": "3.7",
+        "numpy": "2.4.2",
+        "pillow": "13.0.0",
+        "pycairo": "1.29.2",
+        "pydub": "0.25.1",
+        "pyglet": "2.1.19",
+        "pyglm": "2.8.5",
+        "pygments": "2.21.0",
+        "referencing": "0.37.0",
+        "rich": "15.0.0",
+        "rpds-py": "2026.9.1",
+        "scipy": "1.18.1",
+        "screeninfo": "0.8.1",
+        "skia-pathops": "0.9.2",
+        "soupsieve": "4.1.4",
+        "srt": "3.5.3",
+        "svgelements": "1.9.6",
+        "tqdm": "4.70.1",
+        "typing-extensions": "4.16.0",
+        "watchdog": "7.1.1"
+      },
+      "production_approved": false,
+      "profile": "math-2d",
+      "python": "D:\\a\\_temp\\n03 platform probe\\owned setup\\env-primary\\venv\\Scripts\\python.exe",
+      "slot": "primary",
+      "status": "installed",
+      "system": {
+        "ffmpeg": "ffmpeg version 7.1.1-essentials_build-www.gyan.dev Copyright (c) 2000-2025 the FFmpeg developers",
+        "ffprobe": "ffprobe version 7.1.1-essentials_build-www.gyan.dev Copyright (c) 2007-2025 the FFmpeg developers",
+        "native_bindings": "binary_wheels_import_probe_required",
+        "os_release": "10.0.26100",
+        "platform": "Windows-AMD64",
+        "python": "3.12.10",
+        "python_sha256": "4d6f5f81a4bca11191c4c7c6b43632694d0a4ce74e068619d8fdc161d469859a"
+      },
+      "wall_seconds": 7.782
+    },
+    "warm": {
+      "cache_bytes": 296939249,
+      "core_distribution_hashes_pinned": false,
+      "environment_bytes": 307909357,
+      "fingerprint": "8f673e776057aaf83ac31bb9508a626456b54574692e525a8392602ed0277895",
+      "install_commands": 0,
+      "offline": false,
+      "owned_total_bytes": 604848643,
+      "packages": {
+        "animation-studio-next": "0.1.0",
+        "attrs": "26.1.0",
+        "av": "19.0.2",
+        "beautifulsoup4": "4.15.0",
+        "click": "8.5.1",
+        "cloup": "4.1.0",
+        "colorama": "0.4.6",
+        "decorator": "5.3.2",
+        "glcontext": "3.2.0",
+        "isosurfaces": "0.1.2",
+        "jsonschema": "4.26.0",
+        "jsonschema-specifications": "2025.9.1",
+        "manim": "0.22.1",
+        "manimpango": "0.7.1",
+        "mapbox-earcut": "2.1.0",
+        "markdown-it-py": "4.3.0",
+        "mdurl": "0.1.2",
+        "moderngl": "5.13.0",
+        "moderngl-window": "3.1.1",
+        "networkx": "3.7",
+        "numpy": "2.4.2",
+        "pillow": "13.0.0",
+        "pycairo": "1.29.2",
+        "pydub": "0.25.1",
+        "pyglet": "2.1.19",
+        "pyglm": "2.8.5",
+        "pygments": "2.21.0",
+        "referencing": "0.37.0",
+        "rich": "15.0.0",
+        "rpds-py": "2026.9.1",
+        "scipy": "1.18.1",
+        "screeninfo": "0.8.1",
+        "skia-pathops": "0.9.2",
+        "soupsieve": "4.1.4",
+        "srt": "3.5.3",
+        "svgelements": "1.9.6",
+        "tqdm": "4.70.1",
+        "typing-extensions": "4.16.0",
+        "watchdog": "7.1.1"
+      },
+      "production_approved": false,
+      "profile": "math-2d",
+      "python": "D:\\a\\_temp\\n03 platform probe\\owned setup\\env-primary\\venv\\Scripts\\python.exe",
+      "slot": "primary",
+      "status": "reused",
+      "system": {
+        "ffmpeg": "ffmpeg version 7.1.1-essentials_build-www.gyan.dev Copyright (c) 2000-2025 the FFmpeg developers",
+        "ffprobe": "ffprobe version 7.1.1-essentials_build-www.gyan.dev Copyright (c) 2007-2025 the FFmpeg developers",
+        "native_bindings": "binary_wheels_import_probe_required",
+        "os_release": "10.0.26100",
+        "platform": "Windows-AMD64",
+        "python": "3.12.10",
+        "python_sha256": "4d6f5f81a4bca11191c4c7c6b43632694d0a4ce74e068619d8fdc161d469859a"
+      },
+      "wall_seconds": 2.406
+    }
+  },
+  "motion": {
+    "checkpoint_integrity": "PASS",
+    "human_playback": "NOT_RUN",
+    "max_error_px": 0.22238652703005185,
+    "motion": "PASS",
+    "production_approved": false,
+    "samples": [
+      {
+        "error_px": 0.004132231404980757,
+        "expected_px": [
+          419.5,
+          479.5
+        ],
+        "frame": 0,
+        "observed_px": [
+          419.504132231405,
+          479.5
+        ],
+        "pixels": 242
+      },
+      {
+        "error_px": 0.10393476409294865,
+        "expected_px": [
+          270.5471890446942,
+          329.5036553941908
+        ],
+        "frame": 112,
+        "observed_px": [
+          270.5840336134454,
+          329.60084033613447
+        ],
+        "pixels": 238
+      },
+      {
+        "error_px": 0.22238652703005185,
+        "expected_px": [
+          119.5,
+          479.5
+        ],
+        "frame": 225,
+        "observed_px": [
+          119.72222222222223,
+          479.491452991453
+        ],
+        "pixels": 234
+      },
+      {
+        "error_px": 0.09223900101625197,
+        "expected_px": [
+          268.45281095530567,
+          629.4963446058092
+        ],
+        "frame": 337,
+        "observed_px": [
+          268.4075630252101,
+          629.4159663865546
+        ],
+        "pixels": 238
+      },
+      {
+        "error_px": 0.060553879151120066,
+        "expected_px": [
+          419.4853786013956,
+          481.5943270508717
+        ],
+        "frame": 449,
+        "observed_px": [
+          419.4298245614035,
+          481.61842105263156
+        ],
+        "pixels": 228
+      }
+    ],
+    "scope": "synthetic_preview_orbit_numeric_oracle",
+    "video_sha256": "d7f8e3bb42b28b92284c0e3543172eb1f02cca1fe9be64b0a7e012d9ca5c92b7"
+  },
+  "artifact": {
+    "id": 16617014335,
+    "bytes": 32338,
+    "archive_sha256": "sha256:94a5e7ce9556234daae6fd510c7fd004c1f9eea823df742a117433fffeb7afe5",
+    "expires_at": "2027-01-11T12:48:54Z",
+    "files_sha256": {
+      "cold.json": "07281603cc89a0c7701d8f4203c49b45d0cba96eb1d0fcddb7eb4fb74a041c1c",
+      "render/manifest.json": "6a62d19e43914acec3139d81e97ae3f4dfa983de848d28cfa1df94782c51be62",
+      "render/motion-report.json": "f4856e7bd5cccb9712bf5d4429994df4b2cdc298b566aa176c02e78253efdd14",
+      "render/segment.mp4": "d7f8e3bb42b28b92284c0e3543172eb1f02cca1fe9be64b0a7e012d9ca5c92b7",
+      "render/worker-report.json": "c8d83f8c2d8972f380357b4d24293f2778d73eacaaa2b9f62ed8db64237228c0",
+      "report.json": "c219c917e9eed24fd4b11b88ecfc55bca2afe0a69b5798d3f69c67c3b54c447c",
+      "warm.json": "7e426d148ca2ba0d30380514dc28883cff29aab40bf13e221da435a277fb332c"
+    },
+    "local_download_verified": false
+  },
+  "prior_failures": [
+    {
+      "run": 48974542276,
+      "job": 150632772657,
+      "reason": "setup exit 4, captured stdout unavailable; software regression passed"
+    },
+    {
+      "run": 48974753123,
+      "job": 150635005231,
+      "reason": "SETUP_COMMAND_FAILED_UV.EXE; native FFmpeg resolution passed, no render"
+    }
+  ],
+  "correction": {
+    "source": "srt==3.5.3 source-only entry in reviewed uv.lock; universal --no-build on Windows incompatible with source-only dependency",
+    "policy": "Permit srt source build, forbid source builds for other locked packages, fixed versions unchanged; explicit command-stage failure and bounded local diagnostic added",
+    "causality": "Strongly supported by lock inspection and corrected successful run; previous generic uv error does not independently isolate exact failing subcommand."
+  },
+  "limits": [
+    "Windows Server 2025 x64 hosted CI, not user's own Windows device",
+    "Geometry-only synthetic silent preview, text/font assets blocked on Windows, no kernel network isolation tested in this matrix",
+    "Actual Windows process-tree termination, timeout, affinity, lock contention and crash recovery tests passed; generic CLI resume not integrated",
+    "Core distribution hashes and build dependencies not fully pinned; srt source build allowed under existing lock",
+    "Linux exact same corrected commit still pending at time of this report; task not closed"
+  ],
+  "production_approved": false,
+  "api_requests": 0,
+  "publication": false
+}
