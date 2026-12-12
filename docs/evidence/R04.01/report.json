@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "task_id": "R04.01",
+  "scope": "HISTORICAL_MEASUREMENTS_CURRENT_SANDBOX_INVENTORY_AND_PROPOSED_BUDGET",
+  "result": "BLOCKED_PENDING_APPROVAL_AND_TARGET_PREFLIGHT",
+  "source_commit": "c20a81d0ad237107f96cdb7ba8b991ca1149333e",
+  "budget_blob": "f059a6d676d3982e571e014213700c59692977f2",
+  "acceptance_blob": "728ecacf24d4fd0e49fd09c189c98ca1b9862efe",
+  "schema_blob": "f3836fe0b7ed47614dc6e9ac8900499531a220c5",
+  "historical": {
+    "R01_02": {
+      "source": "docs/evidence/R01.02/attempt-03.json",
+      "cold_sync_seconds": 7.8,
+      "warm_offline_sync_seconds": 0.04,
+      "render_seconds": 1.05,
+      "frames": 60,
+      "max_rss_kib": 282524,
+      "venv_bytes": 399575886,
+      "cache_bytes": 38062764,
+      "limits": "GNU time RSS not aggregate tree; disk snapshots not peak"
+    },
+    "R02_02": {
+      "source": "docs/evidence/R02.02/report.json",
+      "frames_verified": 240,
+      "wave_curve_native_error_px": 0.2094764822641082,
+      "wave_marker_135px_error": 0.32721423601927313,
+      "morph_distinct_areas": 93,
+      "workflow_status": "failed; local verifier passed"
+    }
+  },
+  "current_inventory": {
+    "target": "analysis sandbox, NOT selected render target or user PC",
+    "os": "Linux 6.18.64 x86_64",
+    "python": "3.13.5",
+    "cpu_affinity": 5,
+    "cgroup_cpu_max": "400000 100000",
+    "memory_limit_bytes": 4294967296,
+    "memory_current_bytes": 583729152,
+    "memavailable_kib": 4861856,
+    "free_disk_bytes": 32029949952,
+    "ffmpeg": "7.1.5",
+    "ffprobe": "7.1.5",
+    "manim": null,
+    "manimpango": null,
+    "python312": null
+  },
+  "commands": [
+    "Local Python sys.version, platform.platform, os.cpu_count, os.sched_getaffinity, cgroup cpu.max/memory.max/memory.current, /proc/meminfo, shutil.disk_usage, shutil.which, importlib.metadata.version",
+    "ffmpeg -version; ffprobe -version; command -v uv",
+    "GitHub connector read previous reports and CI logs",
+    "JavaScript check exact nested budget keys, positive caps, approval disabled, zero paid/live, resource margin, frame grid and one worker; reject six mutated configurations"
+  ],
+  "checks": {
+    "historical_measurements": "PASS_REVIEW",
+    "sandbox_inventory": "PASS",
+    "proposal_consistency": "PASS_7_CHECKS",
+    "negative_mutations": "PASS_6_REJECTIONS",
+    "user_approval": "BLOCKED",
+    "selected_target_preflight": "NOT_RUN",
+    "new_pilot_calibration": "NOT_RUN"
+  },
+  "limits": [
+    "Selected Linux synthetic candidate has historical development evidence only; current target and user PC capacity not verified",
+    "No formal full JSON Schema validation run for proposal wrapper; consistency check against nested budget keys and limits only",
+    "Proposed bounds not observed new-pilot consumption",
+    "No human playback or rights approval",
+    "Archived disk-before/disk-after files not available at attempted repository paths"
+  ],
+  "api_requests": 0,
+  "render_runs": 0,
+  "github_actions_runs_started": 0,
+  "approval": null,
+  "next_task": "R04.01"
+}
