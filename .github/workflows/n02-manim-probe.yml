@@ -17,7 +17,6 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     env:
-      UV_CACHE_DIR: ${{ runner.temp }}/astudio-n02-cache
       UV_NO_PROGRESS: '1'
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
@@ -41,6 +40,8 @@ jobs:
           done
           env -i PATH="$PATH" HOME="$HOME" python -m unittest discover -s tests -p 'test_protocol*_v1.py' -v
       - name: Explicit bounded dependency setup
+        env:
+          UV_CACHE_DIR: ${{ runner.temp }}/astudio-n02-cache
         run: |
           timeout 480 bash -euc '
             sudo apt-get update -qq
