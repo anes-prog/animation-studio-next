@@ -1,0 +1,150 @@
+Selected actual public CI lines, job 150435931986.
+2026-12-12T01:36:26.5787485Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-12T01:36:28.6403471Z be00ceebe7966a9d69c6a74fa1398b7cceb75b0e
+2026-12-12T01:36:28.6781228Z be00ceebe7966a9d69c6a74fa1398b7cceb75b0e
+2026-12-12T01:36:31.2231988Z Collecting jsonschema==4.26.0 (from animation-studio-next==0.1.0)
+2026-12-12T01:36:31.2846738Z Collecting attrs>=22.2.0 (from jsonschema==4.26.0->animation-studio-next==0.1.0)
+2026-12-12T01:36:31.3019709Z Collecting jsonschema-specifications>=2023.03.6 (from jsonschema==4.26.0->animation-studio-next==0.1.0)
+2026-12-12T01:36:31.3247729Z Collecting referencing>=0.28.4 (from jsonschema==4.26.0->animation-studio-next==0.1.0)
+2026-12-12T01:36:31.6026701Z Collecting rpds-py>=0.25.0 (from jsonschema==4.26.0->animation-studio-next==0.1.0)
+2026-12-12T01:36:31.9233875Z   Created wheel for animation-studio-next: filename=animation_studio_next-0.1.0-py3-none-any.whl size=38082 sha256=0f1258288f56ba36a91aeca41b5a9687fc53ea13941693319fcd0530835b1818
+2026-12-12T01:36:32.2724231Z Python 3.12.16
+2026-12-12T01:36:32.4895990Z attrs==26.1.0
+2026-12-12T01:36:32.4896485Z jsonschema==4.26.0
+2026-12-12T01:36:32.4897047Z jsonschema-specifications==2025.9.1
+2026-12-12T01:36:32.4897682Z referencing==0.37.0
+2026-12-12T01:36:32.4898164Z rpds-py==2026.9.1
+2026-12-12T01:36:32.4898636Z typing_extensions==4.16.0
+2026-12-12T01:36:32.5187747Z be00ceebe7966a9d69c6a74fa1398b7cceb75b0e
+2026-12-12T01:36:32.5204537Z 998b939a8f2b750e9f9c0c8bcb532dddfc9919d1
+2026-12-12T01:36:32.5205682Z 552313082b62e337adf7300da7ecb30aff584835
+2026-12-12T01:36:32.5206475Z 5f2f78ca1e3f6e87841e18e326874a7fce8d7c4f
+2026-12-12T01:36:32.5207030Z 4c107ac3a27439ed088517c27829b66dd3f57c2a
+2026-12-12T01:36:32.5207685Z ab87374a3c93f97dbf1e1a4c1a967b53ce901f80
+2026-12-12T01:36:32.5208175Z f48997e645cb03bf661476cfa3e9ae947d53199b
+2026-12-12T01:36:32.5208651Z 968a8245d8ccd500726b3111d5f7ecdb3f33fd13
+2026-12-12T01:36:32.5209131Z e64b5dcd9a23c1879037a5807d94fc28ce6c5d4c
+2026-12-12T01:36:32.5209604Z ffb63816ab741426bcc8fe813039e2da8897b416
+2026-12-12T01:36:32.5210646Z 8165d338c8707c2b88ddabb21ab0386a5e25ff1c
+2026-12-12T01:36:32.5211512Z 935b10363094f065fd6195cf5ed406f8604f1e70
+2026-12-12T01:36:32.5213346Z ff047f9e26e33488794400517250555586980fd5
+2026-12-12T01:36:32.5213920Z a7ac41be40f8ca4fc32dcf189a1a7ab7ffdb4828
+2026-12-12T01:36:32.5214599Z e7e859a189de247decf5073f3a05a31826b9f66e
+2026-12-12T01:36:32.5215246Z f62ef4eae22414ffcdd527bfb493abba26620fa6
+2026-12-12T01:36:32.5215879Z 07acdcdd2dd3f8ad754a27edcb0a718de2a7a4ea
+2026-12-12T01:36:32.5216471Z 4a1bce832fdefdd53693a88c5930d546a0945b13
+2026-12-12T01:36:32.5217023Z 3b8baa38384e5d6d05cfe8c5d3230364cb9bcaf9
+2026-12-12T01:36:32.5217611Z c38b4bf513ef991eb9515e710f0190f81823c821
+2026-12-12T01:36:32.5218921Z f3836fe0b7ed47614dc6e9ac8900499531a220c5
+2026-12-12T01:36:33.5784428Z test_actual_process_crash_before_manifest_replace (test_store.StoreTests.test_actual_process_crash_before_manifest_replace) ... ok
+2026-12-12T01:36:33.6781662Z test_actual_process_lock_contention (test_store.StoreTests.test_actual_process_lock_contention) ... ok
+2026-12-12T01:36:33.6930698Z test_cancel_preserved_and_explicit_retry (test_store.StoreTests.test_cancel_preserved_and_explicit_retry) ... ok
+2026-12-12T01:36:33.7008175Z test_corrupt_same_size_artifact_rejected (test_store.StoreTests.test_corrupt_same_size_artifact_rejected) ... ok
+2026-12-12T01:36:33.7044324Z test_create_unique_and_no_overwrite (test_store.StoreTests.test_create_unique_and_no_overwrite) ... ok
+2026-12-12T01:36:33.7064536Z test_cycle_and_missing_dependencies (test_store.StoreTests.test_cycle_and_missing_dependencies) ... ok
+2026-12-12T01:36:33.7409191Z test_dag_reuse_and_only_changed_descendants (test_store.StoreTests.test_dag_reuse_and_only_changed_descendants) ... ok
+2026-12-12T01:36:33.7552821Z test_deterministic_order_and_dep_fingerprint (test_store.StoreTests.test_deterministic_order_and_dep_fingerprint) ... ok
+2026-12-12T01:36:33.7556861Z test_hash_includes_version_seed_and_settings (test_store.StoreTests.test_hash_includes_version_seed_and_settings) ... ok
+2026-12-12T01:36:33.7658753Z test_identical_bytes_deduplicated_and_orphans_retained (test_store.StoreTests.test_identical_bytes_deduplicated_and_orphans_retained) ... ok
+2026-12-12T01:36:33.7728507Z test_manifest_fingerprint_tampering (test_store.StoreTests.test_manifest_fingerprint_tampering) ... ok
+2026-12-12T01:36:33.7788692Z test_missing_artifact_rejected (test_store.StoreTests.test_missing_artifact_rejected) ... ok
+2026-12-12T01:36:33.7827048Z test_path_names_and_closed_store (test_store.StoreTests.test_path_names_and_closed_store) ... ok
+2026-12-12T01:36:33.7893991Z test_symlink_artifact_rejected (test_store.StoreTests.test_symlink_artifact_rejected) ... ok
+2026-12-12T01:36:33.7899059Z test_uninitialized_directory_not_modified (test_store.StoreTests.test_uninitialized_directory_not_modified) ... ok
+2026-12-12T01:36:33.7976025Z test_upstream_and_one_running (test_store.StoreTests.test_upstream_and_one_running) ... ok
+2026-12-12T01:36:33.7977512Z Ran 16 tests in 0.280s
+2026-12-12T01:36:33.7977769Z OK
+2026-12-12T01:36:34.3457876Z test_cli_probe_blocks_with_missing_dependency (test_registry.RegistryTests.test_cli_probe_blocks_with_missing_dependency) ... ok
+2026-12-12T01:36:34.7324301Z test_cli_probe_with_mock_inventory (test_registry.RegistryTests.test_cli_probe_with_mock_inventory) ... ok
+2026-12-12T01:36:35.1135644Z test_dependency_mismatch (test_registry.RegistryTests.test_dependency_mismatch) ... ok
+2026-12-12T01:36:35.1136921Z test_exact_capacity_boundary (test_registry.RegistryTests.test_exact_capacity_boundary) ... ok
+2026-12-12T01:36:35.4940777Z test_explicit_candidate_is_deterministic_not_ready (test_registry.RegistryTests.test_explicit_candidate_is_deterministic_not_ready) ... ok
+2026-12-12T01:36:35.6857645Z test_legacy_budget_not_executable (test_registry.RegistryTests.test_legacy_budget_not_executable) ... ok
+2026-12-12T01:36:35.8763341Z test_lock_bytes (test_registry.RegistryTests.test_lock_bytes) ... ok
+2026-12-12T01:36:36.0668867Z test_missing_capability (test_registry.RegistryTests.test_missing_capability) ... ok
+2026-12-12T01:36:36.2574243Z test_missing_inventory (test_registry.RegistryTests.test_missing_inventory) ... ok
+2026-12-12T01:36:36.4529866Z test_narrated_metadata_not_renderable (test_registry.RegistryTests.test_narrated_metadata_not_renderable) ... ok
+2026-12-12T01:36:36.6468718Z test_no_production_profiles (test_registry.RegistryTests.test_no_production_profiles) ... ok
+2026-12-12T01:36:37.0319086Z test_platform_and_python (test_registry.RegistryTests.test_platform_and_python) ... ok
+2026-12-12T01:36:37.4163930Z test_priority_then_id_and_no_fallback (test_registry.RegistryTests.test_priority_then_id_and_no_fallback) ... ok
+2026-12-12T01:36:37.4186106Z test_real_inventory_does_not_import_engine (test_registry.RegistryTests.test_real_inventory_does_not_import_engine) ... ok
+2026-12-12T01:36:37.9964058Z test_resource_limits (test_registry.RegistryTests.test_resource_limits) ... ok
+2026-12-12T01:36:38.3830172Z test_unsupported_camera_and_composition (test_registry.RegistryTests.test_unsupported_camera_and_composition) ... ok
+2026-12-12T01:36:38.3831822Z Ran 16 tests in 4.427s
+2026-12-12T01:36:38.3832453Z OK
+2026-12-12T01:36:38.5351919Z test_asset_path_and_bytes (test_semantic.SemanticTests.test_asset_path_and_bytes) ... ok
+2026-12-12T01:36:38.5431952Z test_axis_tick_budget (test_semantic.SemanticTests.test_axis_tick_budget) ... ok
+2026-12-12T01:36:38.5450365Z test_bad_json (test_semantic.SemanticTests.test_bad_json) ... ok
+2026-12-12T01:36:38.5510338Z test_closed_schema_and_safe_pointer (test_semantic.SemanticTests.test_closed_schema_and_safe_pointer) ... ok
+2026-12-12T01:36:38.5591324Z test_degenerate_line (test_semantic.SemanticTests.test_degenerate_line) ... ok
+2026-12-12T01:36:38.5669788Z test_degenerate_path (test_semantic.SemanticTests.test_degenerate_path) ... ok
+2026-12-12T01:36:38.6962526Z test_event_budget (test_semantic.SemanticTests.test_event_budget) ... ok
+2026-12-12T01:36:39.4605500Z test_exact_legacy_fixtures (test_semantic.SemanticTests.test_exact_legacy_fixtures) ... ok
+2026-12-12T01:36:39.4681516Z test_fixed_camera_transform (test_semantic.SemanticTests.test_fixed_camera_transform) ... ok
+2026-12-12T01:36:39.4753971Z test_frame_budget (test_semantic.SemanticTests.test_frame_budget) ... ok
+2026-12-12T01:36:39.6677062Z test_modified_legacy_fixture_not_approved (test_semantic.SemanticTests.test_modified_legacy_fixture_not_approved) ... ok
+2026-12-12T01:36:39.6893715Z test_object_budget (test_semantic.SemanticTests.test_object_budget) ... ok
+2026-12-12T01:36:39.6980104Z test_overlapping_writes (test_semantic.SemanticTests.test_overlapping_writes) ... ok
+2026-12-12T01:36:39.8008234Z test_points_budget (test_semantic.SemanticTests.test_points_budget) ... ok
+2026-12-12T01:36:39.8017594Z test_policy_snapshots_exact (test_semantic.SemanticTests.test_policy_snapshots_exact) ... ok
+2026-12-12T01:36:39.8088800Z test_private_production_blocked (test_semantic.SemanticTests.test_private_production_blocked) ... ok
+2026-12-12T01:36:40.1943565Z test_structurally_different_scene_counts (test_semantic.SemanticTests.test_structurally_different_scene_counts) ... ok
+2026-12-12T01:36:40.2017038Z test_underdeclared_capability (test_semantic.SemanticTests.test_underdeclared_capability) ... ok
+2026-12-12T01:36:40.2088709Z test_unknown_budget (test_semantic.SemanticTests.test_unknown_budget) ... ok
+2026-12-12T01:36:40.2163973Z test_unknown_capability (test_semantic.SemanticTests.test_unknown_capability) ... ok
+2026-12-12T01:36:40.2237405Z test_unknown_target_pointer (test_semantic.SemanticTests.test_unknown_target_pointer) ... ok
+2026-12-12T01:36:40.2239317Z Ran 21 tests in 1.712s
+2026-12-12T01:36:40.2239642Z OK
+2026-12-12T01:36:40.3327306Z test_bad_cli_redacted (test_cli.CLITests.test_bad_cli_redacted) ... ok
+2026-12-12T01:36:40.3341358Z test_cancel (test_cli.CLITests.test_cancel) ... ok
+2026-12-12T01:36:40.3891775Z test_doctor_inventory_only (test_cli.CLITests.test_doctor_inventory_only) ... ok
+2026-12-12T01:36:40.3937892Z test_document_size (test_cli.CLITests.test_document_size) ... ok
+2026-12-12T01:36:40.3938554Z test_exit_contract (test_cli.CLITests.test_exit_contract) ... ok
+2026-12-12T01:36:40.5923537Z test_file_path_unicode_spaces (test_cli.CLITests.test_file_path_unicode_spaces) ... ok
+2026-12-12T01:36:40.5943107Z test_help (test_cli.CLITests.test_help) ... ok
+2026-12-12T01:36:40.5956959Z test_internal_error_redacted (test_cli.CLITests.test_internal_error_redacted) ... ok
+2026-12-12T01:36:40.5975895Z test_invalid_json_and_redaction (test_cli.CLITests.test_invalid_json_and_redaction) ... ok
+2026-12-12T01:36:40.6040647Z test_invalid_version (test_cli.CLITests.test_invalid_version) ... ok
+2026-12-12T01:36:40.6065155Z test_missing_and_directory (test_cli.CLITests.test_missing_and_directory) ... ok
+2026-12-12T01:36:40.8065298Z test_narrated_fixture (test_cli.CLITests.test_narrated_fixture) ... ok
+2026-12-12T01:36:40.8109846Z test_pending_commands_do_not_create_outputs (test_cli.CLITests.test_pending_commands_do_not_create_outputs) ... ok
+2026-12-12T01:36:41.0066182Z test_plan_summary_only (test_cli.CLITests.test_plan_summary_only) ... ok
+2026-12-12T01:36:41.0068669Z test_snapshot_exact (test_cli.CLITests.test_snapshot_exact) ... ok
+2026-12-12T01:36:41.0081230Z test_unknown_profile (test_cli.CLITests.test_unknown_profile) ... ok
+2026-12-12T01:36:41.2019176Z test_valid_fixture_and_canonical_digest (test_cli.CLITests.test_valid_fixture_and_canonical_digest) ... ok
+2026-12-12T01:36:41.2020604Z Ran 17 tests in 0.871s
+2026-12-12T01:36:41.2020926Z OK
+2026-12-12T01:36:42.8137615Z test_request_binding (test_protocol_models_v1.ModelTests.test_request_binding) ... ok
+2026-12-12T01:36:43.5401530Z test_result_binding (test_protocol_models_v1.ModelTests.test_result_binding) ... ok
+2026-12-12T01:36:43.9078295Z test_typed_models_immutable (test_protocol_models_v1.ModelTests.test_typed_models_immutable) ... ok
+2026-12-12T01:36:44.0900031Z test_adjacent_half_open_intervals (test_protocol_v1.ProtocolTests.test_adjacent_half_open_intervals) ... ok
+2026-12-12T01:36:44.2712958Z test_bad_span (test_protocol_v1.ProtocolTests.test_bad_span) ... ok
+2026-12-12T01:36:45.1894170Z test_bad_timeline_and_caption (test_protocol_v1.ProtocolTests.test_bad_timeline_and_caption) ... ok
+2026-12-12T01:36:45.5505771Z test_budget_shape_not_runtime_approval (test_protocol_v1.ProtocolTests.test_budget_shape_not_runtime_approval) ... ok
+2026-12-12T01:36:45.9169469Z test_camera_fixed_conflict (test_protocol_v1.ProtocolTests.test_camera_fixed_conflict) ... ok
+2026-12-12T01:36:46.2813988Z test_canonical_defaults_and_order (test_protocol_v1.ProtocolTests.test_canonical_defaults_and_order) ... ok
+2026-12-12T01:36:46.4653458Z test_conflicting_write (test_protocol_v1.ProtocolTests.test_conflicting_write) ... ok
+2026-12-12T01:36:46.6456658Z test_dangling_reference (test_protocol_v1.ProtocolTests.test_dangling_reference) ... ok
+2026-12-12T01:36:46.6457923Z test_duplicate_json_key (test_protocol_v1.ProtocolTests.test_duplicate_json_key) ... ok
+2026-12-12T01:36:46.8287385Z test_duplicate_object (test_protocol_v1.ProtocolTests.test_duplicate_object) ... ok
+2026-12-12T01:36:47.1882725Z test_error_envelope (test_protocol_v1.ProtocolTests.test_error_envelope) ... ok
+2026-12-12T01:36:47.1883999Z test_exponent_overflow (test_protocol_v1.ProtocolTests.test_exponent_overflow) ... ok
+2026-12-12T01:36:47.3703887Z test_group_cycle (test_protocol_v1.ProtocolTests.test_group_cycle) ... ok
+2026-12-12T01:36:47.5535875Z test_group_transform_conflict (test_protocol_v1.ProtocolTests.test_group_transform_conflict) ... ok
+2026-12-12T01:36:47.7353908Z test_incompatible_silent_final (test_protocol_v1.ProtocolTests.test_incompatible_silent_final) ... ok
+2026-12-12T01:36:47.9168015Z test_invisible_expected_motion (test_protocol_v1.ProtocolTests.test_invisible_expected_motion) ... ok
+2026-12-12T01:36:48.0982606Z test_missing_font (test_protocol_v1.ProtocolTests.test_missing_font) ... ok
+2026-12-12T01:36:48.2816206Z test_narrated_fixture (test_protocol_v1.ProtocolTests.test_narrated_fixture) ... ok
+2026-12-12T01:36:48.2818627Z test_nonfinite (test_protocol_v1.ProtocolTests.test_nonfinite) ... ok
+2026-12-12T01:36:48.2822857Z test_numeric_range (test_protocol_v1.ProtocolTests.test_numeric_range) ... ok
+2026-12-12T01:36:48.4626053Z test_relation_cycle (test_protocol_v1.ProtocolTests.test_relation_cycle) ... ok
+2026-12-12T01:36:48.6450201Z test_relation_write_conflict (test_protocol_v1.ProtocolTests.test_relation_write_conflict) ... ok
+2026-12-12T01:36:48.8259340Z test_unknown_field (test_protocol_v1.ProtocolTests.test_unknown_field) ... ok
+2026-12-12T01:36:48.8263980Z test_unpaired_surrogate (test_protocol_v1.ProtocolTests.test_unpaired_surrogate) ... ok
+2026-12-12T01:36:48.8267312Z test_unsafe_paths (test_protocol_v1.ProtocolTests.test_unsafe_paths) ... ok
+2026-12-12T01:36:49.0054263Z test_unsupported_version (test_protocol_v1.ProtocolTests.test_unsupported_version) ... ok
+2026-12-12T01:36:49.1859168Z test_valid_fixture (test_protocol_v1.ProtocolTests.test_valid_fixture) ... ok
+2026-12-12T01:36:49.3673418Z test_variable_bounds (test_protocol_v1.ProtocolTests.test_variable_bounds) ... ok
+2026-12-12T01:36:50.0871154Z test_worker_input_and_result (test_protocol_v1.ProtocolTests.test_worker_input_and_result) ... ok
+2026-12-12T01:36:50.0872976Z Ran 32 tests in 8.739s
+2026-12-12T01:36:50.0873308Z OK
