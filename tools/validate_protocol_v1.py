@@ -39,7 +39,7 @@ def load_json(raw, *, max_bytes=2_000_000, max_depth=64):
     try:
         data = json.loads(raw.decode("utf-8"), object_pairs_hook=unique_pairs,
                           parse_constant=reject_constant)
-    except (UnicodeError, json.JSONDecodeError, RecursionError) as exc:
+    except (UnicodeError, ValueError, RecursionError) as exc:
         raise ProtocolError("malformed JSON") from exc
     stack = [(data, 0)]
     while stack:
@@ -212,7 +212,7 @@ def validate_timeline(job, assets, total):
         return
     require(timeline is not None and narration and narration.keys() == manifests.keys(), "missing narration/timing")
     scenes = index(job["scenes"], "scene_id")
-    words, offsets = [], {}
+    words, offsets, word_text = [], {}, {}
     require(timeline["total_frames"] == total and timeline["total_samples"] == total * 1600, "master sample grid")
     require(timeline["source_sample_count"] + timeline["pad_samples"] == timeline["total_samples"], "master sample padding")
     cursor = 0
@@ -238,6 +238,9 @@ def validate_timeline(job, assets, total):
         wav = assets.get(manifest["wav_asset_id"])
         require(wav is not None and wav["kind"] == "audio" and wav["media_type"] == "audio/wav" and wav["sha256"] == manifest["wav_sha256"], "unknown or mismatched WAV")
         require([w["word_id"] for w in manifest["word_intervals"]] == item["word_ids"], "word coverage")
+        tokens = item["text"].split()
+        require(len(tokens) == len(item["word_ids"]), "narration token coverage")
+        word_text.update(zip(item["word_ids"], tokens))
         last = 0
         for w in manifest["word_intervals"]:
             require(last <= w["start_sample"] < w["end_sample"] <= manifest["sample_count"], "word interval overlap or bounds")
@@ -254,6 +257,9 @@ def validate_timeline(job, assets, total):
         require(cap["start_frame"] == (cap["start_sample"] + 800)//1600 and cap["end_frame"] == (cap["end_sample"] + 800)//1600, "caption rounding")
         x1,y1,x2,y2 = cap["bounds_px"]
         require(0 <= x1 < x2 <= 1080 and 0 <= y1 < y2 <= 1920, "caption bounds")
+        require(len(cap["text"].splitlines()) <= 2, "caption line count")
+        require(all(w in word_text for w in cap["word_ids"]), "unknown caption word")
+        require(" ".join(cap["text"].split()) == " ".join(word_text[w] for w in cap["word_ids"]), "caption text mismatch")
         for word in cap["word_ids"]:
             require(word in offsets and cap["start_sample"] <= offsets[word][0] < offsets[word][1] <= cap["end_sample"], "caption word outside span")
             covered.append(word)
