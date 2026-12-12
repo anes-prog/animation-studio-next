@@ -12,8 +12,11 @@ import sys
 from animation_studio.runtime.portability import clean_env
 
 def run(argv,**kw):
-    result=subprocess.run([str(a) for a in argv],check=True,capture_output=True,text=True,encoding="utf-8",**kw)
-    print(result.stdout,flush=True)
+    result=subprocess.run([str(a) for a in argv],check=False,capture_output=True,text=True,encoding="utf-8",errors="replace",**kw)
+    print(result.stdout[-65536:],flush=True)
+    if result.returncode:
+        print(result.stderr[-65536:],file=sys.stderr,flush=True)
+        result.check_returncode()
     return result.stdout
 
 def main():

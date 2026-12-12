@@ -58,6 +58,12 @@ jobs:
             choco install ffmpeg --version=7.1.1 --yes --no-progress
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           }
+          # Prefer the real binaries over Chocolatey shims for the sanitized child PATH.
+          $bin = Get-ChildItem 'C:/ProgramData/chocolatey/lib/ffmpeg/tools' -Recurse -Filter ffmpeg.exe -ErrorAction SilentlyContinue | Where-Object { Test-Path (Join-Path $_.Directory.FullName 'ffprobe.exe') } | Select-Object -First 1
+          if ($bin) {
+            $bin.Directory.FullName | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+            $env:PATH = $bin.Directory.FullName + ';' + $env:PATH
+          }
           Get-Command ffmpeg,ffprobe
           ffmpeg -version | Select-Object -First 1
       - name: Native bootstrap and actual render
