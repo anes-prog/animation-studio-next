@@ -66,8 +66,13 @@ class SetupTests(unittest.TestCase):
         env=owned_dir(root,"env-primary")
         (env/"receipt").write_bytes(b"keep")
         self.assertEqual(bytes_used(cache),6)
-        self.assertTrue(clear_owned_cache(root)["environments_preserved"])
-        self.assertFalse(cache.exists())
+        if shutil.rmtree.avoids_symlink_attacks:
+            self.assertTrue(clear_owned_cache(root)["environments_preserved"])
+            self.assertFalse(cache.exists())
+        else:
+            with self.assertRaises(StoreError) as e:clear_owned_cache(root)
+            self.assertEqual(e.exception.reason,"CACHE_DELETE_UNSUPPORTED")
+            self.assertTrue(cache.exists())
         self.assertEqual((env/"receipt").read_bytes(),b"keep")
 
     def test_cache_symlink_rejected(self):

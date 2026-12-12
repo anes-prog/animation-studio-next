@@ -88,7 +88,7 @@ class WindowsJob:
             limits.BasicLimitInformation.Affinity=selected
             limits.JobMemoryLimit=memory_bytes
             checked(self.k.SetInformationJobObject(self.handle,9,C.byref(limits),C.sizeof(limits)),"JOB_LIMIT_FAILED")
-            self.proc=subprocess.Popen([sys.executable,"-I","-c",GATE,*map(str,argv)],cwd=cwd,env=env,
+            self.proc=subprocess.Popen([sys._base_executable,"-I","-c",GATE,*map(str,argv)],cwd=cwd,env=env,
                 stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,
                 creationflags=subprocess.CREATE_NEW_PROCESS_GROUP)
             process=self.k.OpenProcess(0x100|0x1|0x400,False,self.proc.pid)

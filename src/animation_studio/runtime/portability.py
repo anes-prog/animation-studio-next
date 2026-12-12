@@ -24,7 +24,7 @@ def clean_env(home,temp,*,media=False):
                 require(p is not None,"SYSTEM_MISSING_"+name.upper(),4)
                 path.append(str(Path(p).resolve().parent))
         env.update(SystemRoot=root,WINDIR=root,USERPROFILE=home,TEMP=temp,TMP=temp,
-                   PATH=os.pathsep.join(dict.fromkeys(path)))
+                   PATH=os.pathsep.join(dict.fromkeys(path)),LOCALAPPDATA=home,APPDATA=home)
     return env
 
 def python_path(envdir):
