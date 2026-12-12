@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "task_id": "N01.01",
+  "scope": "INSTALLED_CLI_AND_OFFLINE_SYNTHETIC_REGRESSION",
+  "result": "PASS_CLI_FOUNDATION_SCOPE",
+  "source_commit": "61a7bad47f8a640cdb489c59a842c58a0cbfb6a7",
+  "workflow_run": 48910928260,
+  "workflow_job": 150425799839,
+  "previous_attempt": {
+    "run": 48910841254,
+    "result": "FAIL_WHITESPACE_SCOPE",
+    "cause": "shallow checkout made git show --check treat historic files as new; historical trailing whitespace, tests skipped; fixed by full history and diff against exact base"
+  },
+  "environment": {
+    "os": "Ubuntu 24.04 Linux",
+    "python": "3.12.16",
+    "jsonschema": "4.26.0",
+    "attrs": "26.1.0",
+    "referencing": "0.37.0",
+    "rpds_py": "2026.9.1",
+    "jsonschema_specifications": "2025.9.1",
+    "typing_extensions": "4.16.0"
+  },
+  "commands": [
+    "python -m pip install --disable-pip-version-check .",
+    "python -m compileall -q src tests/unit",
+    "git diff --check d5bc0cdc477a551ba434bc3215e9c713bd0126eb HEAD",
+    "from runner temp: astudio --help; astudio doctor --json; astudio validate <synthetic orbit>; python -m animation_studio --version",
+    "env -i PATH=\"$PATH\" HOME=\"$HOME\" python -m unittest discover -s tests/unit -p 'test_*.py' -v",
+    "env -i PATH=\"$PATH\" HOME=\"$HOME\" python -m unittest discover -s tests -p 'test_protocol*_v1.py' -v"
+  ],
+  "source_blobs": {
+    "pyproject.toml": "566dff59e801bddf008858bc18aa6371953cc768",
+    "src/animation_studio/cli.py": "b889c712c06d7f49202a74180a2f6150c1272fbb",
+    "src/animation_studio/defaults.json": "4a1bce832fdefdd53693a88c5930d546a0945b13",
+    "tests/unit/test_cli.py": "3b8baa38384e5d6d05cfe8c5d3230364cb9bcaf9",
+    "src/animation_studio/_protocol/tools/validate_protocol_v1.py": "c38b4bf513ef991eb9515e710f0190f81823c821",
+    "src/animation_studio/_protocol/schemas/protocol-v1.schema.json": "f3836fe0b7ed47614dc6e9ac8900499531a220c5"
+  },
+  "wheel": {
+    "name": "animation_studio_next-0.1.0-py3-none-any.whl",
+    "bytes": 15149,
+    "sha256": "d97727e629ae26ca8dfcefd5aa1df9c74d396570902d64420c9e3634b309ba32",
+    "artifact_retained": false
+  },
+  "tests": {
+    "targeted_passed": 17,
+    "affected_passed": 32,
+    "failed": 0,
+    "skipped": 0,
+    "targeted_seconds": 0.483,
+    "affected_seconds": 4.162
+  },
+  "checks": {
+    "installed_cli_outside_checkout": "PASS",
+    "syntax_whitespace": "PASS",
+    "frozen_protocol_snapshot": "PASS",
+    "canonical_fixtures": "PASS",
+    "no_fake_render": "PASS",
+    "doctor_inventory": "PASS_NOT_READINESS",
+    "runtime_budget_capability_checks": "NOT_RUN",
+    "windows": "NOT_RUN",
+    "render": "NOT_RUN"
+  },
+  "limits": [
+    "No actual rendering or approved profile; FFmpeg, ffprobe and Manim absent on test runner",
+    "Package build and transitive dependency versions observed, not fully reproducible lock; N03 covers environment qualification",
+    "CLI diagnostic error intentionally has no persisted evidence path, not a worker error envelope",
+    "N01.02 owns strict runtime semantic, budget and capability checks; N01.03 owns actual selection/preflight",
+    "Node.js 20 action deprecation warning observed on first CI; future reviewed action update needed"
+  ],
+  "api_requests": 0,
+  "render_runs": 0,
+  "github_actions_runs_started": 2,
+  "publication": false,
+  "next_task": "N01.02"
+}
