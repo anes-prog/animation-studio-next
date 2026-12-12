@@ -1,0 +1,127 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.animation-studio.invalid/v1/job.schema.json",
+  "title": "Animation Studio job 1.0",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "job_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+    },
+    "mode": {
+      "enum": [
+        "fixture",
+        "private"
+      ]
+    },
+    "project_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+    },
+    "seed": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295
+    },
+    "video": {
+      "type": "object",
+      "properties": {
+        "width": {
+          "enum": [
+            540,
+            1080
+          ]
+        },
+        "height": {
+          "enum": [
+            960,
+            1920
+          ]
+        },
+        "fps_num": {
+          "const": 30
+        },
+        "fps_den": {
+          "const": 1
+        },
+        "sample_rate": {
+          "const": 48000
+        },
+        "channels": {
+          "const": 1
+        }
+      },
+      "required": [
+        "width",
+        "height",
+        "fps_num",
+        "fps_den",
+        "sample_rate",
+        "channels"
+      ],
+      "additionalProperties": false
+    },
+    "locale": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 16
+    },
+    "budget_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+    },
+    "renderer_commit": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{40}$"
+    },
+    "scenes": {
+      "type": "array",
+      "items": {
+        "$ref": "https://schemas.animation-studio.invalid/v1/scene.schema.json"
+      },
+      "minItems": 1,
+      "maxItems": 128
+    },
+    "asset_manifest": {
+      "type": "array",
+      "items": {
+        "$ref": "https://schemas.animation-studio.invalid/v1/asset.schema.json"
+      },
+      "minItems": 0,
+      "maxItems": 512
+    },
+    "rights_manifest_ref": {
+      "oneOf": [
+        {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "silent_fixture": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "schema_version",
+    "job_id",
+    "mode",
+    "project_id",
+    "seed",
+    "video",
+    "locale",
+    "budget_id",
+    "renderer_commit",
+    "scenes",
+    "asset_manifest",
+    "rights_manifest_ref",
+    "silent_fixture"
+  ],
+  "additionalProperties": false
+}

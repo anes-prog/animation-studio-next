@@ -1,0 +1,200 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.animation-studio.invalid/v1/timeline.schema.json",
+  "title": "Animation Studio timeline 1.0",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "job_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+    },
+    "total_frames": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2400
+    },
+    "sample_rate": {
+      "const": 48000
+    },
+    "samples_per_frame": {
+      "const": 1600
+    },
+    "total_samples": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 3840000
+    },
+    "scene_spans": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "scene_id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+          },
+          "start_frame": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2400
+          },
+          "end_frame": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2400
+          },
+          "start_sample": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 3840000
+          },
+          "end_sample": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 3840000
+          }
+        },
+        "required": [
+          "scene_id",
+          "start_frame",
+          "end_frame",
+          "start_sample",
+          "end_sample"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "maxItems": 128
+    },
+    "word_intervals": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "word_id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+          },
+          "start_sample": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 3840000
+          },
+          "end_sample": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 3840000
+          },
+          "method": {
+            "enum": [
+              "predicted",
+              "aligned",
+              "reviewed"
+            ]
+          },
+          "confidence": {
+            "oneOf": [
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "word_id",
+          "start_sample",
+          "end_sample",
+          "method",
+          "confidence"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0,
+      "maxItems": 2048
+    },
+    "captions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "word_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+            },
+            "minItems": 1,
+            "maxItems": 128
+          },
+          "start_sample": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 3840000
+          },
+          "end_sample": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 3840000
+          },
+          "start_frame": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2400
+          },
+          "end_frame": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2400
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          },
+          "bounds": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1920
+            },
+            "minItems": 4,
+            "maxItems": 4
+          }
+        },
+        "required": [
+          "word_ids",
+          "start_sample",
+          "end_sample",
+          "start_frame",
+          "end_frame",
+          "text",
+          "bounds"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0,
+      "maxItems": 1024
+    }
+  },
+  "required": [
+    "schema_version",
+    "job_id",
+    "total_frames",
+    "sample_rate",
+    "samples_per_frame",
+    "total_samples",
+    "scene_spans",
+    "word_intervals",
+    "captions"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0",
+  "scene_id": "shape_change",
+  "duration_frames": 450,
+  "visual_goal": "Transform a rectangle into a circle",
+  "claim_ids": [],
+  "style_id": "demo",
+  "objects": [
+    {
+      "id": "shape",
+      "type": "rect",
+      "position": [
+        0,
+        0
+      ],
+      "width": 3,
+      "height": 3
+    }
+  ],
+  "variables": [],
+  "relations": [],
+  "events": [
+    {
+      "id": "change",
+      "op": "morph",
+      "target_id": "shape",
+      "start_frame": 0,
+      "end_frame": 450,
+      "params": {
+        "target_shape": {
+          "type": "circle",
+          "radius": 1.5
+        }
+      },
+      "easing": "linear"
+    }
+  ],
+  "camera": {
+    "type": "fixed"
+  },
+  "expected_motion": [
+    {
+      "object_id": "shape",
+      "start_frame": 0,
+      "end_frame": 450,
+      "kind": "morph"
+    }
+  ],
+  "required_capabilities": [
+    "geometry",
+    "morph"
+  ]
+}
