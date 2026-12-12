@@ -3,9 +3,9 @@
   "project": "Animation Studio Next",
   "date": "2026-12-12",
   "plan_version": "1.0",
-  "status": "N01_REGISTRY_PREFLIGHT_COMPLETE",
-  "next_milestone": "N01",
-  "next_task": "N01.04",
+  "status": "N01_EXECUTABLE_FOUNDATION_COMPLETE",
+  "next_milestone": "N02",
+  "next_task": "N02.01",
   "implementation_status": "IMPLEMENTATION_IN_PROGRESS",
   "approved_profiles": [],
   "paid_services_allowed": false,
@@ -71,6 +71,13 @@
       "result": "PASS_REGISTRY_PREFLIGHT_SCOPE",
       "run_id": 48912758305,
       "evidence": "docs/evidence/N01.03/report.json"
+    },
+    {
+      "task": "N01.04",
+      "scope": "actual Linux process crash and locking tests, synthetic DAG checkpoints; 16 new plus 86 affected regression tests",
+      "result": "PASS_LOCAL_STORE_SCOPE",
+      "run_id": 48913903104,
+      "evidence": "docs/evidence/N01.04/report.json"
     }
   ],
   "rendered_videos": [
@@ -103,7 +110,7 @@
     "R02": "COMPLETED",
     "R03": "COMPLETED",
     "R04": "COMPLETED",
-    "N01": "IN_PROGRESS",
+    "N01": "COMPLETED",
     "N02": "PENDING",
     "N03": "PENDING",
     "N04": "PENDING",
@@ -115,5 +122,5 @@
   },
   "role": "public-renderer",
   "task_registry": "docs/plan/TASKS.json",
-  "note": "Registry, deterministic candidate selection and read-only preflight complete. N01.04 next: durable content-addressed run store. No approved profile; actual dependency setup, worker implementation, real render and Windows remain pending."
+  "note": "N01 foundation complete: package, static validation, registry/preflight, local checkpoint store. Next N02.01 real Manim adapter and isolated worker. No production approval; Windows, worker integration, actual media verification and CLI execution/resume remain pending."
 }
