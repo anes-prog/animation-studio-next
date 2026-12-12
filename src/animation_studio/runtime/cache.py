@@ -41,6 +41,7 @@ def bytes_used(root):
     return total
 
 def clear_owned_cache(path):
+    require(Path(path).is_dir(),"UNOWNED_SETUP_ROOT",8)
     root=owned_root(path)
     with JobLock(root/"setup.lock"):
         cache=root/"cache"

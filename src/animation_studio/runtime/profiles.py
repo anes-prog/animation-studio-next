@@ -60,7 +60,7 @@ def system_inventory(profile,root):
     env={"PATH":SYSTEM_PATH,"LANG":"C.UTF-8"}
     def probe(name,argv,missing):
         try:
-            return subprocess.check_output(argv,env=env,stderr=subprocess.DEVNULL,timeout=8,text=True).splitlines()[0]
+            return subprocess.check_output(argv,env=env,stderr=subprocess.STDOUT,timeout=8,text=True).splitlines()[0]
         except (OSError,subprocess.SubprocessError,IndexError) as exc:
             raise StoreError(4,missing) from exc
     details={}
