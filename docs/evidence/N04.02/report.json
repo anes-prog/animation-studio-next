@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "task_id": "N04.02",
+  "result": "PASS_REAL_WAV_PREDICTED_TIMELINE_DEVELOPMENT_SCOPE",
+  "source_commit": "39307a68d459282d3a4400c98c052a811a1f67cf",
+  "base_commit": "6dacd912f197087a595e95cea8c440c25159d195",
+  "workflow_run": 49030083431,
+  "workflow_job": 150811747299,
+  "source_blobs": {
+    "src/animation_studio/timeline/align.py": "945b7e9008dde1464eea09149bb60f77eade2567",
+    "src/animation_studio/timeline/compile.py": "ebf7bd2e38807414037306f661c51069062708e3",
+    "src/animation_studio/timeline/__init__.py": "8ad7fdbbd1f2c761c65a22e2ca8eddfb1f9bac3e",
+    "tests/unit/test_timeline.py": "75193e7c7a9b4deed9a0ec0de90827abf192978a",
+    "tools/verify_n04_02.py": "20ddfc7b76d7356066a94139d87bae87e5d58897",
+    "examples/pilots/timeline/anchors.json": "3ecb81f1e7654a6d5590839daf42c02be176e1da",
+    "examples/pilots/timeline/lexical-map.json": "4c968728d2c044355d9d7d76cb347b63424514ee",
+    ".github/workflows/n04-timeline.yml": "8fd66564006d3a38732bde33319696d7745fd03f"
+  },
+  "tests": {
+    "passed": 152,
+    "skipped": 2,
+    "failed": 0
+  },
+  "actual": {
+    "accepted_artifact_id": 16621937967,
+    "audio_sha256": "0b2c2e5e97c2c70ee0926485df90274e435231f3b27090d2835bc17d8389238b",
+    "events": [
+      {
+        "end_frame": 67,
+        "end_sample": 107712,
+        "id": "start_rotation",
+        "start_frame": 13,
+        "start_sample": 21312
+      },
+      {
+        "end_frame": 111,
+        "end_sample": 177792,
+        "id": "first_rise",
+        "start_frame": 87,
+        "start_sample": 138912
+      },
+      {
+        "end_frame": 164,
+        "end_sample": 261792,
+        "id": "second_rise",
+        "start_frame": 131,
+        "start_sample": 208992
+      },
+      {
+        "end_frame": 269,
+        "end_sample": 430032,
+        "id": "wave_trace",
+        "start_frame": 169,
+        "start_sample": 270192
+      },
+      {
+        "end_frame": 366,
+        "end_sample": 584928,
+        "id": "cycle_summary",
+        "start_frame": 275,
+        "start_sample": 439632
+      }
+    ],
+    "final_silence_samples": 1152,
+    "frame_count": 372,
+    "independent_acoustic_alignment": "NOT_RUN",
+    "lexical_map_sha256": "34308770dec18d97a9b74337b33a3561fe45587c07be26e96b553f0508211555",
+    "manifest_sha256": "4b42d11dc1ab7c7535b443d773c685708821bfeb8ef746f040c4803510be9ac0",
+    "production_approved": false,
+    "sample_count": 594048,
+    "scope": "real accepted audio timing proof only; below 450-frame video pilot minimum; no render",
+    "source_commit": "39307a68d459282d3a4400c98c052a811a1f67cf",
+    "timeline_sha256": "87ad2a3d9e4e8d52a6b6df9abd1ac99c5a9abde9d6fa468b1868482a2647192b",
+    "timing_method": "predicted",
+    "unknown_word_ids": [],
+    "word_count": 32
+  },
+  "artifact": {
+    "id": 16640706765,
+    "bytes": 1967,
+    "archive_sha256": "sha256:e98ce881311ad06b0d9dbb5a56b77630df11e298bd43c5653e2a331566dc35e7",
+    "expires_at": "2027-01-11T21:46:56Z",
+    "files_sha256": {
+      "report.json": "078be8436b107e0f757bc0ba6cb4966d637b329f702654bcc762ad78957c9843",
+      "timeline.json": "36b15597a6a232addc061da678c2dac5bcc3558a24143a590504f62a274e1f63"
+    }
+  },
+  "independent_verification": {
+    "archive_sha256": "PASS",
+    "both_entry_sha256": "PASS",
+    "canonical_timeline_sha256": "PASS",
+    "word_count": 32,
+    "word_method": "predicted",
+    "monotonic_nonoverlapping_intervals": "PASS",
+    "exact_frame_grid": "PASS",
+    "duration_seconds": 12.376,
+    "padded_duration_seconds": 12.4,
+    "final_silence_seconds": 0.024,
+    "event_spans": "PASS"
+  },
+  "checks": {
+    "A11": "PASS_DEVELOPMENT_TIMELINE",
+    "word_id_repeat": "PASS",
+    "unknown_words_rejected": "PASS",
+    "collapsed_event_rejected": "PASS",
+    "scene_local_checkpoint_reuse": "PASS_ACTUAL_RUNSTORE_TEST",
+    "boundary_phase_change": "PASS",
+    "independent_acoustic_alignment": "NOT_RUN",
+    "human_word_timing_review": "NOT_RUN",
+    "video_render": "NOT_RUN",
+    "network_isolation": "PASS_CI_NAMESPACE"
+  },
+  "commands": [
+    "python -m pip install --disable-pip-version-check .",
+    "python -m compileall -q src tests",
+    "git diff --check 6dacd912f197087a595e95cea8c440c25159d195 HEAD",
+    "for suite in runtime engines contracts unit; do env -i PATH=\"$PATH\" HOME=\"$HOME\" python -m unittest discover -s tests/$suite -p 'test_*.py' -v; done",
+    "env -i PATH=\"$PATH\" HOME=\"$HOME\" python -m unittest discover -s tests -p 'test_protocol*_v1.py' -v",
+    "sudo unshare --net --setgid $(id -g) --setuid $(id -u) env -i PATH=... HOME=... python -I tools/verify_n04_02.py <accepted artifact> <evidence> <tested HEAD>",
+    "local Python zipfile/hashlib/json verifies archive and both files, canonical digest, monotonic intervals and frame grid"
+  ],
+  "limits": [
+    "Explicit contextual lexical map only for accepted original sample. No general automatic G2P or independent acoustic alignment. Predictions must remain labelled and reviewed before final narrated pilot.",
+    "372-frame timing-only fixture is below 450-frame pilot minimum; no visual render or subtitle playback claimed.",
+    "Scene-local DAG specs tested with RunStore synthetic outputs, not integrated video render or assembly; changed frame phase can invalidate adjacent scene.",
+    "Artifact retention expires 2027-01-11; preserve exact accepted WAV or requalify regenerated audio, never substitute by duration.",
+    "Commercial voice rights and production not approved."
+  ],
+  "api_requests": 0,
+  "publication": false,
+  "production_approved": false,
+  "next_task": "N04.03"
+}
