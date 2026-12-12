@@ -1,0 +1,26 @@
+{
+  "scope": "development_only",
+  "repository": "hexgrad/Kokoro-82M",
+  "files": {
+    "kokoro-v1_0.pth": {
+      "revision": "3354499842599bdc250728ef7ddda928977e3705",
+      "sha256": "496dba118d1a58f5f3db2efc88dbdc216e0483fc89fe6e47ee1f2c53f18ad1e4",
+      "max_bytes": 350000000
+    },
+    "af_heart.pt": {
+      "revision": "30618d04b530efb8e3ac3bace784f9d4a8dcaa01",
+      "upstream_path": "voices/af_heart.pt",
+      "sha256": "0ab5709b8ffab19bfd849cd11d98f75b60af7733253ad0d67b12382a102cb4ff",
+      "max_bytes": 1000000
+    },
+    "config.json": {
+      "revision": "3354499842599bdc250728ef7ddda928977e3705",
+      "sha256": null,
+      "max_bytes": 100000
+    }
+  },
+  "license": "Apache-2.0 upstream model and voice repository",
+  "voice": "af_heart",
+  "commercial_release": "BLOCKED_VOICE_SPECIFIC_PROVENANCE_REVIEW",
+  "notes": "Upstream model card lists permissive/public-domain/synthetic training sources and Koniwa tnc CC BY 3.0, SIWIS CC BY 4.0. Voice-specific training identity/consent details not established. No commercial approval. Config is immutable revision-pinned JSON; actual digest recorded at setup; independent pre-pinned digest pending."
+}
