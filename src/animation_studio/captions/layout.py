@@ -71,7 +71,11 @@ def layout(speech,measure):
         if j<n:
             score+=0 if part[-1][-1] in ".!?" else 2 if part[-1][-1] in ",;" else 9
             if part[-1].lower().rstrip(",.!?;-") in WEAK:score+=24
-        if len(lines)==2:score+=1
+        if len(lines)==2:
+            score+=1
+            # A weak-word line ending must affect cue segmentation as well as wrapping.
+            # This lets a natural shorter cue beat a balanced but awkward two-line cue.
+            if lines[0].split()[-1].lower().rstrip(",.!?;-") in WEAK:score+=32
         return score,{"word_ids":list(speech.word_ids[i:j]),"lines":lines,"start_sample":intervals[i].start_sample,
           "end_sample":intervals[j-1].end_sample,"start_frame":start,"end_frame":end,
           "max_width_px":round(max(measure(x) for x in lines),3),"chars_per_second":round(cps,3),"warnings":warnings}

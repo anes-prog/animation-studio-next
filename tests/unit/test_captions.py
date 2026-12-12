@@ -30,3 +30,11 @@ class CaptionTests(unittest.TestCase):
         self.assertEqual(timestamp(30),"00:00:01,000")
     def test_reject_markup(self):
         with self.assertRaises(ValueError):tokens("Hello {bad}.")
+
+    def test_weak_line_break_can_trigger_new_cue(self):
+        s=speech("Plot that height against the angle, and a wave appears.",16800)
+        # A character-width proxy forces the long combined cue into two lines.
+        # The same phrase should instead split at a natural boundary.
+        r=layout(s,lambda t:len(t)*28)
+        self.assertTrue(all(len(c["lines"])==1 or c["lines"][0].split()[-1].lower().rstrip(",.!?;-") not in {"the","a","and","against","of","to","in"} for c in r["cues"]))
+        self.assertEqual(" ".join(l for c in r["cues"] for l in c["lines"]),s.text)
