@@ -46,7 +46,7 @@ def prepare(template,out,revision):
       obj("axes","axes",[0,0],x={"min":-3,"max":3,"step":1},y={"min":-2,"max":2,"step":1},style={"stroke":"#555E68","stroke_width":1}),
       obj("wave","curve",[0,0],points=points,style=style("gold",False)),
       obj("marker","circle",points[0],radius=.16,style=style("cyan"),z_index=3),
-      obj("draw","line",[0,3],start=[-2,0],end=[2,0],style=style("red",False)),
+      obj("draw","line",[0,3],start=[-2,0],end=[2,0],style={**style("red",False),"stroke_width":6}),
       obj("label","text",[0,5],text="Sampled sine curve",font_id="dejavu_sans",size_px=60,align="center",style=style("white"))],
       [ev("progress","animate_variable","progress",0,450,{"from":0,"to":1}),ev("reveal","create","draw",0,300,{})],
       [motion("marker","path"),motion("draw","graph",0,300)],
@@ -137,7 +137,7 @@ def verify(root,jobs,out):
             if name=="graph":
                 widths=[]
                 for f in frames:
-                    _,x=np.nonzero(mask(f,"red"))
+                    _,x=np.nonzero(mask(f,"red")[275:325,:])
                     widths.append(int(x.max()-x.min()+1) if len(x) else 0)
                 assert widths[0]==0 and 50<widths[1]<70 and 230<=widths[4]<=250,widths
                 labels=[int(mask(f,"white")[:250,:].sum()) for f in frames]

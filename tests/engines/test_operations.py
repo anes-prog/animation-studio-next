@@ -4,7 +4,7 @@ import math
 import json
 from pathlib import Path
 import unittest
-from animation_studio.engines.manim_ce.compiler import sample, check_scene, camera_state, arc_point
+from animation_studio.engines.manim_ce.compiler import sample, check_scene, camera_state, arc_point, reveal_points
 from animation_studio.engines.manim_ce.fonts import check_font_manifest
 from animation_studio.contracts.semantic import ValidationError
 
@@ -35,6 +35,9 @@ class OperationTests(unittest.TestCase):
     def test_path_arc_length_unequal_segments(self):
         self.assertEqual(arc_point([[0,0],[1,0],[1,3]],.5),[1,1])
         self.assertEqual(arc_point([[0,0],[0,0],[2,0]],0),[0,0])
+    def test_reveal_prefix_unequal_segments(self):
+        self.assertEqual(reveal_points([[0,0],[1,0],[1,3]],.5),[[0,0],[1,0],[1,1]])
+        self.assertEqual(reveal_points([[0,0],[4,0]],.25),[[0,0],[1,0]])
     def test_path_world_transform(self):
         s=scene([obj("marker","circle",[0,0],radius=.2),obj("path","polyline",[1,2],points=[[0,0],[1,0],[1,3]],scale=2)],
             [event("drive","animate_variable","p",0,450,{"from":0,"to":1})],

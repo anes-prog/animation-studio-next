@@ -1,5 +1,6 @@
 """Trusted native geometry factory; no model-provided code or native imports at module load."""
 from .fonts import FONT_FAMILY
+from .compiler import reveal_points
 
 def factory(scene):
     import numpy as np
@@ -45,7 +46,8 @@ def factory(scene):
                 a,b=morphs[oid]
                 m=a.copy().interpolate(a,b,s["morph"][1])
             if s["reveal"]<1:
-                m.pointwise_become_partial(m.copy(),0,s["reveal"])
+                points=[o["start"],o["end"]] if o["type"]=="line" else o["points"]
+                m=VMobject().set_points_as_corners([vec(p) for p in reveal_points(points,s["reveal"])])
             m.scale(s["scale"],about_point=np.zeros(3))
             m.rotate(s["rotation_rad"],about_point=np.zeros(3))
             m.shift(vec(s["position"]))
