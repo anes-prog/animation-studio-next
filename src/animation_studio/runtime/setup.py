@@ -14,6 +14,7 @@ from .cache import owned_root,owned_dir,bytes_used,clear_owned_cache
 from .locks import StoreError,JobLock,require,plain
 from .manifest import digest,encode
 from .store import atomic_write
+from .portability import clean_env,python_path
 from ..contracts.semantic import resource
 
 PROBE="""import json,importlib.metadata as m
@@ -24,8 +25,14 @@ print(json.dumps({d.metadata['Name'].lower().replace('_','-'):d.version for d in
 
 def command(argv,env,root,deadline,cap):
     require(time.monotonic()<deadline,"SETUP_TIMEOUT",5)
-    p=subprocess.Popen(argv,env=env,cwd=root,stdin=subprocess.DEVNULL,
-        stdout=subprocess.PIPE,stderr=subprocess.STDOUT,start_new_session=True)
+    job=None
+    if os.name=="nt":
+        from .windows_job import WindowsJob
+        job=WindowsJob(argv,cwd=root,env=env,memory_bytes=2*1024**3,threads=2)
+        p=job.proc
+    else:
+        p=subprocess.Popen(argv,env=env,cwd=root,stdin=subprocess.DEVNULL,
+            stdout=subprocess.PIPE,stderr=subprocess.STDOUT,start_new_session=True)
     data=bytearray()
     def drain():
         for chunk in iter(lambda:p.stdout.read(4096),b""):
@@ -37,8 +44,11 @@ def command(argv,env,root,deadline,cap):
             require(bytes_used(root)<cap,"SETUP_STORAGE_GUARD",5)
             time.sleep(.2)
     finally:
-        try: os.killpg(p.pid,signal.SIGKILL)
-        except ProcessLookupError: pass
+        if job is not None:
+            job.close()
+        else:
+            try: os.killpg(p.pid,signal.SIGKILL)
+            except ProcessLookupError: pass
         p.wait(timeout=5);t.join(timeout=5);p.stdout.close()
     require(p.returncode==0,"SETUP_COMMAND_FAILED_"+Path(argv[0]).name.upper().replace("-","_"),4)
     require(bytes_used(root)<=cap,"SETUP_STORAGE_LIMIT",5)
@@ -75,7 +85,7 @@ def setup(*,profile_id,profile_dir,root_path,uv_path,wheel_path,offline=False,sl
     root=owned_root(root_path)
     with JobLock(root/"setup.lock"):
         cache=owned_dir(root,"cache");home=owned_dir(root,"home");temp=owned_dir(root,"tmp")
-        env={"PATH":"/usr/bin:/bin","HOME":str(home),"TMPDIR":str(temp),"LANG":"C.UTF-8",
+        env={**clean_env(home,temp,media=True),
              "UV_CACHE_DIR":str(cache),"UV_NO_PROGRESS":"1","UV_NO_CONFIG":"1",
              "UV_NO_MANAGED_PYTHON":"1","UV_LINK_MODE":"copy","UV_OFFLINE":"1" if offline else "0",
              "UV_DEFAULT_INDEX":"https://pypi.org/simple","OPENBLAS_NUM_THREADS":"2","OMP_NUM_THREADS":"2"}
@@ -85,7 +95,7 @@ def setup(*,profile_id,profile_dir,root_path,uv_path,wheel_path,offline=False,sl
         fingerprint=digest(encode(identity))
         envdir=root/("env-"+slot)
         receipt=envdir/"setup-receipt.json"
-        python=envdir/"venv/bin/python"
+        python=python_path(envdir)
         if envdir.exists() or envdir.is_symlink():
             plain(envdir,directory=True)
             require(receipt.is_file(),"INCOMPLETE_ENVIRONMENT_USE_NEW_OWNED_ROOT",8)
@@ -104,6 +114,7 @@ def setup(*,profile_id,profile_dir,root_path,uv_path,wheel_path,offline=False,sl
             read_profile(project,profile)
             env["UV_PROJECT_ENVIRONMENT"]=str(envdir/"venv")
             flag=["--offline"] if offline else []
+            if os.name=="nt": flag.append("--no-build")
             command([str(uv),"sync","--locked","--no-dev","--no-managed-python","--python",sys.executable,
                      "--project",str(project),*flag],env,root,deadline,cap)
             # Install exact core runtime pins and trusted local wheel, no resolver-selected transitives.

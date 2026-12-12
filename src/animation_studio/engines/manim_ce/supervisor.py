@@ -19,6 +19,7 @@ from ..selector import select
 from ...runtime.store import RunStore
 from ...runtime.manifest import NodeSpec,digest,node_input_digest
 from ...runtime.locks import StoreError
+from ...runtime.portability import native_profile,clean_env
 from .compiler import check_scene
 from .fonts import verify_font
 
@@ -59,14 +60,20 @@ def run_worker(directory,ffmpeg,ffprobe,budget,timeout=None,*,resolution='previe
     directory=Path(directory).absolute()
     home=directory/"home"
     home.mkdir(mode=0o700)
-    env={"HOME":str(home),"TMPDIR":str(directory),"PATH":"/usr/bin:/bin","LANG":"C.UTF-8",
+    env={**clean_env(home,directory,media=True),
          "OPENBLAS_NUM_THREADS":"2","OMP_NUM_THREADS":"2","MKL_NUM_THREADS":"2",
          "NUMEXPR_NUM_THREADS":"2","PYTHONNOUSERSITE":"1"}
     argv=[sys.executable,"-I","-m","animation_studio.engines.manim_ce.worker",ffmpeg,ffprobe,resolution]
     start=time.monotonic()
     deadline=start+min(budget["max_wall_seconds"],timeout if timeout is not None else budget["max_wall_seconds"])
-    proc=subprocess.Popen(argv,cwd=directory,env=env,stdin=subprocess.DEVNULL,
-                          stdout=subprocess.PIPE,stderr=subprocess.STDOUT,start_new_session=True)
+    job=None
+    if os.name=="nt":
+        from ...runtime.windows_job import WindowsJob
+        job=WindowsJob(argv,cwd=directory,env=env,memory_bytes=budget["max_rss_bytes"],threads=budget["max_threads"])
+        proc=job.proc
+    else:
+        proc=subprocess.Popen(argv,cwd=directory,env=env,stdin=subprocess.DEVNULL,
+                              stdout=subprocess.PIPE,stderr=subprocess.STDOUT,start_new_session=True)
     log=bytearray()
     def drain():
         for chunk in iter(lambda:proc.stdout.read(4096),b""):
@@ -77,7 +84,7 @@ def run_worker(directory,ffmpeg,ffprobe,budget,timeout=None,*,resolution='previe
     reason=None
     try:
         while True:
-            peak_rss=max(peak_rss,process_rss(proc.pid))
+            peak_rss=max(peak_rss,(job.rss() if job is not None else process_rss(proc.pid)))
             peak_scratch=max(peak_scratch,scratch_bytes(directory.parent))
             if peak_rss>=int(budget["max_rss_bytes"]*.9):
                 reason="RSS_GUARD";break
@@ -90,10 +97,13 @@ def run_worker(directory,ffmpeg,ffprobe,budget,timeout=None,*,resolution='previe
             time.sleep(.2)
     finally:
         # Kill remaining members, including encoder/decoder children, on any exit.
-        try:
-            os.killpg(proc.pid,signal.SIGKILL)
-        except ProcessLookupError:
-            pass
+        if job is not None:
+            job.close()
+        else:
+            try:
+                os.killpg(proc.pid,signal.SIGKILL)
+            except ProcessLookupError:
+                pass
         proc.wait(timeout=5)
         thread.join(timeout=5)
         proc.stdout.close()
@@ -115,8 +125,11 @@ def execute(raw,root,lock,revision,*,resolution='preview'):
         raise ValidationError(2,"RENDERER_REVISION_MISMATCH","/renderer_commit")
     if len(data["scenes"])!=1 or data["project_id"]!="synthetic":
         raise ValidationError(3,"SINGLE_SYNTHETIC_SCENE_ONLY","/scenes")
-    inventory=inspect(MATH_2D,lock_file=lock,scratch_dir=root)
-    select(raw,{MATH_2D.id:inventory},development_probe=True)
+    profile=native_profile(MATH_2D)
+    if os.name=="nt" and data["asset_manifest"]:
+        raise ValidationError(3,"WINDOWS_FONT_ASSETS_NOT_QUALIFIED","/asset_manifest")
+    inventory=inspect(profile,lock_file=lock,scratch_dir=root)
+    select(raw,{profile.id:inventory},development_probe=True,profiles=(profile,))
     check_scene(data["scenes"][0])
     verify_font(data)
     policy=resource("budgets.example.json")
