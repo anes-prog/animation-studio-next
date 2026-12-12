@@ -2,7 +2,7 @@
   "schema_version": 1,
   "role": "public-renderer",
   "plan_version": "1.0",
-  "next_task": "N03.01",
+  "next_task": "N03.02",
   "tasks": [
     {
       "id": "R01.01",
@@ -254,8 +254,12 @@
       "paths": "src/animation_studio/runtime/{profiles,setup,cache}.py; profiles/",
       "implementation": "Given approved profile and target, verify system deps, lock digest, environment fingerprint, cache; install locked Python deps automatically only during setup, fail with exact actionable missing system requirements (or approved platform installer). Run worker with no sync/network where enforceable. Separate math/voice/3D profiles; reserve free disk and cleanup only owned caches.",
       "acceptance": "Cold/warm/offline experiments, tampered lock fails, missing system dependency explicit, no human per-video library selection, no dynamic installs during render.",
-      "status": "PENDING",
-      "evidence": []
+      "status": "COMPLETED",
+      "evidence": [
+        "docs/evidence/N03.01/report.json",
+        "docs/evidence/N03.01/test-log.txt",
+        "docs/PROFILE_SETUP.md"
+      ]
     },
     {
       "id": "N03.02",
