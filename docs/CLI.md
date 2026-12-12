@@ -14,3 +14,6 @@ The package includes byte-identical frozen R03.01 validator and schema in _proto
 
 Exit codes follow DESIGN_CONTRACTS: 0 success within command scope, 2 invalid, 3 unsupported, 4 dependency, 5 budget, 6 worker, 7 verify, 8 conflict, 9 cancel, 10 internal.
 Tests: `python -m unittest discover -s tests/unit -p 'test_*.py' -v` and `python -m unittest discover -s tests -p 'test_protocol*_v1.py' -v` after install. CI additionally checks syntax, whitespace and installed console from outside checkout.
+
+## N01.03 candidate selection
+See [engine registry and preflight](ENGINE_REGISTRY.md). Doctor now reports real capacity and dependency blockers. Explicit `plan JOB --development-probe --lock-file profiles/math-2d/uv.lock --scratch-dir EXISTING_DIR` selects only a development candidate after checks; it never starts a worker. Default plan is still a read-only summary. No production profile is approved.

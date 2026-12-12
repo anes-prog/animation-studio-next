@@ -2,7 +2,7 @@
   "schema_version": 1,
   "role": "public-renderer",
   "plan_version": "1.0",
-  "next_task": "N01.03",
+  "next_task": "N01.04",
   "tasks": [
     {
       "id": "R01.01",
@@ -167,8 +167,12 @@
       "paths": "src/animation_studio/engines/{registry,selector,preflight}.py",
       "implementation": "Resolve required caps to approved profile/platform/budget, stable ordering and tie-break; candidates only permitted in explicit development probe. Check available resources and compatible locks; select one adapter per scene plus compute/asset dependencies. No model package names.",
       "acceptance": "Same input yields same choice; unsupported or unapproved profile fail; budget insufficient blocks before render; no imports of unrelated engines.",
-      "status": "PENDING",
-      "evidence": []
+      "status": "COMPLETED",
+      "evidence": [
+        "docs/evidence/N01.03/report.json",
+        "docs/evidence/N01.03/test-log.txt",
+        "docs/ENGINE_REGISTRY.md"
+      ]
     },
     {
       "id": "N01.04",
