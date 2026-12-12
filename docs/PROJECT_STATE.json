@@ -3,9 +3,9 @@
   "project": "Animation Studio Next",
   "date": "2026-12-12",
   "plan_version": "1.0",
-  "status": "R03_SHARED_CONTRACT_DESIGN_COMPLETE",
-  "next_milestone": "R03",
-  "next_task": "R03.02",
+  "status": "R03_DESIGN_COMPLETE",
+  "next_milestone": "R04",
+  "next_task": "R04.01",
   "implementation_status": "RESEARCH_AND_PREFLIGHT",
   "approved_profiles": [],
   "paid_services_allowed": false,
@@ -37,6 +37,12 @@
       "result": "PASS_DESIGN_SCOPE",
       "run_id": 48903650524,
       "evidence": "docs/evidence/R03.01/report.json"
+    },
+    {
+      "task": "R03.02",
+      "scope": "17 pinned source anchors; 35 schema variants; 7 consistency checks and 7 negative mutations",
+      "result": "PASS_DESIGN_SCOPE",
+      "evidence": "docs/evidence/R03.02/report.json"
     }
   ],
   "rendered_videos": [
@@ -67,7 +73,7 @@
     "N00": "COMPLETED",
     "R01": "COMPLETED",
     "R02": "COMPLETED",
-    "R03": "IN_PROGRESS",
+    "R03": "COMPLETED",
     "R04": "PENDING",
     "N01": "PENDING",
     "N02": "PENDING",
@@ -81,5 +87,5 @@
   },
   "role": "public-renderer",
   "task_registry": "docs/plan/TASKS.json",
-  "note": "R03.01 design contract accepted at tested revision f20ca409937589b002bafe3347053d0b8ac28557. Runtime isolation, rendering, Windows, private compiler integration and production approval remain pending. Next R03.02 capability mapping."
+  "note": "R03 contract and capability design accepted. Public next R04.01; integrated next C03.01 in private repository. Runtime selector, actual rendering support, Windows and production approval remain pending."
 }

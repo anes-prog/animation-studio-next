@@ -1,0 +1,196 @@
+{
+  "schema_version": 1,
+  "task_id": "R03.02",
+  "scope": "SOURCE_REVIEW_AND_DESIGN_MAP_CONSISTENCY_ONLY",
+  "result": "PASS_DESIGN_SCOPE",
+  "source_commit": "46131330c19cd3fc2ccd16ea19703555163978e8",
+  "schema_blob": "f3836fe0b7ed47614dc6e9ac8900499531a220c5",
+  "map_blob": "ff047f9e26e33488794400517250555586980fd5",
+  "doc_blob": "a5c81735069c088ed31dcb72986fc27b1a596a2f",
+  "prerequisite": "COMPLETED",
+  "counts": {
+    "object": 8,
+    "event": 10,
+    "relation": 2,
+    "camera": 2,
+    "easing": 4,
+    "expected_motion": 9
+  },
+  "checks": {
+    "exact_coverage": true,
+    "source_refs": true,
+    "api_and_constraints": true,
+    "candidate_only": true,
+    "fail_closed": true,
+    "extensions_blocked": true,
+    "schema_pin": true
+  },
+  "negative_mutations": [
+    {
+      "id": "missing",
+      "rejected": true
+    },
+    {
+      "id": "duplicate",
+      "rejected": true
+    },
+    {
+      "id": "unknown_source",
+      "rejected": true
+    },
+    {
+      "id": "silent_fallback",
+      "rejected": true
+    },
+    {
+      "id": "unapproved_promotion",
+      "rejected": true
+    },
+    {
+      "id": "schema_mismatch",
+      "rejected": true
+    },
+    {
+      "id": "unsafe_extension",
+      "rejected": true
+    }
+  ],
+  "source_anchors": [
+    {
+      "key": "arc",
+      "repo": "ManimCommunity/manim",
+      "revision": "16ea443e2a5f1d79db0a721161411ce916d6e733",
+      "path": "manim/mobject/geometry/arc.py",
+      "blob": "a347f765ed2b5ac6782cd5aaebc2a9e7caebccb6"
+    },
+    {
+      "key": "rect",
+      "repo": "ManimCommunity/manim",
+      "revision": "16ea443e2a5f1d79db0a721161411ce916d6e733",
+      "path": "manim/mobject/geometry/polygram.py",
+      "blob": "fde6474bb57022c5cf832918f2645b48c93cca91"
+    },
+    {
+      "key": "line",
+      "repo": "ManimCommunity/manim",
+      "revision": "16ea443e2a5f1d79db0a721161411ce916d6e733",
+      "path": "manim/mobject/geometry/line.py",
+      "blob": "8ba7b5ea4fcc4199c30f2f2faffca7bdf2e437d8"
+    },
+    {
+      "key": "vm",
+      "repo": "ManimCommunity/manim",
+      "revision": "16ea443e2a5f1d79db0a721161411ce916d6e733",
+      "path": "manim/mobject/types/vectorized_mobject.py",
+      "blob": "700f1bf4895e0bd8df6f67860b6f210a9bc2a764"
+    },
+    {
+      "key": "text",
+      "repo": "ManimCommunity/manim",
+      "revision": "16ea443e2a5f1d79db0a721161411ce916d6e733",
+      "path": "manim/mobject/text/text_mobject.py",
+      "blob": "62e7d8e463c11caaa0f7ea2a313c21b0ebc8b73d"
+    },
+    {
+      "key": "axes",
+      "repo": "ManimCommunity/manim",
+      "revision": "16ea443e2a5f1d79db0a721161411ce916d6e733",
+      "path": "manim/mobject/graphing/coordinate_systems.py",
+      "blob": "bfbe80bbcdc7e51b350c2363c2db6f60e0ede372"
+    },
+    {
+      "key": "tracker",
+      "repo": "ManimCommunity/manim",
+      "revision": "16ea443e2a5f1d79db0a721161411ce916d6e733",
+      "path": "manim/mobject/value_tracker.py",
+      "blob": "947a3c001feb9c2191ffbae9cb5bd3834ce64d8a"
+    },
+    {
+      "key": "create",
+      "repo": "ManimCommunity/manim",
+      "revision": "16ea443e2a5f1d79db0a721161411ce916d6e733",
+      "path": "manim/animation/creation.py",
+      "blob": "f79b6ec1976011161588fbe55e29657f8ca5bdd8"
+    },
+    {
+      "key": "fade",
+      "repo": "ManimCommunity/manim",
+      "revision": "16ea443e2a5f1d79db0a721161411ce916d6e733",
+      "path": "manim/animation/fading.py",
+      "blob": "19da90ba2deb4e6f556b3cec53c6f31883994de4"
+    },
+    {
+      "key": "rotate",
+      "repo": "ManimCommunity/manim",
+      "revision": "16ea443e2a5f1d79db0a721161411ce916d6e733",
+      "path": "manim/animation/rotation.py",
+      "blob": "f47b0b69457a2c88986f64222bea7db2602b3895"
+    },
+    {
+      "key": "path",
+      "repo": "ManimCommunity/manim",
+      "revision": "16ea443e2a5f1d79db0a721161411ce916d6e733",
+      "path": "manim/animation/movement.py",
+      "blob": "c00f45e3c537802a7d6ca9f88d6fd1d3716e6464"
+    },
+    {
+      "key": "mobject",
+      "repo": "ManimCommunity/manim",
+      "revision": "16ea443e2a5f1d79db0a721161411ce916d6e733",
+      "path": "manim/mobject/mobject.py",
+      "blob": "a68ae33bbd893bf8186abe509aac467b7ab38a18"
+    },
+    {
+      "key": "camera",
+      "repo": "ManimCommunity/manim",
+      "revision": "16ea443e2a5f1d79db0a721161411ce916d6e733",
+      "path": "manim/camera/moving_camera.py",
+      "blob": "3bb61120d229f0999f720f230ebb4574e371a79f"
+    },
+    {
+      "key": "rate",
+      "repo": "ManimCommunity/manim",
+      "revision": "16ea443e2a5f1d79db0a721161411ce916d6e733",
+      "path": "manim/utils/rate_functions.py",
+      "blob": "8b0ff66a2241f82e7aefacb371100345914b1cbf"
+    },
+    {
+      "key": "transform",
+      "repo": "ManimCommunity/manim",
+      "revision": "16ea443e2a5f1d79db0a721161411ce916d6e733",
+      "path": "manim/animation/transform.py",
+      "blob": "e33114812c14d709a30ae4b340a2ace86dbac5f4"
+    },
+    {
+      "key": "scene",
+      "repo": "ManimCommunity/manim",
+      "revision": "16ea443e2a5f1d79db0a721161411ce916d6e733",
+      "path": "manim/scene/scene.py",
+      "blob": "29f69d5c52be26c99b91d52a9943ee860613fb7a"
+    },
+    {
+      "key": "moving_scene",
+      "repo": "ManimCommunity/manim",
+      "revision": "16ea443e2a5f1d79db0a721161411ce916d6e733",
+      "path": "manim/scene/moving_camera_scene.py",
+      "blob": "70157898eff88f895b95ff4578eed852c167ed32"
+    }
+  ],
+  "commands": [
+    "GitHub connector fetch_file at pinned Manim revision; inspected source signatures and recorded 17 blob IDs",
+    "JavaScript: compare schema enum/variant sets to catalog; check gate IDs, source references, candidate status, fail-closed policy, extension state and schema blob",
+    "JavaScript: mutate in-memory catalog in 7 cases and require consistency rejection"
+  ],
+  "limits": [
+    "Checks are actual document consistency checks, not execution of a compiler or rendering adapter",
+    "No new rendering or package installation",
+    "N01.03 owns runtime fail-closed implementation",
+    "No production profile approval, Windows qualification, equation/physics or commercial rights clearance"
+  ],
+  "api_requests": 0,
+  "render_runs": 0,
+  "github_actions_runs_started": 0,
+  "publication": false,
+  "next_public_task": "R04.01",
+  "next_integrated_task": "C03.01"
+}
