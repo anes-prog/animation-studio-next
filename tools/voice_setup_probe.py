@@ -47,6 +47,7 @@ def checked(argv,env,root,deadline,storage_cap,rss_cap=None):
 
 def main():
     p=argparse.ArgumentParser();p.add_argument("root",type=Path);p.add_argument("evidence",type=Path);p.add_argument("--uv",type=Path,required=True)
+    p.add_argument("--segment",type=Path,default=ROOT/"examples/pilots/narration.json")
     a=p.parse_args()
     cpu,mem=linux_capacity()
     if cpu is None or mem is None or cpu<2 or mem<3*GIB or shutil.disk_usage(a.root.parent).free<8*GIB:raise RuntimeError("PREFLIGHT_BUDGET")
@@ -97,7 +98,7 @@ def main():
     out=a.root/"audio"
     # sudo may reset env; pass an explicit allowlisted environment to env -i inside namespace.
     argv=prefix+["env","-i",*[k+"="+v for k,v in env.items()],"taskset","-c",",".join(map(str,cpus)),py,"-I",ROOT/"src/animation_studio/audio/tts.py",
-        ROOT/"examples/pilots/narration.json",assets,out,"--ffmpeg","/usr/bin/ffmpeg"]
+        a.segment.resolve(),assets,out,"--ffmpeg","/usr/bin/ffmpeg"]
     inference=checked(argv,env,a.root,time.monotonic()+180,3*GIB,2*GIB)
     result=json.loads((out/"manifest.json").read_bytes())
     if result["original"]["sample_count"]*2!=result["resampled"]["sample_count"]:raise RuntimeError("SAMPLE_COUNT")

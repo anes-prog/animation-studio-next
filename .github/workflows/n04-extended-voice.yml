@@ -1,0 +1,35 @@
+name: N04 extended narration qualification
+on:
+  push:
+    branches: ['n04-04/narrated-preview']
+    paths:
+      - '.github/workflows/n04-extended-voice.yml'
+      - 'examples/pilots/narrated/narration.json'
+      - 'tools/voice_setup_probe.py'
+permissions:
+  contents: read
+jobs:
+  voice:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Prepare existing locked voice profile
+        run: |
+          python -m pip install --disable-pip-version-check .
+          timeout 240 bash -euc 'sudo apt-get update -qq; sudo apt-get install -y --no-install-recommends espeak-ng ffmpeg curl; python -m pip install --disable-pip-version-check uv==0.10.0'
+          git rev-parse HEAD
+          git hash-object examples/pilots/narrated/narration.json tools/voice_setup_probe.py src/animation_studio/audio/tts.py profiles/voice/uv.lock
+          python tools/voice_setup_probe.py "$RUNNER_TEMP/n04-extended-owned" "$RUNNER_TEMP/n04-extended-evidence" --uv "$(command -v uv)" --segment examples/pilots/narrated/narration.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: n04-04-extended-voice
+          path: ${{ runner.temp }}/n04-extended-evidence/
+          if-no-files-found: error
+          retention-days: 30
