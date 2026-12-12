@@ -1,0 +1,30 @@
+"""Trusted profile registry. No renderer imports, discovery or package installation."""
+from dataclasses import dataclass
+
+@dataclass(frozen=True, slots=True)
+class Profile:
+    id: str
+    priority: int
+    status: str
+    platform: str
+    architecture: str
+    python: tuple[int,int]
+    lock_sha256: str
+    budget_id: str
+    capabilities: frozenset[str]
+    packages: tuple[tuple[str,str], ...]
+    executables: tuple[str,...]
+    adapter: str
+
+# Only a narrow development subset is currently eligible for selection.
+# Candidate selection is not feature qualification or permission to render.
+MATH_2D = Profile(
+    "math-2d", 100, "candidate", "Linux", "x86_64", (3,12),
+    "768014becc4a9db7261d2192ada9687f1c8c192c183ac6955e733f92a1d3afc6",
+    "pilot_math_2d_v1", frozenset(("geometry","continuous_motion","graph")),
+    (("manim","0.22.1"),("numpy","2.4.2")), ("ffmpeg","ffprobe"), "manim_ce",
+)
+PROFILES = (MATH_2D,)
+
+def registry():
+    return tuple(sorted(PROFILES,key=lambda p:(p.priority,p.id)))
