@@ -21,7 +21,7 @@ class Profile:
 MATH_2D = Profile(
     "math-2d", 100, "candidate", "Linux", "x86_64", (3,12),
     "768014becc4a9db7261d2192ada9687f1c8c192c183ac6955e733f92a1d3afc6",
-    "pilot_math_2d_v1", frozenset(("geometry","continuous_motion","graph")),
+    "pilot_math_2d_v1", frozenset(("geometry","continuous_motion","graph","group","text","style","morph","camera")),
     (("manim","0.22.1"),("numpy","2.4.2"),("manimpango","0.7.1"),("pycairo","1.29.2")), ("ffmpeg","ffprobe"), "manim_ce",
 )
 PROFILES = (MATH_2D,)
