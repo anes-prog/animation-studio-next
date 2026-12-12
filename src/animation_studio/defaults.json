@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0",
+  "candidate_profile": "math-2d",
+  "approved_profiles": [],
+  "budget_id": "pilot_math_2d_v1",
+  "max_document_bytes": 2000000,
+  "preview_width": 540,
+  "preview_height": 960,
+  "fps": 30,
+  "network_enabled": false,
+  "render_enabled": false
+}
