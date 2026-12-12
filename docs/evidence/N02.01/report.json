@@ -1,0 +1,218 @@
+{
+  "schema_version": 1,
+  "task_id": "N02.01",
+  "scope": "ACTUAL_LINUX_SINGLE_SYNTHETIC_MANIM_PREVIEW_WORKER",
+  "result": "PASS_DEVELOPMENT_WORKER_SCOPE",
+  "source_commit": "fde220b0bc1e53f36fd8f29cbe569d3c55612281",
+  "base_commit": "17a93a8a535b6dc2c0c188a353d087080598eca1",
+  "workflow_run": 48915342386,
+  "workflow_job": 150440852131,
+  "previous_attempt": {
+    "run_id": 48915282672,
+    "result": "WORKFLOW_PARSE_FAILURE_NO_JOB",
+    "diagnosis": "runner context used in job-level env, which GitHub documents as unavailable there; moved to step-level env",
+    "reference": "https://docs.github.com/en/actions/reference/workflows-and-actions/contexts"
+  },
+  "environment": {
+    "os": "Ubuntu 24.04 Linux",
+    "python": "3.12.16",
+    "manim": "0.22.1",
+    "numpy": "2.4.2",
+    "manimpango": "0.7.1",
+    "pycairo": "1.29.2",
+    "jsonschema": "4.26.0",
+    "ffmpeg": "6.1.1-3ubuntu5",
+    "ffprobe": "6.1.1-3ubuntu5",
+    "uv": "0.10.0",
+    "lock_sha256": "768014becc4a9db7261d2192ada9687f1c8c192c183ac6955e733f92a1d3afc6",
+    "installed_env_bytes": 401688389,
+    "cache_bytes": 45615746,
+    "available_memory_bytes": 15270379520,
+    "free_scratch_bytes": 93759381504,
+    "effective_cpu_threads": 4
+  },
+  "commands": [
+    "python -m pip install --disable-pip-version-check .",
+    "python -m compileall -q src tests/engines",
+    "git diff --check 17a93a8a535b6dc2c0c188a353d087080598eca1 HEAD",
+    "for suite in runtime engines contracts unit; do env -i PATH=\"$PATH\" HOME=\"$HOME\" python -m unittest discover -s tests/$suite -p 'test_*.py' -v; done",
+    "env -i PATH=\"$PATH\" HOME=\"$HOME\" python -m unittest discover -s tests -p 'test_protocol*_v1.py' -v",
+    "timeout 480 bash -euc <reviewed workflow dependency setup; apt install native dependencies, uv==0.10.0, uv sync --locked --no-dev, uv pip install package, uv pip check and size/lock gates>",
+    "<locked venv python> tools/verify_n02_01_probe.py prepare examples/contracts/orbit-v1.json <job> <git HEAD>",
+    "env -i HOME=<owned> PATH=/usr/bin:/bin LANG=C.UTF-8 <locked venv python> -I -m animation_studio.engines.manim_ce.supervisor <job> --work-dir <owned root> --lock-file profiles/math-2d/uv.lock --renderer-commit <git HEAD> --development-probe",
+    "env -i HOME=<owned> PATH=/usr/bin:/bin LANG=C.UTF-8 OPENBLAS_NUM_THREADS=2 OMP_NUM_THREADS=2 <locked venv python> tools/verify_n02_01_probe.py verify <root> <artifact>",
+    "sha256sum *.json segment.mp4"
+  ],
+  "source_blobs": {
+    "src/animation_studio/engines/manim_ce/__init__.py": "39aea404543fc12f3e169718534fcaed04ad949f",
+    "src/animation_studio/engines/manim_ce/compiler.py": "b5498c6cc87be83e256c047ecbb36ac23995ef8f",
+    "src/animation_studio/engines/manim_ce/supervisor.py": "deeb15ae87b5eac7b31f6210023dc6f2384d5665",
+    "src/animation_studio/engines/manim_ce/worker.py": "07380d97d40e7610c23e21fd17d6648ea76c9c7c",
+    "tests/engines/test_manim_worker.py": "7dd01148e667f3d01875ddadc4304d42c9dd0976",
+    "tools/verify_n02_01_probe.py": "258adf8f34a145b4140493c24ec4fe4b1d01982a",
+    "profiles/math-2d/uv.lock": "8165d338c8707c2b88ddabb21ab0386a5e25ff1c",
+    ".github/workflows/n02-manim-probe.yml": "5007acf6abd4b891b287019843c8f05739f347bf"
+  },
+  "tests": {
+    "targeted_passed": 7,
+    "affected_passed": 102,
+    "total_passed": 109,
+    "failed": 0,
+    "skipped": 0,
+    "suite_seconds": {
+      "runtime": 0.156,
+      "engines": 3.77,
+      "contracts": 0.976,
+      "unit": 0.496,
+      "protocol": 5.039
+    }
+  },
+  "worker": {
+    "bytes": 37881,
+    "codec": "h264",
+    "decode": "PASS",
+    "fps": "30/1",
+    "frame_count": 450,
+    "height": 960,
+    "job_sha256": "d9d41500b9c80ace879401086eb24182faabea7ad34a6734b91f44a1955d0e64",
+    "metrics": {
+      "captured_log_bytes": 0,
+      "log_limit_bytes": 65536,
+      "sample_interval_seconds": 0.2,
+      "sampled_peak_scratch_bytes": 40116,
+      "sampled_peak_tree_rss_bytes": 265252864,
+      "wall_seconds": 2.669
+    },
+    "pixel_format": "yuv420p",
+    "production_approved": false,
+    "profile_lock_sha256": "768014becc4a9db7261d2192ada9687f1c8c192c183ac6955e733f92a1d3afc6",
+    "pts": "PASS",
+    "renderer_commit": "fde220b0bc1e53f36fd8f29cbe569d3c55612281",
+    "sar": "1:1",
+    "scene_id": "orbit_demo",
+    "scope": "synthetic_development_preview",
+    "sha256": "cd4c9a4cd938d8f85e5b31f721c14950376512b7cc837d3851f78bdf1053d5b6",
+    "width": 540
+  },
+  "motion": {
+    "checkpoint_integrity": "PASS",
+    "human_playback": "NOT_RUN",
+    "max_error_px": 0.22238652703005185,
+    "motion": "PASS",
+    "production_approved": false,
+    "samples": [
+      {
+        "error_px": 0.004132231404980757,
+        "expected_px": [
+          419.5,
+          479.5
+        ],
+        "frame": 0,
+        "observed_px": [
+          419.504132231405,
+          479.5
+        ],
+        "pixels": 242
+      },
+      {
+        "error_px": 0.10393476409294865,
+        "expected_px": [
+          270.5471890446942,
+          329.5036553941908
+        ],
+        "frame": 112,
+        "observed_px": [
+          270.5840336134454,
+          329.60084033613447
+        ],
+        "pixels": 238
+      },
+      {
+        "error_px": 0.22238652703005185,
+        "expected_px": [
+          119.5,
+          479.5
+        ],
+        "frame": 225,
+        "observed_px": [
+          119.72222222222223,
+          479.491452991453
+        ],
+        "pixels": 234
+      },
+      {
+        "error_px": 0.09223900101625197,
+        "expected_px": [
+          268.45281095530567,
+          629.4963446058092
+        ],
+        "frame": 337,
+        "observed_px": [
+          268.4075630252101,
+          629.4159663865546
+        ],
+        "pixels": 238
+      },
+      {
+        "error_px": 0.060553879151120066,
+        "expected_px": [
+          419.4853786013956,
+          481.5943270508717
+        ],
+        "frame": 449,
+        "observed_px": [
+          419.4298245614035,
+          481.61842105263156
+        ],
+        "pixels": 228
+      }
+    ],
+    "scope": "synthetic_preview_orbit_numeric_oracle",
+    "video_sha256": "cd4c9a4cd938d8f85e5b31f721c14950376512b7cc837d3851f78bdf1053d5b6"
+  },
+  "artifact": {
+    "id": 16589308795,
+    "name": "n02-01-synthetic-preview",
+    "bytes": 29236,
+    "archive_sha256": "245b9b0a4f70c16310f1816a396de17bd9a26368f264176bc8efd07a2711a958",
+    "expires_at": "2027-01-11T01:51:23Z",
+    "local_download_verified": false,
+    "files_sha256": {
+      "job.json": "34d40898eb854ea34c55990098d7c258856ec2ddac50080bbe32bddc0cf474a2",
+      "manifest.json": "9e44e7b41786da57914d5dbb30a7b0f685dd2ad810d6153071b69f95f4b1ac67",
+      "motion-report.json": "c95c9787489b61411ea33289fa9ae3cd226c3feacfdf9fca0f95560fa58f5192",
+      "worker-report.json": "c6be8e8a960da42cdeea140ff3aac57db5fc69174217f685baa949c979d97786",
+      "segment.mp4": "cd4c9a4cd938d8f85e5b31f721c14950376512b7cc837d3851f78bdf1053d5b6"
+    }
+  },
+  "checks": {
+    "actual_manim_preview": "PASS",
+    "exact_450_frames_and_30_cfr_pts": "PASS",
+    "full_decode": "PASS",
+    "motion_sample_oracle": "PASS_5_SAMPLES",
+    "checkpoint_integrity": "PASS",
+    "clean_env_canary": "PASS_TEST",
+    "actual_timeout_and_log_bound": "PASS_TEST",
+    "sampled_resources": "PASS_PREVIEW_SCOPE",
+    "worker_kernel_network_filesystem_isolation": "NOT_QUALIFIED",
+    "all_operation_visual_qualification": "PENDING_N02_02",
+    "human_full_playback": "NOT_RUN",
+    "final_resolution": "NOT_RUN",
+    "commercial_rights": "NOT_APPROVED",
+    "windows": "NOT_RUN"
+  },
+  "limits": [
+    "Actual one simple schematic orbit; not a production benchmark or full visual operation qualification",
+    "Worker uses public Manim Camera APIs, not Scene.play/Manager internals. Preview only; create/reveal, text, groups, morph, style animation, moving camera, path, audio and assets blocked",
+    "Process group and sanitized environment, sampled RSS and scratch guards; no proven kernel network or filesystem sandbox, no guarantee of unsampled resource peaks",
+    "Worker wall time covers render and verification within supervised group; scratch peak excludes later checkpoint copies and artifact export; setup measured separately",
+    "Lock unchanged and checked; native and transitive build reproducibility pending N03",
+    "CLI doctor generic readiness blocker WORKER_NOT_IMPLEMENTED remains for unintegrated generic CLI; explicit synthetic supervisor is implemented. CLI render/resume/verify remain unavailable",
+    "Actual video verified within CI, not independently downloaded or reviewed locally; artifact expires; human playback and final quality pending N02.03"
+  ],
+  "api_requests": 0,
+  "render_runs": 1,
+  "github_actions_runs_started": 2,
+  "publication": false,
+  "next_task": "N02.02"
+}

@@ -20,3 +20,6 @@ See [engine registry and preflight](ENGINE_REGISTRY.md). Doctor now reports real
 
 ## N01.04 checkpoint store
 The tested [local checkpoint API](RUN_STORE.md) implements content hashes, exclusive job locking, atomic manifests, explicit recovery and selective invalidation. CLI resume/verify/render still require worker integration; no claim of completed media execution.
+
+## N02.01 explicit development worker
+See [Manim worker](MANIM_WORKER.md). The dedicated synthetic supervisor has rendered a real preview with a verified frame grid. General CLI `render`, `resume`, `verify` remain blocked until integration; generic doctor readiness is not proof of this dedicated probe's capability. No production profile approved.
