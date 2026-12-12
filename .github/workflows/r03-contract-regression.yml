@@ -7,6 +7,8 @@ on:
       - 'schemas/protocol-v1.schema.json'
       - 'tools/validate_protocol_v1.py'
       - 'tests/test_protocol_v1.py'
+      - 'tools/protocol_models_v1.py'
+      - 'tests/test_protocol_models_v1.py'
       - 'examples/contracts/**'
 permissions:
   contents: read
@@ -29,6 +31,9 @@ jobs:
           python --version
           python -m pip freeze
           git rev-parse HEAD
-          git hash-object schemas/protocol-v1.schema.json tools/validate_protocol_v1.py tests/test_protocol_v1.py examples/contracts/orbit-v1.json examples/contracts/narrated-v1.json
+          git hash-object schemas/protocol-v1.schema.json tools/validate_protocol_v1.py tests/test_protocol_v1.py tools/protocol_models_v1.py tests/test_protocol_models_v1.py examples/contracts/orbit-v1.json examples/contracts/narrated-v1.json
       - name: Execute targeted synthetic regression
-        run: python -m unittest discover -s tests -p test_protocol_v1.py -v
+        run: python -m unittest discover -s tests -p 'test_protocol*_v1.py' -v
+      - name: Print canonical synthetic exchange hashes
+        run: |
+          PYTHONPATH=tools python -c 'from pathlib import Path; from validate_protocol_v1 import ResolvedJob; [(print(p,ResolvedJob.parse(p.read_bytes()).sha256)) for p in sorted(Path("examples/contracts").glob("*-v1.json"))]'
