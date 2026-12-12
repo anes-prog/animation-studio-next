@@ -17,3 +17,6 @@ Tests: `python -m unittest discover -s tests/unit -p 'test_*.py' -v` and `python
 
 ## N01.03 candidate selection
 See [engine registry and preflight](ENGINE_REGISTRY.md). Doctor now reports real capacity and dependency blockers. Explicit `plan JOB --development-probe --lock-file profiles/math-2d/uv.lock --scratch-dir EXISTING_DIR` selects only a development candidate after checks; it never starts a worker. Default plan is still a read-only summary. No production profile is approved.
+
+## N01.04 checkpoint store
+The tested [local checkpoint API](RUN_STORE.md) implements content hashes, exclusive job locking, atomic manifests, explicit recovery and selective invalidation. CLI resume/verify/render still require worker integration; no claim of completed media execution.
