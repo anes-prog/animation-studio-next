@@ -76,6 +76,17 @@ def ordered(specs):
     return tuple(result)
 
 
+def node_input_digest(*, normalized_input_sha256, schema_sha256, engine_commit, profile_lock_sha256,
+                      settings_sha256, seed):
+    """Bind relevant per-node inputs to trusted versions, settings and deterministic seed."""
+    require(all(is_sha(v) for v in (normalized_input_sha256,schema_sha256,profile_lock_sha256,settings_sha256))
+            and isinstance(engine_commit,str) and re.fullmatch(r"[a-f0-9]{40}",engine_commit)
+            and type(seed) is int and 0<=seed<=2**32-1,"INVALID_INPUT_IDENTITY",2)
+    return digest(encode({"normalized_input":normalized_input_sha256,"schema":schema_sha256,
+                          "engine_commit":engine_commit,"profile_lock":profile_lock_sha256,
+                          "settings":settings_sha256,"seed":seed}))
+
+
 def fingerprint(spec, nodes):
     return digest(encode({"input_sha256":spec.input_sha256,
                           "dependencies":{d:{"fingerprint":nodes[d]["fingerprint"],
@@ -100,9 +111,9 @@ def validate_manifest(data,job_id):
         require(identifier(n) and isinstance(r,dict) and set(r)==
                 {"input_sha256","dependencies","state","fingerprint","outputs","reason"},
                 "INVALID_MANIFEST_NODE")
-        require(isinstance(r["dependencies"],list) and r["state"] in STATES
+        require(isinstance(r["dependencies"],list) and isinstance(r["state"],str) and r["state"] in STATES
                 and (r["fingerprint"] is None or is_sha(r["fingerprint"]))
-                and (r["reason"] is None or r["reason"] in {"INTERRUPTED","LOCAL_FAILURE","CANCELED"}),
+                and (r["reason"] is None or (isinstance(r["reason"],str) and r["reason"] in {"INTERRUPTED","LOCAL_FAILURE","CANCELED"})),
                 "INVALID_MANIFEST_STATE")
         outputs=r["outputs"]
         require(isinstance(outputs,dict) and len(outputs)<=MAX_OUTPUTS,"INVALID_OUTPUTS")
