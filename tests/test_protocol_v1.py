@@ -144,7 +144,7 @@ class ProtocolTests(unittest.TestCase):
 
     def test_bad_timeline_and_caption(self):
         raw = (ROOT / "examples/contracts/narrated-v1.json").read_bytes()
-        for key in ("samples", "word", "hash", "path"):
+        for key in ("samples", "word", "hash", "path", "text"):
             self.job = json.loads(raw)
             if key == "samples":
                 self.job["timeline"]["total_samples"] -= 1
@@ -152,6 +152,8 @@ class ProtocolTests(unittest.TestCase):
                 self.job["timeline"]["captions"][0]["word_ids"] = ["unknown"]
             elif key == "hash":
                 self.job["tts_manifests"][0]["wav_sha256"] = "2"*64
+            elif key == "text":
+                self.job["timeline"]["captions"][0]["text"] = "Wrong."
             else:
                 self.job["asset_manifest"][0]["relative_path"] = "audio/CON.wav"
             with self.subTest(key=key):
@@ -163,6 +165,26 @@ class ProtocolTests(unittest.TestCase):
         data["evidence_path"] = "../error.json"
         with self.assertRaises(ProtocolError):
             validate_envelope(json.dumps(data).encode(),"error")
+
+    def test_worker_input_and_result(self):
+        h = "1"*64
+        request = dict(schema_version="1.0",job_id="orbit",scene_id="scene",job_sha256=h,scene_sha256=h,profile_id="math",profile_lock_sha256=h,renderer_commit="a"*40,asset_ids=[],render_mode="preview",expected_frames=450,budget_id="pilot")
+        self.assertEqual(validate_envelope(json.dumps(request).encode(),"worker_input")["expected_frames"],450)
+        request["command"] = "not permitted"
+        with self.assertRaises(ProtocolError):
+            validate_envelope(json.dumps(request).encode(),"worker_input")
+        result = dict(schema_version="1.0",job_id="orbit",scene_id="scene",job_sha256=h,scene_sha256=h,status="succeeded",artifacts=[dict(relative_path="segment.mp4",sha256=h,byte_count=1)],frame_count=450,metrics=None,gates=[],error=None)
+        self.assertEqual(validate_envelope(json.dumps(result).encode(),"worker_result")["status"],"succeeded")
+        result["artifacts"] = []
+        with self.assertRaises(ProtocolError):
+            validate_envelope(json.dumps(result).encode(),"worker_result")
+
+    def test_budget_shape_not_runtime_approval(self):
+        budget = dict(schema_version="1.0",budget_id="synthetic",max_document_bytes=100,max_depth=8,max_frames=450,max_objects=10,max_events=10,max_points=100,max_assets=2,max_asset_bytes=100,max_wall_seconds=5,max_rss_bytes=1000,max_scratch_bytes=1000,max_threads=1)
+        self.assertEqual(validate_envelope(json.dumps(budget).encode(),"budget")["max_frames"],450)
+        budget["max_threads"] = 0
+        with self.assertRaises(ProtocolError):
+            validate_envelope(json.dumps(budget).encode(),"budget")
 
 
 if __name__ == "__main__":
