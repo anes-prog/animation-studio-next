@@ -92,5 +92,10 @@
     }
   ],
   "asset_manifest": [],
-  "rights_manifest_ref": "synthetic_rights"
+  "rights_manifest_ref": "synthetic_rights",
+  "job_kind": "pilot",
+  "audio_mode": "silent",
+  "narration": [],
+  "tts_manifests": [],
+  "timeline": null
 }
