@@ -52,15 +52,17 @@ def scratch_bytes(root):
                 total+=s.st_size
     return total
 
-def run_worker(directory,ffmpeg,ffprobe,budget,timeout=None):
+def run_worker(directory,ffmpeg,ffprobe,budget,timeout=None,*,resolution='preview'):
     """One process group, sanitized environment, sampled tree RSS/scratch, bounded logs."""
+    from .worker import dimensions
+    dimensions(resolution)
     directory=Path(directory).absolute()
     home=directory/"home"
     home.mkdir(mode=0o700)
     env={"HOME":str(home),"TMPDIR":str(directory),"PATH":"/usr/bin:/bin","LANG":"C.UTF-8",
          "OPENBLAS_NUM_THREADS":"2","OMP_NUM_THREADS":"2","MKL_NUM_THREADS":"2",
          "NUMEXPR_NUM_THREADS":"2","PYTHONNOUSERSITE":"1"}
-    argv=[sys.executable,"-I","-m","animation_studio.engines.manim_ce.worker",ffmpeg,ffprobe]
+    argv=[sys.executable,"-I","-m","animation_studio.engines.manim_ce.worker",ffmpeg,ffprobe,resolution]
     start=time.monotonic()
     deadline=start+min(budget["max_wall_seconds"],timeout if timeout is not None else budget["max_wall_seconds"])
     proc=subprocess.Popen(argv,cwd=directory,env=env,stdin=subprocess.DEVNULL,
@@ -103,7 +105,9 @@ def run_worker(directory,ffmpeg,ffprobe,budget,timeout=None):
             "sampled_peak_scratch_bytes":peak_scratch,"sample_interval_seconds":.2,
             "captured_log_bytes":len(log),"log_limit_bytes":LOG_LIMIT}
 
-def execute(raw,root,lock,revision):
+def execute(raw,root,lock,revision,*,resolution='preview'):
+    from .worker import dimensions
+    width,height=dimensions(resolution)
     checked=validate(raw)
     job=checked.job
     data=job.as_dict()
@@ -126,14 +130,14 @@ def execute(raw,root,lock,revision):
         fingerprint=node_input_digest(normalized_input_sha256=job.sha256,
             schema_sha256=digest(files("animation_studio").joinpath("_protocol/schemas/protocol-v1.schema.json").read_bytes()),
             engine_commit=revision,profile_lock_sha256=MATH_2D.lock_sha256,
-            settings_sha256=digest(json.dumps(budget,sort_keys=True).encode()),seed=data["seed"])
+            settings_sha256=digest(json.dumps({"budget":budget,"resolution":resolution},sort_keys=True).encode()),seed=data["seed"])
         store.reconcile((NodeSpec("render_scene",fingerprint),))
         store.start("render_scene")
         try:
             stage=store.directory/"worker"
             stage.mkdir(mode=0o700)
             (stage/"job.json").write_bytes(job.canonical_bytes)
-            metrics=run_worker(stage,ffmpeg,ffprobe,budget)
+            metrics=run_worker(stage,ffmpeg,ffprobe,budget,resolution=resolution)
             result=json.loads((stage/"worker.json").read_bytes())
             video=stage/"segment.mp4"
             # A small development preview only: bound the in-memory commit.
@@ -144,10 +148,11 @@ def execute(raw,root,lock,revision):
             plain(stage/"worker.json")
             blob=video.read_bytes()
             if (result["job_sha256"]!=job.sha256 or result["scene_id"]!=job.scene_ids[0]
+                or (result["width"],result["height"])!=(width,height)
                 or result["frame_count"]!=job.total_frames or result["sha256"]!=digest(blob)
                 or result["bytes"]!=len(blob) or result["decode"]!="PASS" or result["pts"]!="PASS"):
                 raise StoreError(7,"WORKER_RESULT_MISMATCH")
-            result.update(metrics=metrics,scope="synthetic_development_preview",production_approved=False,
+            result.update(metrics=metrics,scope="synthetic_development_"+resolution,production_approved=False,
                           renderer_commit=revision,profile_lock_sha256=MATH_2D.lock_sha256)
             store.commit("render_scene",{"video":blob,"report":json.dumps(result,sort_keys=True).encode()})
             store.verify()
@@ -163,11 +168,12 @@ def main():
     p.add_argument("--lock-file",type=Path,required=True)
     p.add_argument("--renderer-commit",required=True)
     p.add_argument("--development-probe",action="store_true",required=True)
+    p.add_argument("--resolution",choices=("preview","final"),default="preview")
     args=p.parse_args()
     try:
         with args.job.open("rb") as stream:
             raw=stream.read(2_000_001)
-        print(json.dumps(execute(raw,args.work_dir,args.lock_file,args.renderer_commit),sort_keys=True))
+        print(json.dumps(execute(raw,args.work_dir,args.lock_file,args.renderer_commit,resolution=args.resolution),sort_keys=True))
         return 0
     except ValidationError as exc:
         print(json.dumps({"status":"error","code":exc.code,"reason":exc.reason}))

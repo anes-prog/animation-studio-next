@@ -11,7 +11,13 @@ from .compiler import check_scene,sample,camera_state
 from .objects import factory
 from .fonts import verify_font
 
-def render():
+def dimensions(mode):
+    if mode=="preview": return (540,960)
+    if mode=="final": return (1080,1920)
+    raise ValueError("unsupported resolution")
+
+def render(mode="preview"):
+    width,height=dimensions(mode)
     import numpy as np
     from manim import tempconfig
     from manim.camera.camera import Camera
@@ -22,14 +28,14 @@ def render():
     check_scene(scene)
     verify_font(data)
     ffmpeg=sys.argv[1]  # absolute trusted executable path, never job data
-    with tempconfig({"renderer":"cairo","pixel_width":540,"pixel_height":960,
+    with tempconfig({"renderer":"cairo","pixel_width":width,"pixel_height":height,
                      "frame_width":9,"frame_height":16,"frame_rate":30,
                      "background_color":"#101820","background_opacity":1}):
         build=factory(scene)
         camera=None
         last_camera=None
         argv=[ffmpeg,"-hide_banner","-loglevel","error","-nostdin","-f","rawvideo",
-              "-pixel_format","rgba","-video_size","540x960","-framerate","30","-i","pipe:0",
+              "-pixel_format","rgba","-video_size",f"{width}x{height}","-framerate","30","-i","pipe:0",
               "-an","-c:v","libx264","-threads","2","-preset","veryfast","-crf","18",
               "-vf","setsar=1","-pix_fmt","yuv420p","-movflags","+faststart","-n","segment.mp4"]
         proc=subprocess.Popen(argv,stdin=subprocess.PIPE,stdout=subprocess.DEVNULL)
@@ -38,14 +44,14 @@ def render():
                 states=sample(scene,frame)
                 pose=camera_state(scene,frame)
                 if camera is None or pose!=last_camera:
-                    camera=Camera(pixel_width=540,pixel_height=960,frame_width=9/pose["zoom"],frame_height=16/pose["zoom"],
+                    camera=Camera(pixel_width=width,pixel_height=height,frame_width=9/pose["zoom"],frame_height=16/pose["zoom"],
                                   frame_center=np.array([*pose["position"],0.0]),frame_rate=30,
                                   background_color="#101820",background_opacity=1)
                     last_camera=pose
                 camera.reset()
                 camera.capture_mobjects(build(states))
                 pixels=np.asarray(camera.pixel_array,dtype=np.uint8)
-                if pixels.shape!=(960,540,4):
+                if pixels.shape!=(height,width,4):
                     raise RuntimeError("unexpected frame shape")
                 proc.stdin.write(pixels.tobytes())
             proc.stdin.close()
@@ -60,10 +66,12 @@ def main():
     # Limit inherited CPU affinity for worker and all encoder descendants.
     cpus=sorted(os.sched_getaffinity(0))
     os.sched_setaffinity(0,set(cpus[:2]))
-    render()
-    verify_media(sys.argv[1],sys.argv[2])
+    mode=sys.argv[3] if len(sys.argv)>3 else "preview"
+    render(mode)
+    verify_media(sys.argv[1],sys.argv[2],mode)
 
-def verify_media(ffmpeg,ffprobe):
+def verify_media(ffmpeg,ffprobe,mode="preview"):
+    width,height=dimensions(mode)
     from fractions import Fraction
     job=validate(Path("job.json").read_bytes()).job
     expected=job.total_frames
@@ -74,7 +82,7 @@ def verify_media(ffmpeg,ffprobe):
     info=json.loads(raw)
     streams=info["streams"]
     s=streams[0]
-    if len(streams)!=1 or (s["width"],s["height"],s["codec_name"],s["pix_fmt"],s["sample_aspect_ratio"])!=(540,960,"h264","yuv420p","1:1"):
+    if len(streams)!=1 or (s["width"],s["height"],s["codec_name"],s["pix_fmt"],s["sample_aspect_ratio"])!=(width,height,"h264","yuv420p","1:1"):
         raise RuntimeError("media shape")
     if Fraction(s["r_frame_rate"])!=30 or Fraction(s["avg_frame_rate"])!=30:
         raise RuntimeError("frame rate")
@@ -91,7 +99,7 @@ def verify_media(ffmpeg,ffprobe):
         for chunk in iter(lambda:stream.read(1048576),b""):
             h.update(chunk)
     result={"job_sha256":job.sha256,"scene_id":job.scene_ids[0],"frame_count":expected,
-            "width":540,"height":960,"fps":"30/1","sar":"1:1","codec":"h264",
+            "width":width,"height":height,"fps":"30/1","sar":"1:1","codec":"h264",
             "pixel_format":"yuv420p","decode":"PASS","pts":"PASS",
             "sha256":h.hexdigest(),"bytes":path.stat().st_size}
     Path("worker.json").write_text(json.dumps(result,sort_keys=True),encoding="utf-8")
