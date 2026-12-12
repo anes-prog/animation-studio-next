@@ -2,7 +2,7 @@
   "schema_version": 1,
   "role": "public-renderer",
   "plan_version": "1.0",
-  "next_task": "N01.04",
+  "next_task": "N02.01",
   "tasks": [
     {
       "id": "R01.01",
@@ -184,8 +184,12 @@
       "paths": "src/animation_studio/runtime/{store,locks,manifest}.py",
       "implementation": "Create unique work dir, per-job cross-platform lock, staging/atomic replace, hash outputs, verify upstream hashes, manifest state, private log discipline. Implement DAG invalidation and crash recovery. Do not delete user data or retry external services.",
       "acceptance": "Crash-injection tests; concurrent run exclusion; corrupt artifact rejected; unchanged dependency reuses checkpoint; changed scene invalidates only descendants.",
-      "status": "PENDING",
-      "evidence": []
+      "status": "COMPLETED",
+      "evidence": [
+        "docs/evidence/N01.04/report.json",
+        "docs/evidence/N01.04/test-log.txt",
+        "docs/RUN_STORE.md"
+      ]
     },
     {
       "id": "N02.01",
