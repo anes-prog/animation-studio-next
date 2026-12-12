@@ -1,0 +1,61 @@
+Selected lines from actual public GitHub Actions job 150400840709, run 48903650524. This is an excerpt, not full log.
+2026-12-12T00:09:54.9933632Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-12T00:09:57.5405099Z f20ca409937589b002bafe3347053d0b8ac28557
+2026-12-12T00:09:57.7213169Z ##[group]Run python -m pip install --disable-pip-version-check jsonschema==4.26.0
+2026-12-12T00:09:57.7214198Z [36;1mpython -m pip install --disable-pip-version-check jsonschema==4.26.0[0m
+2026-12-12T00:09:58.9372464Z Collecting jsonschema==4.26.0
+2026-12-12T00:09:59.0012339Z Collecting attrs>=22.2.0 (from jsonschema==4.26.0)
+2026-12-12T00:09:59.0267818Z Collecting jsonschema-specifications>=2023.03.6 (from jsonschema==4.26.0)
+2026-12-12T00:09:59.0563857Z Collecting referencing>=0.28.4 (from jsonschema==4.26.0)
+2026-12-12T00:09:59.2947882Z Collecting rpds-py>=0.25.0 (from jsonschema==4.26.0)
+2026-12-12T00:09:59.7640665Z Python 3.12.16
+2026-12-12T00:09:59.9414179Z attrs==26.1.0
+2026-12-12T00:09:59.9414522Z jsonschema==4.26.0
+2026-12-12T00:09:59.9414845Z jsonschema-specifications==2025.9.1
+2026-12-12T00:09:59.9415100Z referencing==0.37.0
+2026-12-12T00:09:59.9415501Z rpds-py==2026.9.1
+2026-12-12T00:09:59.9415694Z typing_extensions==4.16.0
+2026-12-12T00:09:59.9739317Z f20ca409937589b002bafe3347053d0b8ac28557
+2026-12-12T00:09:59.9754851Z f3836fe0b7ed47614dc6e9ac8900499531a220c5
+2026-12-12T00:09:59.9755400Z c38b4bf513ef991eb9515e710f0190f81823c821
+2026-12-12T00:09:59.9755890Z 5131b52c9aa4258b276bed2527d2e20371d85877
+2026-12-12T00:09:59.9756344Z b83dac16b40361dac3f66dc0c286655435ba1051
+2026-12-12T00:09:59.9756805Z f8234a43fa3c68671cc86089b9dc8497bd8a713b
+2026-12-12T00:09:59.9757277Z a1702755be8a919eafb11cf9296e988f3ce6dda7
+2026-12-12T00:09:59.9757708Z cf1ecd38cb7312c616ca54f0d99a5c74869d970f
+2026-12-12T00:10:01.2512483Z test_request_binding (test_protocol_models_v1.ModelTests.test_request_binding) ... ok
+2026-12-12T00:10:01.6857112Z test_result_binding (test_protocol_models_v1.ModelTests.test_result_binding) ... ok
+2026-12-12T00:10:01.9086628Z test_typed_models_immutable (test_protocol_models_v1.ModelTests.test_typed_models_immutable) ... ok
+2026-12-12T00:10:02.0196443Z test_adjacent_half_open_intervals (test_protocol_v1.ProtocolTests.test_adjacent_half_open_intervals) ... ok
+2026-12-12T00:10:02.1288683Z test_bad_span (test_protocol_v1.ProtocolTests.test_bad_span) ... ok
+2026-12-12T00:10:02.6788357Z test_bad_timeline_and_caption (test_protocol_v1.ProtocolTests.test_bad_timeline_and_caption) ... ok
+2026-12-12T00:10:02.8988724Z test_budget_shape_not_runtime_approval (test_protocol_v1.ProtocolTests.test_budget_shape_not_runtime_approval) ... ok
+2026-12-12T00:10:03.1198715Z test_camera_fixed_conflict (test_protocol_v1.ProtocolTests.test_camera_fixed_conflict) ... ok
+2026-12-12T00:10:03.3393592Z test_canonical_defaults_and_order (test_protocol_v1.ProtocolTests.test_canonical_defaults_and_order) ... ok
+2026-12-12T00:10:03.4502348Z test_conflicting_write (test_protocol_v1.ProtocolTests.test_conflicting_write) ... ok
+2026-12-12T00:10:03.5599842Z test_dangling_reference (test_protocol_v1.ProtocolTests.test_dangling_reference) ... ok
+2026-12-12T00:10:03.5600604Z test_duplicate_json_key (test_protocol_v1.ProtocolTests.test_duplicate_json_key) ... ok
+2026-12-12T00:10:03.6698292Z test_duplicate_object (test_protocol_v1.ProtocolTests.test_duplicate_object) ... ok
+2026-12-12T00:10:03.8871931Z test_error_envelope (test_protocol_v1.ProtocolTests.test_error_envelope) ... ok
+2026-12-12T00:10:03.8874200Z test_exponent_overflow (test_protocol_v1.ProtocolTests.test_exponent_overflow) ... ok
+2026-12-12T00:10:03.9976510Z test_group_cycle (test_protocol_v1.ProtocolTests.test_group_cycle) ... ok
+2026-12-12T00:10:04.1087983Z test_group_transform_conflict (test_protocol_v1.ProtocolTests.test_group_transform_conflict) ... ok
+2026-12-12T00:10:04.2185387Z test_incompatible_silent_final (test_protocol_v1.ProtocolTests.test_incompatible_silent_final) ... ok
+2026-12-12T00:10:04.3281530Z test_invisible_expected_motion (test_protocol_v1.ProtocolTests.test_invisible_expected_motion) ... ok
+2026-12-12T00:10:04.4389881Z test_missing_font (test_protocol_v1.ProtocolTests.test_missing_font) ... ok
+2026-12-12T00:10:04.5496300Z test_narrated_fixture (test_protocol_v1.ProtocolTests.test_narrated_fixture) ... ok
+2026-12-12T00:10:04.5497456Z test_nonfinite (test_protocol_v1.ProtocolTests.test_nonfinite) ... ok
+2026-12-12T00:10:04.5501238Z test_numeric_range (test_protocol_v1.ProtocolTests.test_numeric_range) ... ok
+2026-12-12T00:10:04.6595931Z test_relation_cycle (test_protocol_v1.ProtocolTests.test_relation_cycle) ... ok
+2026-12-12T00:10:04.7693824Z test_relation_write_conflict (test_protocol_v1.ProtocolTests.test_relation_write_conflict) ... ok
+2026-12-12T00:10:04.8787762Z test_unknown_field (test_protocol_v1.ProtocolTests.test_unknown_field) ... ok
+2026-12-12T00:10:04.8791323Z test_unpaired_surrogate (test_protocol_v1.ProtocolTests.test_unpaired_surrogate) ... ok
+2026-12-12T00:10:04.8794504Z test_unsafe_paths (test_protocol_v1.ProtocolTests.test_unsafe_paths) ... ok
+2026-12-12T00:10:04.9879544Z test_unsupported_version (test_protocol_v1.ProtocolTests.test_unsupported_version) ... ok
+2026-12-12T00:10:05.0971540Z test_valid_fixture (test_protocol_v1.ProtocolTests.test_valid_fixture) ... ok
+2026-12-12T00:10:05.2063082Z test_variable_bounds (test_protocol_v1.ProtocolTests.test_variable_bounds) ... ok
+2026-12-12T00:10:05.6414730Z test_worker_input_and_result (test_protocol_v1.ProtocolTests.test_worker_input_and_result) ... ok
+2026-12-12T00:10:05.6415935Z Ran 32 tests in 5.281s
+2026-12-12T00:10:05.6416186Z OK
+2026-12-12T00:10:05.9755576Z examples/contracts/narrated-v1.json e5193f4bb1db30dd7fba08fa0e1f65b4b6c1759037a08e3137196b66884576ba
+2026-12-12T00:10:05.9756492Z examples/contracts/orbit-v1.json 5cae4ab938191ed2ecf1e62af788d1bb2b80f290c6eb4fdac92c153a54de0bc8
