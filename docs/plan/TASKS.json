@@ -2,7 +2,7 @@
   "schema_version": 1,
   "role": "public-renderer",
   "plan_version": "1.0",
-  "next_task": "R03.02",
+  "next_task": "R04.01",
   "tasks": [
     {
       "id": "R01.01",
@@ -94,8 +94,12 @@
       "paths": "docs/CAPABILITY_MAP.md",
       "implementation": "Map each allowed operation to concrete adapter API, dependencies and limitations. Define optional equation/physics extension rather than arbitrary strings or imports. Identify unsupported operations and safe local transformations.",
       "acceptance": "Every v1 op maps to at least one candidate adapter or explicit unsupported state; no silent fallback.",
-      "status": "PENDING",
-      "evidence": []
+      "status": "COMPLETED",
+      "evidence": [
+        "docs/evidence/R03.02/report.json",
+        "docs/CAPABILITY_MAP.md",
+        "config/capability-map-v1.json"
+      ]
     },
     {
       "id": "R04.01",
