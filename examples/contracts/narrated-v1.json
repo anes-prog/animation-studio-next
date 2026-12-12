@@ -1,0 +1,195 @@
+{
+  "schema_version": "1.0",
+  "job_id": "narrated_fixture",
+  "mode": "fixture",
+  "project_id": "synthetic",
+  "seed": 1,
+  "video": {
+    "width": 1080,
+    "height": 1920,
+    "fps_num": 30,
+    "fps_den": 1,
+    "sample_rate": 48000,
+    "channels": 1
+  },
+  "locale": "en-US",
+  "budget_id": "pilot",
+  "renderer_commit": "b08014bc16a5043b8e98f5eefac4ba5b228f8826",
+  "scenes": [
+    {
+      "schema_version": "1.0",
+      "scene_id": "orbit_demo",
+      "duration_frames": 450,
+      "visual_goal": "Show one schematic orbit",
+      "claim_ids": [],
+      "style_id": "demo",
+      "objects": [
+        {
+          "id": "center",
+          "type": "circle",
+          "position": [
+            0,
+            0
+          ],
+          "radius": 0.5
+        },
+        {
+          "id": "planet",
+          "type": "circle",
+          "position": [
+            2.5,
+            0
+          ],
+          "radius": 0.15
+        }
+      ],
+      "variables": [
+        {
+          "id": "theta",
+          "initial": 0,
+          "min": 0,
+          "max": 6.283185307179586
+        }
+      ],
+      "relations": [
+        {
+          "type": "orbit",
+          "child": "planet",
+          "center": "center",
+          "angle_var": "theta",
+          "radius": 2.5
+        }
+      ],
+      "events": [
+        {
+          "id": "turn",
+          "op": "animate_variable",
+          "target_id": "theta",
+          "start_frame": 0,
+          "end_frame": 450,
+          "params": {
+            "from": 0,
+            "to": 6.283185307179586
+          },
+          "easing": "linear"
+        }
+      ],
+      "camera": {
+        "type": "fixed"
+      },
+      "expected_motion": [
+        {
+          "object_id": "planet",
+          "start_frame": 0,
+          "end_frame": 450,
+          "kind": "orbit"
+        }
+      ],
+      "required_capabilities": [
+        "geometry",
+        "continuous_motion"
+      ]
+    }
+  ],
+  "asset_manifest": [
+    {
+      "asset_id": "wav",
+      "relative_path": "audio/fixture.wav",
+      "media_type": "audio/wav",
+      "byte_count": 1440044,
+      "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+      "provenance": "Synthetic metadata only; no audio file",
+      "license_id": "fixture_only",
+      "license_ref": "fixture_only",
+      "license_revision": "fixture_only",
+      "creator": "synthetic",
+      "kind": "audio",
+      "allowed_use": "development",
+      "review_status": "pending"
+    }
+  ],
+  "rights_manifest_ref": "synthetic_rights",
+  "job_kind": "pilot",
+  "audio_mode": "narrated",
+  "narration": [
+    {
+      "segment_id": "seg",
+      "scene_id": "orbit_demo",
+      "text": "Orbit.",
+      "claim_ids": [],
+      "word_ids": [
+        "word_a"
+      ]
+    }
+  ],
+  "tts_manifests": [
+    {
+      "segment_id": "seg",
+      "text_sha256": "81033cf3c90353558d0c48ebdde660ac11edf1b9670ae5eee91539abd7e834da",
+      "model_id": "fixture_model",
+      "model_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+      "voice_id": "fixture_voice",
+      "voice_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+      "library_id": "fixture_library",
+      "library_version": "fixture_only",
+      "library_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+      "original_sample_rate": 24000,
+      "wav_asset_id": "wav",
+      "wav_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+      "sample_rate": 48000,
+      "sample_count": 720000,
+      "word_intervals": [
+        {
+          "word_id": "word_a",
+          "start_sample": 0,
+          "end_sample": 16000,
+          "method": "predicted",
+          "confidence": null
+        }
+      ],
+      "unknowns": [
+        "metadata only, no actual synthesis"
+      ]
+    }
+  ],
+  "timeline": {
+    "total_frames": 450,
+    "total_samples": 720000,
+    "source_sample_count": 720000,
+    "pad_samples": 0,
+    "scene_spans": [
+      {
+        "scene_id": "orbit_demo",
+        "start_frame": 0,
+        "end_frame": 450,
+        "start_sample": 0,
+        "end_sample": 720000
+      }
+    ],
+    "segment_spans": [
+      {
+        "segment_id": "seg",
+        "start_sample": 0,
+        "end_sample": 720000
+      }
+    ],
+    "captions": [
+      {
+        "word_ids": [
+          "word_a"
+        ],
+        "start_sample": 0,
+        "end_sample": 16000,
+        "start_frame": 0,
+        "end_frame": 10,
+        "text": "Orbit.",
+        "bounds_px": [
+          100,
+          1400,
+          300,
+          1450
+        ]
+      }
+    ]
+  }
+}
