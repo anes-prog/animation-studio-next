@@ -3,11 +3,12 @@ import copy
 import json
 import sys
 import unittest
+import hashlib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
-from validate_protocol_v1 import ProtocolError, validate_job
+from validate_protocol_v1 import ProtocolError, validate_job, validate_envelope, ResolvedJob, safe_relative
 
 FIXTURE = ROOT / "examples/contracts/orbit-v1.json"
 
@@ -87,6 +88,81 @@ class ProtocolTests(unittest.TestCase):
     def test_relation_write_conflict(self):
         self.scene["events"].append({"id":"move","op":"move","target_id":"planet","start_frame":0,"end_frame":1,"params":{"from":[0,0],"to":[1,1]},"easing":"linear"})
         self.reject()
+
+    def test_incompatible_silent_final(self):
+        self.job["job_kind"] = "final"
+        self.scene["duration_frames"] = 1800
+        self.reject()
+
+    def test_canonical_defaults_and_order(self):
+        first = ResolvedJob.parse(FIXTURE.read_bytes())
+        self.scene["objects"][0]["opacity"] = 1.0
+        self.scene["objects"][0]["rotation_rad"] = -0.0
+        second = ResolvedJob.parse(json.dumps(self.job, sort_keys=True).encode())
+        self.assertEqual(first.sha256, second.sha256)
+        self.assertEqual(first.sha256, hashlib.sha256(first.canonical_bytes).hexdigest())
+        self.assertEqual(first.total_frames, 450)
+        self.assertEqual(first.scene_ids, ("orbit_demo",))
+
+    def test_unpaired_surrogate(self):
+        self.scene["visual_goal"] = chr(0xD800)
+        self.reject()
+
+    def test_unsafe_paths(self):
+        for path in ("../x", "x/../y", "C:/x", "x/CON.txt", "x/a.", "x\\y"):
+            with self.subTest(path=path), self.assertRaises(ProtocolError):
+                safe_relative(path)
+
+    def test_missing_font(self):
+        self.scene["objects"].append(dict(id="label", type="text", position=[0,0], text="Orbit", font_id="missing", size_px=20, align="center"))
+        self.reject()
+
+    def test_camera_fixed_conflict(self):
+        self.scene["events"].append(dict(id="zoom", op="camera_zoom", target_id="camera", start_frame=0, end_frame=20, params={"from":1,"to":2}, easing="linear"))
+        self.reject()
+        self.scene["camera"]["type"] = "animated"
+        self.validate()
+
+    def test_invisible_expected_motion(self):
+        self.scene["objects"][1]["opacity"] = 0
+        self.reject()
+
+    def test_group_transform_conflict(self):
+        self.scene["objects"].append({"id":"group_a","type":"group","position":[0,0],"children":["center"]})
+        self.scene["events"] += [
+            dict(id="move_group",op="move",target_id="group_a",start_frame=0,end_frame=20,params={"from":[0,0],"to":[1,1]},easing="linear"),
+            dict(id="rotate_center",op="rotate",target_id="center",start_frame=0,end_frame=20,params={"from":0,"to":1},easing="linear")]
+        self.reject()
+
+    def test_numeric_range(self):
+        self.scene["objects"][0]["radius"] = 2**53
+        self.reject()
+
+    def test_narrated_fixture(self):
+        raw = (ROOT / "examples/contracts/narrated-v1.json").read_bytes()
+        self.assertEqual(validate_job(raw)["audio_mode"], "narrated")
+
+    def test_bad_timeline_and_caption(self):
+        raw = (ROOT / "examples/contracts/narrated-v1.json").read_bytes()
+        for key in ("samples", "word", "hash", "path"):
+            self.job = json.loads(raw)
+            if key == "samples":
+                self.job["timeline"]["total_samples"] -= 1
+            elif key == "word":
+                self.job["timeline"]["captions"][0]["word_ids"] = ["unknown"]
+            elif key == "hash":
+                self.job["tts_manifests"][0]["wav_sha256"] = "2"*64
+            else:
+                self.job["asset_manifest"][0]["relative_path"] = "audio/CON.wav"
+            with self.subTest(key=key):
+                self.reject()
+
+    def test_error_envelope(self):
+        data = dict(code=6,phase="render",message="synthetic failure",scene_id=None,retryable=False,evidence_path="evidence/error.json")
+        self.assertEqual(validate_envelope(json.dumps(data).encode(),"error")["code"], 6)
+        data["evidence_path"] = "../error.json"
+        with self.assertRaises(ProtocolError):
+            validate_envelope(json.dumps(data).encode(),"error")
 
 
 if __name__ == "__main__":
