@@ -62,18 +62,24 @@ def version_of(name):
         return None
 
 
-def doctor(profile):
-    config = defaults()
-    if profile != config["candidate_profile"]:
+def doctor(profile, lock_file=None, scratch_dir=None):
+    from .engines.registry import registry
+    from .engines.preflight import inspect, preflight
+    entry=next((p for p in registry() if p.id==profile),None)
+    if entry is None:
         raise CLIError(ExitCode.UNSUPPORTED, "Unknown candidate profile.")
-    emit({"status": "ok", "phase": "doctor", "scope": "inventory_only",
-          "platform": platform.system(), "architecture": platform.machine(),
-          "python": platform.python_version(), "profile": profile,
-          "packages": {"jsonschema": version_of("jsonschema"), "manim": version_of("manim")},
-          "executables": {name: shutil.which(name) is not None for name in ("ffmpeg", "ffprobe")},
-          "approved_profiles": config["approved_profiles"],
-          "render_ready": False, "network_enabled": False,
-          "blockers": ["PROFILE_NOT_APPROVED", "RUNTIME_PREFLIGHT_NOT_IMPLEMENTED"]})
+    inventory=inspect(entry,lock_file=lock_file,scratch_dir=scratch_dir)
+    blockers=preflight(entry,inventory)
+    emit({"status":"ok","phase":"doctor","scope":"inventory_only",
+          "platform":inventory.platform,"architecture":inventory.architecture,
+          "python":platform.python_version(),"profile":profile,
+          "packages":{"jsonschema":version_of("jsonschema"),**dict(inventory.packages)},
+          "executables":dict(inventory.executables),
+          "available_memory_bytes":inventory.available_memory_bytes,
+          "effective_cpu_threads":inventory.cpu_threads,"free_scratch_bytes":inventory.free_scratch_bytes,
+          "lock_matches":inventory.lock_sha256==entry.lock_sha256,
+          "approved_profiles":[],"render_ready":False,"network_enabled":False,
+          "blockers":["PROFILE_NOT_APPROVED","WORKER_NOT_IMPLEMENTED",*[reason for _,reason in blockers]]})
     return int(ExitCode.OK)
 
 
@@ -91,7 +97,7 @@ def read_job(path, limit):
     return raw
 
 
-def validate(path, planning=False):
+def validate(path, planning=False, development_probe=False, lock_file=None, scratch_dir=None):
     # jsonschema is the only runtime dependency; do not import render libraries.
     try:
         from .contracts.semantic import ValidationError, validate as validate_semantic
@@ -118,6 +124,20 @@ def validate(path, planning=False):
                               "event_count": len(scene["events"])}
                              for scene in data["scenes"]]
         result["adapter_selected"] = False
+        if development_probe:
+            from .engines.registry import registry
+            from .engines.preflight import inspect
+            from .engines.selector import select
+            inventory={p.id:inspect(p,lock_file=lock_file,scratch_dir=scratch_dir) for p in registry()}
+            try:
+                selection=select(raw,inventory,development_probe=True)
+            except ValidationError as exc:
+                return failure(exc.code,"plan",exc.reason,exc.pointer)
+            result["scope"]="development_candidate_selection_only"
+            result["adapter_selected"]=True
+            result["profiles"]=selection.profiles
+            result["adapters"]=selection.adapters
+            result["warnings"]=["WORKER_NOT_IMPLEMENTED","NATIVE_DEPENDENCY_AND_ASSET_VERIFICATION_PENDING"]
     emit(result)
     return int(ExitCode.OK)
 
@@ -129,9 +149,15 @@ def parser():
     d = sub.add_parser("doctor", help="Read-only dependency inventory")
     d.add_argument("--profile", default="math-2d")
     d.add_argument("--json", action="store_true", help="JSON output (default)")
+    d.add_argument("--lock-file",type=Path)
+    d.add_argument("--scratch-dir",type=Path)
     for command in ("validate", "plan"):
         c = sub.add_parser(command, help="Contract validation" if command == "validate" else "Read-only contract summary")
         c.add_argument("job", type=Path)
+        if command=="plan":
+            c.add_argument("--development-probe",action="store_true")
+            c.add_argument("--lock-file",type=Path)
+            c.add_argument("--scratch-dir",type=Path)
     r = sub.add_parser("render", help="Unavailable: renderer not implemented")
     r.add_argument("job", type=Path)
     r.add_argument("--work-dir", type=Path, required=True)
@@ -150,9 +176,11 @@ def main(argv=None):
         args = parser().parse_args(argv)
         phase = args.command
         if phase == "doctor":
-            return doctor(args.profile)
+            return doctor(args.profile,args.lock_file,args.scratch_dir)
         if phase in ("validate", "plan"):
-            return validate(args.job, planning=phase == "plan")
+            return validate(args.job, planning=phase == "plan",
+                            development_probe=getattr(args,"development_probe",False),
+                            lock_file=getattr(args,"lock_file",None),scratch_dir=getattr(args,"scratch_dir",None))
         raise CLIError(ExitCode.UNSUPPORTED, "Command not implemented; no work performed.")
     except CLIError as exc:
         return failure(exc.code, phase, str(exc))
