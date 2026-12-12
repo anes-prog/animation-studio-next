@@ -64,6 +64,23 @@ def arc_point(points,t):
         distance-=length
     return list(points[-1])
 
+def reveal_points(points,t):
+    """Exact arc-length prefix of a piecewise-linear path, no native parameter ambiguity."""
+    if t>=1:
+        return points
+    lengths=[math.dist(a,b) for a,b in zip(points,points[1:])]
+    require(sum(lengths)>0,"DEGENERATE_PATH")
+    remaining=sum(lengths)*t
+    result=[list(points[0])]
+    for a,b,length in zip(points,points[1:],lengths):
+        if length==0: continue
+        if remaining<=length:
+            result.append(lerp(a,b,max(0,min(1,remaining/length))))
+            return result
+        result.append(list(b))
+        remaining-=length
+    return result
+
 def camera_state(scene,frame):
     c=scene["camera"]
     state={"position":list(c.get("position",[0,0])),"zoom":c.get("zoom",1)}
