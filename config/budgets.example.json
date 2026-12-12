@@ -1,0 +1,86 @@
+{
+  "schema_version": "1.0",
+  "status": "PROPOSED_NOT_APPROVED",
+  "approval": null,
+  "target": {
+    "id": "linux_synthetic_dev",
+    "scope": "public synthetic development only",
+    "os": "Ubuntu 24.04 x86_64 candidate",
+    "profile": "math-2d",
+    "python": "3.12 candidate",
+    "renderer": "ManimCE 0.22.1 Cairo",
+    "current_target_preflight": "NOT_RUN",
+    "production": false
+  },
+  "budget": {
+    "schema_version": "1.0",
+    "budget_id": "pilot_math_2d_v1",
+    "max_document_bytes": 2000000,
+    "max_depth": 64,
+    "max_frames": 600,
+    "max_objects": 64,
+    "max_events": 128,
+    "max_points": 2048,
+    "max_assets": 8,
+    "max_asset_bytes": 67108864,
+    "max_wall_seconds": 180,
+    "max_rss_bytes": 2147483648,
+    "max_scratch_bytes": 3221225472,
+    "max_threads": 2
+  },
+  "preflight": {
+    "min_free_scratch_bytes": 6442450944,
+    "min_available_memory_bytes": 3221225472,
+    "min_effective_cpu_threads": 2,
+    "max_parallel_scene_workers": 1,
+    "setup_separate": true,
+    "max_setup_seconds": 480,
+    "max_installed_plus_cache_bytes": 2147483648,
+    "preview_width": 540,
+    "preview_height": 960,
+    "fps_num": 30,
+    "fps_den": 1,
+    "min_frames": 450,
+    "network_during_render": false,
+    "api_requests": 0,
+    "paid_services": false,
+    "production": false
+  },
+  "enforcement": {
+    "hard_limits": true,
+    "warn_fraction": 0.8,
+    "resource_sample_interval_ms": 200,
+    "process_tree_rss_sum": "conservative sampled RSS; not unique memory; short spikes may be missed",
+    "stop_before_limits_with_margin": true,
+    "measure_install_cache_scratch_separately": true,
+    "unknown_measurement": "BLOCK",
+    "timeout_includes_process_cleanup": true,
+    "actual_worker_preflight_required": true,
+    "approved_budget_required": true
+  },
+  "quality": {
+    "hard": {
+      "exact_frames": true,
+      "full_decode": true,
+      "cfr_pts": true,
+      "sar": "1:1",
+      "codec": "h264",
+      "pix_fmt": "yuv420p",
+      "intended_motion": true,
+      "no_unintended_clipping": true,
+      "rights_traceable_for_development": true,
+      "full_human_playback": true
+    },
+    "proposed_numeric_oracles": {
+      "position_error_native_px_max": 2,
+      "scope": "specific calibrated marker/centroid fixtures only; other motion uses declared oracle and tolerance",
+      "not_calibrated_for_new_pilot": true
+    },
+    "warning": {
+      "rubric_candidate_score_min": 80,
+      "caption_chars_per_second": 20,
+      "scope": "caption metric future narrated stage; silent pilot audio and captions excluded"
+    },
+    "final_release": false
+  }
+}
