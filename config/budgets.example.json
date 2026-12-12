@@ -1,7 +1,13 @@
 {
   "schema_version": "1.0",
-  "status": "PROPOSED_NOT_APPROVED",
-  "approval": null,
+  "status": "USER_APPROVED_PENDING_TARGET_PREFLIGHT",
+  "approval": {
+    "actor": "project_owner",
+    "date": "2026-12-12",
+    "method": "explicit confirmation in project conversation",
+    "scope": "Linux GitHub synthetic development pilot only; production local; no paid services",
+    "approved_proposal_blob": "f059a6d676d3982e571e014213700c59692977f2"
+  },
   "target": {
     "id": "linux_synthetic_dev",
     "scope": "public synthetic development only",
