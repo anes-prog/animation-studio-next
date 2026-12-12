@@ -1,0 +1,25 @@
+name: R04 pilot capacity (no render)
+on:
+  push:
+    branches: ['r04-01/pilot-budget-proposal']
+    paths:
+      - '.github/workflows/r04-pilot-capacity.yml'
+      - 'tools/probe_pilot_capacity.py'
+permissions:
+  contents: read
+jobs:
+  capacity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Record exact source and capacity
+        run: |
+          git rev-parse HEAD
+          git hash-object tools/probe_pilot_capacity.py config/budgets.example.json
+          env -i PATH="$PATH" HOME="$HOME" python tools/probe_pilot_capacity.py
