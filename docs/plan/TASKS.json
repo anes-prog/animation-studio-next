@@ -2,7 +2,7 @@
   "schema_version": 1,
   "role": "public-renderer",
   "plan_version": "1.0",
-  "next_task": "R04.01",
+  "next_task": "N01.01",
   "tasks": [
     {
       "id": "R01.01",
@@ -112,8 +112,13 @@
       "paths": "docs/ACCEPTANCE.md; config/budgets.example.json",
       "implementation": "Turn proposed gate catalog into measured pilot thresholds. Collect target resource ceiling and user approval; set bounds on wall time, RSS, free scratch, frame/object count, threads, request cost (private only). Decide first pilot target and evidence policy. No claims of calibrated metrics without real data.",
       "acceptance": "Written approved budget for next render; pilot target measured; mandatory vs warning thresholds and human review clear.",
-      "status": "PENDING",
-      "evidence": []
+      "status": "COMPLETED",
+      "evidence": [
+        "docs/evidence/R04.01/report.json",
+        "docs/evidence/R04.01/target-capacity.json",
+        "config/budgets.example.json",
+        "docs/ACCEPTANCE.md"
+      ]
     },
     {
       "id": "N01.01",

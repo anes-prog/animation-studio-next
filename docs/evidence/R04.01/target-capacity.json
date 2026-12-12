@@ -1,0 +1,36 @@
+{
+  "source_commit": "b291ed577a88b14d5528fbea75b003958807896d",
+  "run_id": 48907860228,
+  "job_id": 150415335212,
+  "script_blob": "3848046edd057d6a8ec2fa92bb5f7c79b5bc610f",
+  "tested_budget_blob": "1998529addde42351c234549cf343f65e584f7e2",
+  "command": "env -i PATH=\"$PATH\" HOME=\"$HOME\" python tools/probe_pilot_capacity.py",
+  "measurement": {
+    "actual_manim_setup": "NOT_RUN",
+    "actual_render": "NOT_RUN",
+    "affinity_cpus": 4,
+    "arch": "x86_64",
+    "cgroup_available_memory_bounds_bytes": [],
+    "cgroup_cpu_limits": [],
+    "checks": {
+      "approval_recorded": true,
+      "cpu": true,
+      "linux_x86_64": true,
+      "memory": true,
+      "no_paid_or_live": true,
+      "python_312": true,
+      "scratch": true
+    },
+    "effective_available_memory_bytes": 15530598400,
+    "effective_cpu_threads": 4,
+    "ffmpeg": null,
+    "ffprobe": null,
+    "free_scratch_bytes": 94445858816,
+    "host_available_memory_bytes": 15530598400,
+    "os": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+    "python": "3.12.16",
+    "result": "PASS_CAPACITY_SCOPE",
+    "scope": "CAPACITY_ONLY_NOT_RENDERER_READINESS"
+  },
+  "log_excerpt": "2026-12-12T00:43:49.6788896Z R04_CAPACITY_JSON={\"actual_manim_setup\": \"NOT_RUN\", \"actual_render\": \"NOT_RUN\", \"affinity_cpus\": 4, \"arch\": \"x86_64\", \"cgroup_available_memory_bounds_bytes\": [], \"cgroup_cpu_limits\": [], \"checks\": {\"approval_recorded\": true, \"cpu\": true, \"linux_x86_64\": true, \"memory\": true, \"no_paid_or_live\": true, \"python_312\": true, \"scratch\": true}, \"effective_available_memory_bytes\": 15530598400, \"effective_cpu_threads\": 4, \"ffmpeg\": null, \"ffprobe\": null, \"free_scratch_bytes\": 94445858816, \"host_available_memory_bytes\": 15530598400, \"os\": \"Linux-7.0.0-1018-aws-x86_64-with-glibc2.39\", \"python\": \"3.12.16\", \"result\": \"PASS_CAPACITY_SCOPE\", \"scope\": \"CAPACITY_ONLY_NOT_RENDERER_READINESS\"}"
+}
