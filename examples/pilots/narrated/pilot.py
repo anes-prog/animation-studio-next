@@ -5,6 +5,8 @@ import argparse
 import copy
 import json
 import math
+import re
+import wave
 import runpy
 import subprocess
 from fractions import Fraction
@@ -100,6 +102,33 @@ def build_scene(original,timeline):
 def checked_run(args,cwd=None,timeout=120):
     subprocess.run(args,cwd=cwd,check=True,timeout=timeout,stdin=subprocess.DEVNULL)
 
+def loudness(path,pre_filter=""):
+    prefix=pre_filter+"," if pre_filter else ""
+    result=subprocess.run([FF,"-hide_banner","-nostats","-nostdin","-threads","2","-i",str(path),
+        "-map","0:a:0","-af",prefix+"loudnorm=I=-16:TP=-2:LRA=11:print_format=json","-f","null","-"],
+        capture_output=True,text=True,check=True,timeout=30)
+    match=re.search(r'\{\s*"input_i"\s*:.*?\}',result.stderr,re.S)
+    if not match:raise ValueError("LOUDNESS_REPORT_MISSING")
+    report=json.loads(match.group())
+    for k in ("input_i","input_tp","input_lra","input_thresh","target_offset"):
+        if not math.isfinite(float(report[k])):raise ValueError("LOUDNESS_NONFINITE")
+    return report
+
+def master_filter(pad,samples,measured):
+    if type(pad) is not int or not 0<=pad<1600 or type(samples) is not int or not 720000<=samples<=960000:
+        raise ValueError("MASTER_GRID")
+    keys={"measured_I":"input_i","measured_TP":"input_tp","measured_LRA":"input_lra",
+          "measured_thresh":"input_thresh","offset":"target_offset"}
+    values=[]
+    for k,source in keys.items():
+        v=float(measured[source])
+        if not math.isfinite(v):raise ValueError("LOUDNESS_NONFINITE")
+        values.append(k+"="+str(v))
+    prefix=(f"apad=pad_len={pad}," if pad else "")+f"atrim=end_sample={samples}"
+    # Loudnorm can produce different packet timestamps; regenerate from sample indices.
+    return prefix+",loudnorm=I=-16:TP=-2:LRA=11:linear=false:"+":".join(values)+\
+        f",aresample=48000,atrim=end_sample={samples},asetpts=N/SR/TB"
+
 def prepare(artifact,out,revision):
     out.mkdir(parents=True)
     wav=artifact/"audio/narration.wav";manifest=artifact/"audio/manifest.json"
@@ -141,6 +170,9 @@ def verify(artifact,inputs,work,out):
         silent=store.output_path("render_scene","video")
         worker=json.loads(store.output_path("render_scene","report").read_bytes())
         assert worker["sha256"]==digest(silent.read_bytes()) and worker["frame_count"]==n
+        width,height=worker["width"],worker["height"]
+        assert (width,height) in {(540,960),(1080,1920)}
+        scale=width//540
         for name in ("captions.ass","captions.srt","captions.json","timeline.json","phase.json","job.json","input.json"):
             (out/name).write_bytes((inputs/name).read_bytes())
         (out/"font-copyright.txt").write_bytes((inputs/"original_geometry"/"font-copyright.txt").read_bytes())
@@ -150,16 +182,36 @@ def verify(artifact,inputs,work,out):
             "production_approved":False},indent=2)+"\n")
         final=out/"narrated.mp4"
         pad=meta["final_pad_samples"];assert 0<=pad<1600
-        af=(f"apad=pad_len={pad}," if pad else "")+f"atrim=end_sample={n*1600}"
+        prefix=(f"apad=pad_len={pad}," if pad else "")+f"atrim=end_sample={n*1600}"
+        measured=loudness(wav,prefix)
+        af=master_filter(pad,n*1600,measured)
         checked_run([FF,"-v","error","-nostdin","-threads","2","-filter_threads","2","-i",str(silent.resolve()),
           "-i",str(wav.resolve()),"-map","0:v:0","-map","1:a:0","-vf","ass=captions.ass","-af",af,
           "-c:v","libx264","-threads","2","-pix_fmt","yuv420p","-c:a","aac","-ar","48000","-ac","1","-b:a","128k",
           "-movie_timescale","48000","-movflags","+faststart","narrated.mp4"],out)
     streams=json.loads(subprocess.check_output([FP,"-v","error","-show_streams","-of","json",str(final)]))["streams"]
     v=next(s for s in streams if s["codec_type"]=="video");a=next(s for s in streams if s["codec_type"]=="audio")
-    assert (v["width"],v["height"],v["nb_frames"],v["avg_frame_rate"],v["sample_aspect_ratio"],v["pix_fmt"],v["codec_name"])==(540,960,str(n),"30/1","1:1","yuv420p","h264")
+    assert (v["width"],v["height"],v["nb_frames"],v["avg_frame_rate"],v["sample_aspect_ratio"],v["pix_fmt"],v["codec_name"])==(width,height,str(n),"30/1","1:1","yuv420p","h264")
     assert a["sample_rate"]=="48000" and a["channels"]==1 and Fraction(a["time_base"])*int(a["duration_ts"])==Fraction(n,30)
     checked_run([FF,"-v","error","-xerror","-i",str(final),"-f","null","-"])
+    mastered=loudness(final)
+    assert -17<=float(mastered["input_i"])<=-15 and float(mastered["input_tp"])<=-1,(mastered,"A16_LOUDNESS")
+    with wave.open(str(wav),"rb") as pcm:
+        original=np.frombuffer(pcm.readframes(pcm.getnframes()),dtype="<i2").astype(np.float64)
+    decoded=np.frombuffer(subprocess.check_output([FF,"-v","error","-nostdin","-i",str(final),"-map","0:a:0",
+        "-f","s16le","-c:a","pcm_s16le","pipe:1"],timeout=30),dtype="<i2").astype(np.float64)
+    assert len(original)==meta["speech_samples"] and n*1600<=len(decoded)<=n*1600+1023
+    length=1<<(len(original)+len(decoded)-1).bit_length()
+    cross=np.fft.irfft(np.fft.rfft(decoded,n=length)*np.conj(np.fft.rfft(original,n=length)),n=length)
+    lag=int(cross.argmax());lag=lag-length if lag>length//2 else lag
+    corr=float(np.corrcoef(original,decoded[:len(original)])[0,1])
+    assert abs(lag)<=48 and corr>=.95,(lag,corr,"AUDIO_CONTENT_SHIFT")
+    audio_report={"before":measured,"after_aac":mastered,"intended_samples":n*1600,"decoded_samples":len(decoded),
+        "original_samples":len(original),"lag_samples":lag,"waveform_correlation":corr,
+        "loudness_target":"-16 LUFS +/-1; true peak <= -1 dBTP","method":"two-pass dynamic loudnorm; exact sample PTS; post-AAC measurement",
+        "scope":"technical comparison; not listening approval"}
+    (out/"audio-quality.json").write_text(json.dumps(audio_report,indent=2)+"\n")
+
     pts=json.loads(subprocess.check_output([FP,"-v","error","-select_streams","v:0","-show_frames","-show_entries","frame=best_effort_timestamp","-of","json",str(final)]))["frames"]
     assert len(pts)==n and all(Fraction(int(x["best_effort_timestamp"]))*Fraction(v["time_base"])==Fraction(i,30) for i,x in enumerate(pts))
     def screen(p):return (269.5+60*p[0],479.5-60*p[1])
@@ -169,13 +221,30 @@ def verify(artifact,inputs,work,out):
         assert len(xx)>10
         return float(xx.mean()),float(yy.mean()+lo)
     proc=subprocess.Popen([FF,"-v","error","-threads","2","-i",str(final),"-map","0:v:0","-pix_fmt","rgb24","-threads","2","-f","rawvideo","pipe:1"],stdout=subprocess.PIPE)
-    errors=[];graph_errors=[];active=0;sample_frames=[]
+    errors=[];graph_errors=[];active=0;sample_frames=[];native_bounds=[];caption_bounds=[]
     gstart,gend=knots[7][0],knots[8][0]
     sample_ids={knots[1][0],knots[4][0],knots[5][0],(gstart+gend)//2,(knots[9][0]+knots[10][0])//2,n-1}
     try:
         for i in range(n):
-            raw=proc.stdout.read(540*960*3);assert len(raw)==540*960*3
-            f=np.frombuffer(raw,dtype=np.uint8).reshape(960,540,3)
+            raw=proc.stdout.read(width*height*3);assert len(raw)==width*height*3
+            native=np.frombuffer(raw,dtype=np.uint8).reshape(height,width,3)
+            # Native visible-foreground gate and caption interior bounds (no widening for HD).
+            foreground=(native[:,:,0]>40)|(native[:,:,1]>48)|(native[:,:,2]>56)
+            rows=np.flatnonzero(foreground.any(axis=1));cols=np.flatnonzero(foreground.any(axis=0))
+            assert len(rows) and len(cols)
+            b=[int(cols[0]),int(rows[0]),int(cols[-1]),int(rows[-1])]
+            assert 40*scale<=b[0] and b[2]<=450*scale and 90*scale<=b[1] and b[3]<=775*scale,(i,b,"SAFE_AREA")
+            native_bounds.append(b)
+            text_roi=native[665*scale:770*scale]
+            bright=text_roi.min(axis=2)>170
+            on=any(c["start_frame"]<=i<c["end_frame"] for c in captions["cues"])
+            assert bool(bright.any())==on,(i,"NATIVE_CAPTION")
+            if on:
+                yy,xx=np.nonzero(bright)
+                cb=[int(xx.min()),int(yy.min()+665*scale),int(xx.max()),int(yy.max()+665*scale)]
+                assert 45*scale<=cb[0] and cb[2]<450*scale and 665*scale<=cb[1] and cb[3]<765*scale,(i,cb)
+                caption_bounds.append(cb)
+            f=native if scale==1 else np.asarray(Image.fromarray(native).resize((540,960),Image.Resampling.BOX))
             theta=phase_at(knots,i)
             expected=screen(world([CX+R*math.cos(theta),CY+R*math.sin(theta)]))
             errors.append(math.dist(marker(f,170,380),expected))
@@ -197,7 +266,11 @@ def verify(artifact,inputs,work,out):
     sheet=Image.new("RGB",(270*len(sample_frames),480))
     for i,im in enumerate(sample_frames):sheet.paste(im,(270*i,0))
     sheet.save(out/"contact.jpg",quality=90)
-    report={"scope":"fresh native Manim visual plus extended real speech and captions; development candidate","source_commit":meta["revision"],
+    def combined(bounds):
+        return [min(b[0] for b in bounds),min(b[1] for b in bounds),max(b[2] for b in bounds),max(b[3] for b in bounds)]
+    report={"scope":"fresh native Manim visual plus extended real speech and mastered captions; development candidate","source_commit":meta["revision"],
+      "width":width,"height":height,"native_foreground_bounds":combined(native_bounds),"native_caption_bounds":combined(caption_bounds),
+      "native_safe_area_all_frames":"PASS","audio_quality":audio_report,
       "video_sha256":digest(final.read_bytes()),"audio_sha256":meta["audio_sha256"],"frame_count":n,"duration_seconds":n/30,
       "speech_seconds":meta["speech_samples"]/48000,"final_pad_samples":pad,
       "timing_method":"predicted","independent_acoustic_alignment":"NOT_RUN","human_playback":"NOT_RUN",

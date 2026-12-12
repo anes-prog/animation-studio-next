@@ -22,3 +22,12 @@ class NarratedPlanTests(unittest.TestCase):
         self.assertLess(a[0],b[0]);self.assertLess(b[0],c[0])
         self.assertAlmostEqual(P["graph_point"](.125)[1]-a[1],1.45*.84)
         self.assertAlmostEqual(P["graph_point"](.625)[1]-a[1],1.45*.84)
+
+    def test_master_filter_exact_sample_grid(self):
+        m={"input_i":"-25.26","input_tp":"-7.23","input_lra":"1.1","input_thresh":"-35.66","target_offset":"0.69"}
+        out=P["master_filter"](546,774400,m)
+        self.assertIn("apad=pad_len=546,atrim=end_sample=774400",out)
+        self.assertTrue(out.endswith("aresample=48000,atrim=end_sample=774400,asetpts=N/SR/TB"))
+        with self.assertRaisesRegex(ValueError,"MASTER_GRID"):P["master_filter"](1600,774400,m)
+        m["input_i"]="nan"
+        with self.assertRaisesRegex(ValueError,"LOUDNESS_NONFINITE"):P["master_filter"](546,774400,m)

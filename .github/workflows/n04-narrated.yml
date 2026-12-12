@@ -1,4 +1,4 @@
-name: N04 fresh narrated visual integration
+name: N04 fresh narrated HD and audio mastering qualification
 on:
   push:
     branches: ['n04-04/narrated-preview']
@@ -72,7 +72,7 @@ jobs:
           REV=$(git rev-parse HEAD)
           echo "40050c0ba294dc1d3303355738b5e038cf736b8ae1b189f25d79cdf8dd0a5210  $RUNNER_TEMP/extended/audio/manifest.json" | sha256sum -c -
           sudo unshare --net --setgid "$(id -g)" --setuid "$(id -u)" env -i HOME="$RUNNER_TEMP/narrated-home" PATH="/usr/bin:/bin" LANG=C.UTF-8 taskset -c "$CPUSET" "$PY" -I examples/pilots/narrated/pilot.py prepare "$RUNNER_TEMP/extended" "$RUNNER_TEMP/narrated-input" "$REV"
-          sudo unshare --net --setgid "$(id -g)" --setuid "$(id -u)" env -i HOME="$RUNNER_TEMP/narrated-home" PATH="/usr/bin:/bin" LANG=C.UTF-8 taskset -c "$CPUSET" "$PY" -I -m animation_studio.engines.manim_ce.supervisor "$RUNNER_TEMP/narrated-input/job.json" --work-dir "$RUNNER_TEMP/narrated-work" --lock-file profiles/math-2d/uv.lock --renderer-commit "$REV" --development-probe --resolution preview
+          sudo unshare --net --setgid "$(id -g)" --setuid "$(id -u)" env -i HOME="$RUNNER_TEMP/narrated-home" PATH="/usr/bin:/bin" LANG=C.UTF-8 taskset -c "$CPUSET" "$PY" -I -m animation_studio.engines.manim_ce.supervisor "$RUNNER_TEMP/narrated-input/job.json" --work-dir "$RUNNER_TEMP/narrated-work" --lock-file profiles/math-2d/uv.lock --renderer-commit "$REV" --development-probe --resolution final
           timeout 180 sudo unshare --net --setgid "$(id -g)" --setuid "$(id -u)" env -i HOME="$RUNNER_TEMP/narrated-home" PATH="/usr/bin:/bin" LANG=C.UTF-8 OPENBLAS_NUM_THREADS=2 OMP_NUM_THREADS=2 taskset -c "$CPUSET" "$PY" -I examples/pilots/narrated/pilot.py verify "$RUNNER_TEMP/extended" "$RUNNER_TEMP/narrated-input" "$RUNNER_TEMP/narrated-work" "$RUNNER_TEMP/narrated-evidence"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
