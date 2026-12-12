@@ -2,7 +2,7 @@
   "schema_version": 1,
   "role": "public-renderer",
   "plan_version": "1.0",
-  "next_task": "N02.01",
+  "next_task": "N02.02",
   "tasks": [
     {
       "id": "R01.01",
@@ -202,8 +202,12 @@
       "paths": "src/animation_studio/engines/manim_ce/",
       "implementation": "Compile validated objects/actions into Manim Scene via trusted handlers; no eval/exec; frame_width/frame_height and pixel aspect configured; worker with clean env, bounded timeout/process tree, controlled temp cwd; export exact segment and manifest. Use preview profile 540x960, final 1080x1920, 30fps.",
       "acceptance": "Real segment from generic contract; exact frame count verified; no API; no untrusted code; failure typed and logs bounded.",
-      "status": "PENDING",
-      "evidence": []
+      "status": "COMPLETED",
+      "evidence": [
+        "docs/evidence/N02.01/report.json",
+        "docs/evidence/N02.01/test-log.txt",
+        "docs/MANIM_WORKER.md"
+      ]
     },
     {
       "id": "N02.02",
