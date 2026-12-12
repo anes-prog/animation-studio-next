@@ -3,10 +3,10 @@
   "project": "Animation Studio Next",
   "date": "2026-12-12",
   "plan_version": "1.0",
-  "status": "R04_DEVELOPMENT_BUDGET_APPROVED",
+  "status": "N01_CLI_FOUNDATION_COMPLETE",
   "next_milestone": "N01",
-  "next_task": "N01.01",
-  "implementation_status": "RESEARCH_AND_PREFLIGHT",
+  "next_task": "N01.02",
+  "implementation_status": "IMPLEMENTATION_IN_PROGRESS",
   "approved_profiles": [],
   "paid_services_allowed": false,
   "publication_allowed": false,
@@ -50,6 +50,13 @@
       "result": "PASS_APPROVED_BUDGET_AND_CAPACITY_SCOPE",
       "run_id": 48907860228,
       "evidence": "docs/evidence/R04.01/report.json"
+    },
+    {
+      "task": "N01.01",
+      "scope": "actual installed CLI Linux; 17 targeted plus 32 affected contract regression tests",
+      "result": "PASS_CLI_FOUNDATION_SCOPE",
+      "run_id": 48910928260,
+      "evidence": "docs/evidence/N01.01/report.json"
     }
   ],
   "rendered_videos": [
@@ -82,7 +89,7 @@
     "R02": "COMPLETED",
     "R03": "COMPLETED",
     "R04": "COMPLETED",
-    "N01": "PENDING",
+    "N01": "IN_PROGRESS",
     "N02": "PENDING",
     "N03": "PENDING",
     "N04": "PENDING",
@@ -94,5 +101,5 @@
   },
   "role": "public-renderer",
   "task_registry": "docs/plan/TASKS.json",
-  "note": "Public R04.01 complete in approved budget/capacity scope. FFmpeg/ffprobe absent on measured fresh runner and Manim setup not run. Actual render blocked until implementation, setup and fresh preflight. Integrated next C04.01; public N01.01. No production approval."
+  "note": "Package and read-only CLI implemented; renderer/resume/verify intentionally blocked. Next N01.02 semantic validator. No production profile, live API, publication or scheduler approved."
 }
