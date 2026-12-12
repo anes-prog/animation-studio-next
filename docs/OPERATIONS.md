@@ -19,3 +19,6 @@ Windows: native Job Object has kill-on-close, job commit memory ceiling and two-
 
 ## Acceptance
 Record actual platform runs, OS/compiler/FFmpeg and Python versions, artifact and source hashes, resource measurements, regression test counts and any platform-specific skips/failures. A Windows wheel listing or passing mock is not evidence of Windows rendering. No automatic installation of untrusted binaries, paid requests, publication or production approval. The existing Linux synthetic budget ceilings are used conservatively for the explicit Windows qualification experiment, not a general Windows production budget.
+
+## Accepted development qualification
+Both actual native platform jobs passed on the same corrected commit (run 48976054610). See [N03.02 evidence](evidence/N03.02/report.json). Windows remains geometry-only, not production or personal-device qualification. Next N04.01 CPU TTS.

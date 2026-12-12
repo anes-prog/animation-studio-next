@@ -2,7 +2,7 @@
   "schema_version": 1,
   "role": "public-renderer",
   "plan_version": "1.0",
-  "next_task": "N03.02",
+  "next_task": "N04.01",
   "tasks": [
     {
       "id": "R01.01",
@@ -271,8 +271,14 @@
       "paths": "tools/bootstrap.ps1; tools/bootstrap.sh; docs/OPERATIONS.md",
       "implementation": "Implement native Windows/Linux path/lock/process-tree/cancellation behavior; OS-specific system setup steps, no sudo by default; local CLI same interface as CI. Docker optional only after benchmark shows benefit, digest pinned; no mandatory GHCR.",
       "acceptance": "Run minimal actual clip on Windows and Linux or mark target blocked; record resource differences and install instructions. No portability claim from mocks.",
-      "status": "PENDING",
-      "evidence": []
+      "status": "COMPLETED",
+      "evidence": [
+        "docs/evidence/N03.02/report.json",
+        "docs/evidence/N03.02/windows-report.json",
+        "docs/evidence/N03.02/windows-test-log.txt",
+        "docs/evidence/N03.02/linux-test-log.txt",
+        "docs/OPERATIONS.md"
+      ]
     },
     {
       "id": "N04.01",
