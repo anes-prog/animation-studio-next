@@ -12,6 +12,7 @@ from ..engines.registry import MATH_2D
 from ..engines.preflight import lock_digest,linux_capacity
 from ..contracts.semantic import resource
 from .locks import StoreError,require,plain
+from .portability import native_profile,clean_env
 
 # Core runtime is separate from the reviewed native uv lock. Exact versions
 # from the accepted N02 environment; distribution hashes are not pinned here.
@@ -31,7 +32,7 @@ def sha(path):
 
 def profile_for(name):
     require(name==MATH_2D.id,"PROFILE_NOT_QUALIFIED",3)
-    return MATH_2D
+    return native_profile(MATH_2D)
 
 def read_profile(directory,profile):
     directory=Path(directory).absolute()
@@ -53,21 +54,33 @@ def system_inventory(profile,root):
     p=resource("budgets.example.json")["preflight"]
     require(platform.system()==profile.platform and platform.machine()==profile.architecture,"UNSUPPORTED_PLATFORM",3)
     require(sys.version_info[:2]==profile.python,"PYTHON_3_12_REQUIRED",4)
-    cpu,mem=linux_capacity()
+    if profile.platform=="Windows":
+        from .windows_job import capacity
+        cpu,mem=capacity()
+    else:
+        cpu,mem=linux_capacity()
     require(cpu is not None and cpu>=p["min_effective_cpu_threads"],"CPU_UNKNOWN_OR_INSUFFICIENT",5)
     require(mem is not None and mem>=p["min_available_memory_bytes"],"MEMORY_UNKNOWN_OR_INSUFFICIENT",5)
     require(shutil.disk_usage(root).free>=p["min_free_scratch_bytes"]+p["max_installed_plus_cache_bytes"],"SETUP_DISK_RESERVE_INSUFFICIENT",5)
-    env={"PATH":SYSTEM_PATH,"LANG":"C.UTF-8"}
+    env=clean_env(root,root,media=True) if profile.platform=="Windows" else {"PATH":SYSTEM_PATH,"LANG":"C.UTF-8"}
     def probe(name,argv,missing):
         try:
             return subprocess.check_output(argv,env=env,stderr=subprocess.STDOUT,timeout=8,text=True).splitlines()[0]
         except (OSError,subprocess.SubprocessError,IndexError) as exc:
             raise StoreError(4,missing) from exc
     details={}
-    for name in ("ffmpeg","ffprobe","pkg-config","fc-match","gcc","g++","make"):
-        path=shutil.which(name,path=SYSTEM_PATH)
+    names=("ffmpeg","ffprobe") if profile.platform=="Windows" else ("ffmpeg","ffprobe","pkg-config","fc-match","gcc","g++","make")
+    for name in names:
+        path=shutil.which(name,path=env["PATH"])
         require(path is not None,"SYSTEM_MISSING_"+name.upper().replace("-","_"),4)
         details[name]=probe(name,[path,"-version" if name in ("ffmpeg","ffprobe") else "--version"],"SYSTEM_PROBE_FAILED_"+name.upper())
+    if profile.platform=="Windows":
+        details["python"]=platform.python_version()
+        details["python_sha256"]=sha(Path(sys.executable).resolve())
+        details["platform"]="Windows-"+platform.machine()
+        details["os_release"]=platform.version()
+        details["native_bindings"]="binary_wheels_import_probe_required"
+        return details
     for lib in ("cairo","pango","pangocairo"):
         details[lib]=probe(lib,["/usr/bin/pkg-config","--modversion",lib],"SYSTEM_MISSING_"+lib.upper()+"_DEV")
     font=Path("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf")

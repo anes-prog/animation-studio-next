@@ -14,6 +14,7 @@ from .cache import owned_root,owned_dir,bytes_used,clear_owned_cache
 from .locks import StoreError,JobLock,require,plain
 from .manifest import digest,encode
 from .store import atomic_write
+from .portability import clean_env,python_path
 from ..contracts.semantic import resource
 
 PROBE="""import json,importlib.metadata as m
@@ -22,10 +23,21 @@ from animation_studio.engines.registry import MATH_2D
 print(json.dumps({d.metadata['Name'].lower().replace('_','-'):d.version for d in m.distributions()},sort_keys=True))
 """
 
+def windows_sync_flags(allowed):
+    """srt 3.5.3 is source-only in the reviewed lock; native wheels remain mandatory."""
+    require(allowed.get("srt")=="3.5.3","WINDOWS_SRT_PIN_MISMATCH",4)
+    return [arg for name in sorted(allowed) if name!="srt" for arg in ("--no-build-package",name)]
+
 def command(argv,env,root,deadline,cap):
     require(time.monotonic()<deadline,"SETUP_TIMEOUT",5)
-    p=subprocess.Popen(argv,env=env,cwd=root,stdin=subprocess.DEVNULL,
-        stdout=subprocess.PIPE,stderr=subprocess.STDOUT,start_new_session=True)
+    job=None
+    if os.name=="nt":
+        from .windows_job import WindowsJob
+        job=WindowsJob(argv,cwd=root,env=env,memory_bytes=2*1024**3,threads=2)
+        p=job.proc
+    else:
+        p=subprocess.Popen(argv,env=env,cwd=root,stdin=subprocess.DEVNULL,
+            stdout=subprocess.PIPE,stderr=subprocess.STDOUT,start_new_session=True)
     data=bytearray()
     def drain():
         for chunk in iter(lambda:p.stdout.read(4096),b""):
@@ -37,10 +49,21 @@ def command(argv,env,root,deadline,cap):
             require(bytes_used(root)<cap,"SETUP_STORAGE_GUARD",5)
             time.sleep(.2)
     finally:
-        try: os.killpg(p.pid,signal.SIGKILL)
-        except ProcessLookupError: pass
+        if job is not None:
+            job.close()
+        else:
+            try: os.killpg(p.pid,signal.SIGKILL)
+            except ProcessLookupError: pass
         p.wait(timeout=5);t.join(timeout=5);p.stdout.close()
-    require(p.returncode==0,"SETUP_COMMAND_FAILED_"+Path(argv[0]).name.upper().replace("-","_"),4)
+    if p.returncode!=0:
+        # Local owned diagnostic only; never echo arbitrary native output in the CLI.
+        # Public synthetic CI can read the bounded log explicitly.
+        stage="NATIVE_IMPORT_PROBE"
+        if Path(argv[0]).stem.lower()=="uv":
+            stage={"--version":"UV_VERSION","sync":"UV_SYNC"}.get(argv[1],"UV_OTHER")
+            if argv[1]=="pip": stage="UV_PIP_"+str(argv[2]).upper()
+        atomic_write(root/"setup-failure.log",bytes(data))
+        raise StoreError(4,"SETUP_COMMAND_FAILED_"+stage+"_EXIT_"+str(p.returncode))
     require(bytes_used(root)<=cap,"SETUP_STORAGE_LIMIT",5)
     return data.decode("utf-8",errors="replace").strip()
 
@@ -75,7 +98,7 @@ def setup(*,profile_id,profile_dir,root_path,uv_path,wheel_path,offline=False,sl
     root=owned_root(root_path)
     with JobLock(root/"setup.lock"):
         cache=owned_dir(root,"cache");home=owned_dir(root,"home");temp=owned_dir(root,"tmp")
-        env={"PATH":"/usr/bin:/bin","HOME":str(home),"TMPDIR":str(temp),"LANG":"C.UTF-8",
+        env={**clean_env(home,temp,media=True),
              "UV_CACHE_DIR":str(cache),"UV_NO_PROGRESS":"1","UV_NO_CONFIG":"1",
              "UV_NO_MANAGED_PYTHON":"1","UV_LINK_MODE":"copy","UV_OFFLINE":"1" if offline else "0",
              "UV_DEFAULT_INDEX":"https://pypi.org/simple","OPENBLAS_NUM_THREADS":"2","OMP_NUM_THREADS":"2"}
@@ -85,7 +108,7 @@ def setup(*,profile_id,profile_dir,root_path,uv_path,wheel_path,offline=False,sl
         fingerprint=digest(encode(identity))
         envdir=root/("env-"+slot)
         receipt=envdir/"setup-receipt.json"
-        python=envdir/"venv/bin/python"
+        python=python_path(envdir)
         if envdir.exists() or envdir.is_symlink():
             plain(envdir,directory=True)
             require(receipt.is_file(),"INCOMPLETE_ENVIRONMENT_USE_NEW_OWNED_ROOT",8)
@@ -104,10 +127,12 @@ def setup(*,profile_id,profile_dir,root_path,uv_path,wheel_path,offline=False,sl
             read_profile(project,profile)
             env["UV_PROJECT_ENVIRONMENT"]=str(envdir/"venv")
             flag=["--offline"] if offline else []
+            sync_flag=flag+windows_sync_flags(allowed) if os.name=="nt" else flag
+            wheel_flag=flag+["--no-build"] if os.name=="nt" else flag
             command([str(uv),"sync","--locked","--no-dev","--no-managed-python","--python",sys.executable,
-                     "--project",str(project),*flag],env,root,deadline,cap)
+                     "--project",str(project),*sync_flag],env,root,deadline,cap)
             # Install exact core runtime pins and trusted local wheel, no resolver-selected transitives.
-            command([str(uv),"pip","install","--no-deps","--python",str(python),*flag,
+            command([str(uv),"pip","install","--no-deps","--python",str(python),*wheel_flag,
                      *[n+"=="+v for n,v in sorted(CORE.items())],str(wheel)],env,root,deadline,cap)
             read_profile(project,profile)
             packages=inspect_environment(python,allowed,env,root,deadline,cap,uv)

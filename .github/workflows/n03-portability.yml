@@ -1,0 +1,81 @@
+name: N03 native platform qualification
+on:
+  push:
+    branches: ['n03-02/platform-portability']
+    paths:
+      - '.github/workflows/n03-portability.yml'
+      - 'src/animation_studio/**'
+      - 'tests/**'
+      - 'tools/bootstrap.*'
+      - 'tools/verify_n03_02.py'
+permissions:
+  contents: read
+concurrency:
+  group: n03-portable-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  qualification:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2025]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Exact sources and regression
+        shell: bash
+        run: |
+          python -m pip install --disable-pip-version-check .
+          python -m compileall -q src tests
+          git diff --check 893f520fd6d6c4d0375d274433981b69a08baec9 HEAD
+          git rev-parse HEAD
+          git hash-object src/animation_studio/runtime/{portability,windows_job,profiles,setup}.py src/animation_studio/engines/preflight.py src/animation_studio/engines/manim_ce/{supervisor,worker}.py tests/runtime/{test_portability,test_setup}.py tools/bootstrap.{sh,ps1} tools/verify_n03_02.py profiles/math-2d/uv.lock
+          python --version
+          for suite in runtime engines contracts unit; do
+            python -m unittest discover -s "tests/$suite" -p 'test_*.py' -v
+          done
+          python -m unittest discover -s tests -p 'test_protocol*_v1.py' -v
+          mkdir -p wheel-test
+          python -m pip wheel --disable-pip-version-check --no-deps -w wheel-test .
+          python -m pip install --disable-pip-version-check uv==0.10.0
+      - name: Linux system prerequisites (CI only)
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          timeout 240 bash -euc 'sudo apt-get update -qq; sudo apt-get install -y --no-install-recommends build-essential python3-dev pkg-config libcairo2-dev libpango1.0-dev ffmpeg fontconfig fonts-dejavu-core'
+      - name: Windows media prerequisites (CI only)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          if (-not (Get-Command ffmpeg -ErrorAction SilentlyContinue)) {
+            choco install ffmpeg --version=7.1.1 --yes --no-progress
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+          # Prefer the real binaries over Chocolatey shims for the sanitized child PATH.
+          $bin = Get-ChildItem 'C:/ProgramData/chocolatey/lib/ffmpeg/tools' -Recurse -Filter ffmpeg.exe -ErrorAction SilentlyContinue | Where-Object { Test-Path (Join-Path $_.Directory.FullName 'ffprobe.exe') } | Select-Object -First 1
+          if ($bin) {
+            $bin.Directory.FullName | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+            $env:PATH = $bin.Directory.FullName + ';' + $env:PATH
+          }
+          Get-Command ffmpeg,ffprobe
+          ffmpeg -version | Select-Object -First 1
+      - name: Native bootstrap and actual render
+        shell: pwsh
+        run: |
+          $root = Join-Path $env:RUNNER_TEMP 'n03 platform probe'
+          $wheel = (Get-Item 'wheel-test/animation_studio_next-0.1.0-py3-none-any.whl').FullName
+          python tools/verify_n03_02.py $root $wheel (git rev-parse HEAD)
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: n03-02-${{ matrix.os }}
+          path: ${{ runner.temp }}/n03 platform probe/evidence/
+          if-no-files-found: error
+          retention-days: 30

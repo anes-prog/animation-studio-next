@@ -64,8 +64,11 @@ def render(mode="preview"):
 
 def main():
     # Limit inherited CPU affinity for worker and all encoder descendants.
-    cpus=sorted(os.sched_getaffinity(0))
-    os.sched_setaffinity(0,set(cpus[:2]))
+    if os.name=="posix":
+        cpus=sorted(os.sched_getaffinity(0))
+        os.sched_setaffinity(0,set(cpus[:2]))
+    elif os.name!="nt":
+        raise RuntimeError("unsupported platform")
     mode=sys.argv[3] if len(sys.argv)>3 else "preview"
     render(mode)
     verify_media(sys.argv[1],sys.argv[2],mode)

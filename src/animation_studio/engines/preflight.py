@@ -75,7 +75,11 @@ def lock_digest(path):
 
 def inspect(profile: Profile, *, lock_file=None, scratch_dir=None):
     system=platform.system()
-    cpu,memory=linux_capacity() if system=="Linux" else (None,None)
+    if system=="Windows":
+        from ..runtime.windows_job import capacity
+        cpu,memory=capacity()
+    else:
+        cpu,memory=linux_capacity() if system=="Linux" else (None,None)
     try:
         scratch=Path(scratch_dir) if scratch_dir is not None else Path.cwd()
         disk=shutil.disk_usage(scratch).free if scratch.is_dir() else None
