@@ -16,4 +16,4 @@ Detailed public tasks: [IMPLEMENTATION_PLAN](plan/IMPLEMENTATION_PLAN.md), [TASK
 | N07 | Measured capability expansion (optional candidates may defer) |
 | N08 | Ten varied private candidates, local batch and resume |
 | N09 | Private publisher and explicitly authorized scheduling |
-No paid services, scheduling or publishing without separate approval. N00 is only foundation. Next R01.01. No implementation or tests have run as a result of writing this plan. Production on local or permitted runtime; public CI synthetic software tests only.
+No paid services, scheduling or publishing without separate approval. N00 is the foundation. Consult PROJECT_STATE.json and TASKS.json for current progress and evidence; the roadmap itself is not execution evidence. Production on local or permitted runtime; public CI synthetic software tests only.
