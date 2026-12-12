@@ -12,7 +12,7 @@ from unittest.mock import patch
 from animation_studio.runtime.portability import native_profile,clean_env,python_path
 from animation_studio.engines.registry import MATH_2D
 from animation_studio.runtime.locks import StoreError
-from animation_studio.runtime.setup import command
+from animation_studio.runtime.setup import command,windows_sync_flags
 
 class PortableTests(unittest.TestCase):
     def test_candidate_does_not_change_default_registry(self):
@@ -21,6 +21,18 @@ class PortableTests(unittest.TestCase):
         self.assertEqual(p.lock_sha256,MATH_2D.lock_sha256)
         self.assertEqual(MATH_2D.platform,"Linux")
         self.assertEqual(p.status,"candidate")
+    def test_windows_source_only_exception_is_exact(self):
+        allowed={"srt":"3.5.3","manim":"0.22.1","pycairo":"1.29.2"}
+        self.assertEqual(windows_sync_flags(allowed),["--no-build-package","manim","--no-build-package","pycairo"])
+        with self.assertRaises(StoreError): windows_sync_flags({**allowed,"srt":"3.5.4"})
+    def test_failed_command_reports_phase_and_bounded_log(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p=Path(tmp)
+            with self.assertRaises(StoreError) as e:
+                command([sys._base_executable,"-I","-c","print('x'*100000);raise SystemExit(17)"],
+                        clean_env(p,p),p,time.monotonic()+10,1024**2)
+            self.assertEqual(e.exception.reason,"SETUP_COMMAND_FAILED_NATIVE_IMPORT_PROBE_EXIT_17")
+            self.assertEqual((p/"setup-failure.log").stat().st_size,65536)
     def test_venv_paths_and_clean_environment(self):
         with tempfile.TemporaryDirectory(prefix="studio path ") as tmp,patch.dict(os.environ,{"GEMINI_API_KEY":"synthetic_canary"}):
             p=Path(tmp)

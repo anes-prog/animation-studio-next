@@ -23,6 +23,11 @@ from animation_studio.engines.registry import MATH_2D
 print(json.dumps({d.metadata['Name'].lower().replace('_','-'):d.version for d in m.distributions()},sort_keys=True))
 """
 
+def windows_sync_flags(allowed):
+    """srt 3.5.3 is source-only in the reviewed lock; native wheels remain mandatory."""
+    require(allowed.get("srt")=="3.5.3","WINDOWS_SRT_PIN_MISMATCH",4)
+    return [arg for name in sorted(allowed) if name!="srt" for arg in ("--no-build-package",name)]
+
 def command(argv,env,root,deadline,cap):
     require(time.monotonic()<deadline,"SETUP_TIMEOUT",5)
     job=None
@@ -50,7 +55,15 @@ def command(argv,env,root,deadline,cap):
             try: os.killpg(p.pid,signal.SIGKILL)
             except ProcessLookupError: pass
         p.wait(timeout=5);t.join(timeout=5);p.stdout.close()
-    require(p.returncode==0,"SETUP_COMMAND_FAILED_"+Path(argv[0]).name.upper().replace("-","_"),4)
+    if p.returncode!=0:
+        # Local owned diagnostic only; never echo arbitrary native output in the CLI.
+        # Public synthetic CI can read the bounded log explicitly.
+        stage="NATIVE_IMPORT_PROBE"
+        if Path(argv[0]).stem.lower()=="uv":
+            stage={"--version":"UV_VERSION","sync":"UV_SYNC"}.get(argv[1],"UV_OTHER")
+            if argv[1]=="pip": stage="UV_PIP_"+str(argv[2]).upper()
+        atomic_write(root/"setup-failure.log",bytes(data))
+        raise StoreError(4,"SETUP_COMMAND_FAILED_"+stage+"_EXIT_"+str(p.returncode))
     require(bytes_used(root)<=cap,"SETUP_STORAGE_LIMIT",5)
     return data.decode("utf-8",errors="replace").strip()
 
@@ -114,11 +127,12 @@ def setup(*,profile_id,profile_dir,root_path,uv_path,wheel_path,offline=False,sl
             read_profile(project,profile)
             env["UV_PROJECT_ENVIRONMENT"]=str(envdir/"venv")
             flag=["--offline"] if offline else []
-            if os.name=="nt": flag.append("--no-build")
+            sync_flag=flag+windows_sync_flags(allowed) if os.name=="nt" else flag
+            wheel_flag=flag+["--no-build"] if os.name=="nt" else flag
             command([str(uv),"sync","--locked","--no-dev","--no-managed-python","--python",sys.executable,
-                     "--project",str(project),*flag],env,root,deadline,cap)
+                     "--project",str(project),*sync_flag],env,root,deadline,cap)
             # Install exact core runtime pins and trusted local wheel, no resolver-selected transitives.
-            command([str(uv),"pip","install","--no-deps","--python",str(python),*flag,
+            command([str(uv),"pip","install","--no-deps","--python",str(python),*wheel_flag,
                      *[n+"=="+v for n,v in sorted(CORE.items())],str(wheel)],env,root,deadline,cap)
             read_profile(project,profile)
             packages=inspect_environment(python,allowed,env,root,deadline,cap,uv)

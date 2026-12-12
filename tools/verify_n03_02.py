@@ -33,8 +33,15 @@ def main():
               "-Uv",uv,"-Wheel",a.wheel,"-Root",owned]
     else:
         args=["bash",repo/"tools/bootstrap.sh",sys.executable,uv,a.wheel,owned]
-    cold=json.loads(run(args,timeout=490).splitlines()[-1])
-    warm=json.loads(run(args,timeout=490).splitlines()[-1])
+    try:
+        cold=json.loads(run(args,timeout=490).splitlines()[-1])
+        warm=json.loads(run(args,timeout=490).splitlines()[-1])
+    except subprocess.CalledProcessError:
+        # This driver is only for public synthetic qualification. No secrets or real jobs.
+        log=owned/"setup-failure.log"
+        if log.is_file():
+            print("N03_SETUP_FAILURE_LOG="+log.read_bytes()[:65536].decode("utf-8",errors="replace"),flush=True)
+        raise
     assert cold["status"]=="installed" and warm["status"]=="reused"
     assert cold["fingerprint"]==warm["fingerprint"] and cold["packages"]==warm["packages"]
     assert warm["install_commands"]==0
