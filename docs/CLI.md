@@ -23,3 +23,6 @@ The tested [local checkpoint API](RUN_STORE.md) implements content hashes, exclu
 
 ## N02.01 explicit development worker
 See [Manim worker](MANIM_WORKER.md). The dedicated synthetic supervisor has rendered a real preview with a verified frame grid. General CLI `render`, `resume`, `verify` remain blocked until integration; generic doctor readiness is not proof of this dedicated probe's capability. No production profile approved.
+
+## N03.01 profile setup
+See [automatic profile setup and owned cache](PROFILE_SETUP.md). Explicit `python -m animation_studio.runtime.setup` prepares or reuses a verified math-2d Linux development environment and returns the interpreter path. The renderer never installs packages. Actual cold/warm/offline setup and isolated-network synthetic render are recorded in N03.01 evidence. General CLI integration, Windows and production approval remain pending.
