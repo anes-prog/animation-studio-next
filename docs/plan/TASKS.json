@@ -2,7 +2,7 @@
   "schema_version": 1,
   "role": "public-renderer",
   "plan_version": "1.0",
-  "next_task": "N01.02",
+  "next_task": "N01.03",
   "tasks": [
     {
       "id": "R01.01",
@@ -150,8 +150,12 @@
       "paths": "src/animation_studio/contracts/; tests/contracts/",
       "implementation": "Validate JSON before creating output; reject duplicate keys, extra fields, NaN/Infinity, oversized docs, absolute/traversal paths, unknown IDs, cycles, overlapping writes, nonfinite geometry, invalid time/asset/capability/budget. Use typed operation dispatch; strict errors with JSON pointer.",
       "acceptance": "Negative fixtures A01–A05; two structurally different valid scenes accepted; no topic-specific beat counts.",
-      "status": "PENDING",
-      "evidence": []
+      "status": "COMPLETED",
+      "evidence": [
+        "docs/evidence/N01.02/report.json",
+        "docs/evidence/N01.02/test-log.txt",
+        "docs/SEMANTIC_VALIDATION.md"
+      ]
     },
     {
       "id": "N01.03",
