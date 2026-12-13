@@ -1,0 +1,43 @@
+{
+  "task": "N08.01",
+  "status": "VERIFIED_SYNTHETIC_RESUME_CANDIDATE",
+  "tested_commit": "c901901afd68915f0ebe14b08d42e07bb54f8a51",
+  "ci": {
+    "run_id": 49091498510,
+    "job_id": 151008834586,
+    "passed": 48,
+    "skipped": 2,
+    "failed": 0,
+    "artifact_id": 16665814823,
+    "archive_sha256": "2e0b513254b82bd614467f4cff626d18a48b5dbed88eb67cf26a4b0e73aa046d"
+  },
+  "actual": {
+    "initial_new_scenes": 1,
+    "resume_new_scenes": 3,
+    "resume_reused": [
+      "render-translation"
+    ],
+    "repeat_new_scenes": 0,
+    "repeat_reused": [
+      "render-translation",
+      "render-orbit",
+      "render-path",
+      "render-combined"
+    ],
+    "final_sha256": "5e6e81e3afc821b8fe7bed69f159d3921aac347a46d6070609192bd8a65a63e3",
+    "frames": 1920,
+    "duration_seconds": 64,
+    "width": 1080,
+    "height": 1920,
+    "audio_lufs": -15.99,
+    "full_decode": "PASS",
+    "all_pts": "PASS",
+    "output_hash_repeat": "MATCH",
+    "run_directory_bytes": 4620387
+  },
+  "limits": [
+    "Controlled pause, not sudden host-death process cleanup; crash marker and corrupt checkpoint tests synthetic.",
+    "Linux synthetic only; Windows batch, cross-root concurrency, aggregate media RSS, human review, private dispatch and upstream acceptance pending."
+  ],
+  "production_approved": false
+}
