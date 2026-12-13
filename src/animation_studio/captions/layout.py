@@ -101,6 +101,64 @@ def layout(speech,measure):
             "timing_methods":sorted(set(w.method for w in intervals)),"frame_count":ceil_frame(speech.sample_count),
             "safe_area":list(SAFE),"font_size":FONT_SIZE,"cues":cues,"warnings":[{"cue":i+1,"codes":c["warnings"]} for i,c in enumerate(cues) if c["warnings"]]}
 
+
+def phrase_cues(text,word_ids,measure,start_frame,speech_end_frame,end_frame):
+    """Bounded sub-cues using actual phrase boundaries; estimated internal timing.
+
+    No word alignment is invented. Prefer existing single cue, otherwise
+    partition by measured width, punctuation and reading load. Allocate internal
+    boundaries proportionally to character weights over the spoken interval.
+    Authored pause belongs only to the final cue.
+    """
+    words=tokens(text);n=len(words)
+    need(1<=n<=20 and len(word_ids)==n and len(set(word_ids))==n,"PHRASE_CAPTION_WORDS")
+    need(all(type(v) is int for v in (start_frame,speech_end_frame,end_frame))
+         and 0<=start_frame<speech_end_frame<=end_frame,"PHRASE_CAPTION_TIMING")
+    weights=[len(w)+1 for w in words];prefix=[0]
+    for w in weights:prefix.append(prefix[-1]+w)
+    boundaries=[start_frame+((speech_end_frame-start_frame)*w+prefix[-1]//2)//prefix[-1] for w in prefix]
+    def candidate(i,j):
+        lines=wrap(words[i:j],measure)
+        if lines is None:return None
+        a,b=boundaries[i],end_frame if j==n else boundaries[j]
+        if b<=a:return None
+        duration=(b-a)/30;cps=len(" ".join(words[i:j]))/duration
+        if cps>22 or duration>4.5:return None
+        score=10+max(0,cps-20)*3+(100 if duration<.8 else 0)
+        if j<n:
+            last=words[j-1]
+            score+=0 if last[-1] in ".!?" else 2 if last[-1] in ",;" else 9
+            if last.lower().rstrip(",.!?;-") in WEAK:score+=24
+        if len(lines)==2 and lines[0].split()[-1].lower().rstrip(",.!?;-") in WEAK:score+=12
+        if j-i==1 and n>1:score+=50
+        return score,{"word_ids":list(word_ids[i:j]),"lines":lines,"start_frame":a,"end_frame":b,
+            "max_width_px":round(max(measure(x) for x in lines),3),"chars_per_second":round(cps,3),
+            "timing_method":"phrase_boundary" if i==0 and j==n else "estimated_character_weight_within_phrase",
+            "warnings":(["SHORT_CUE"] if duration<.8 else [])+(["CPS_HIGH"] if cps>20 else [])}
+    whole=candidate(0,n)
+    if whole:result=[whole[1]]
+    else:
+        @lru_cache(None)
+        def solve(i):
+            if i==n:return 0,[]
+            best=None
+            for j in range(i+1,n+1):
+                c=candidate(i,j)
+                if c is None:continue
+                rest=solve(j)
+                if rest is None:continue
+                score=c[0]+rest[0]
+                if best is None or score<best[0]:best=score,[c[1]]+rest[1]
+            return best
+        answer=solve(0)
+        need(answer is not None,"PHRASE_CAPTION_UNFIT")
+        result=answer[1]
+    need([w for c in result for w in c["word_ids"]]==list(word_ids),"CAPTION_COVERAGE")
+    need(" ".join(x for c in result for x in c["lines"])==" ".join(words),"CAPTION_TEXT")
+    need(result[0]["start_frame"]==start_frame and result[-1]["end_frame"]==end_frame and
+         all(a["end_frame"]==b["start_frame"] for a,b in zip(result,result[1:])),"CAPTION_CONTIGUITY")
+    return result
+
 def timestamp(frame,ass=False):
     # floor quantization preserves the first intended frame at 30 CFR.
     units=frame*(100 if ass else 1000)//30
