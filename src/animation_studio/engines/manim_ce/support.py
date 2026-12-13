@@ -31,7 +31,10 @@ def check_support(scene):
             require(sum(x["op"]=="create" and x["target_id"]==target for x in events)==1,
                     "REPEATED_CREATE")
         if op=="style":
-            require(objects[target]["type"] not in {"group","text","axes"},"STYLE_TARGET_UNSUPPORTED")
+            kind=objects[target]["type"]
+            require(kind not in {"group","axes"},"STYLE_TARGET_UNSUPPORTED")
+            if kind=="text":
+                require(set(e["params"]["from"])=={"fill"} and set(e["params"]["to"])=={"fill"},"TEXT_STYLE_FILL_ONLY")
             require(set(e["params"]["from"])==set(e["params"]["to"]),"STYLE_KEYS_MISMATCH")
         if op=="morph":
             dest=e["params"]["to_object_id"]
