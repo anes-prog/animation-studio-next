@@ -1,9 +1,9 @@
 {
   "schema_version": 2,
   "project": "Animation Studio Next",
-  "date": "2026-12-12",
+  "date": "2026-12-13",
   "plan_version": "1.0",
-  "status": "N04_AUDIO_TIMELINE_DEVELOPMENT_COMPLETE",
+  "status": "DEVELOPMENT_INTEGRATION_VERIFIED_ACCEPTANCE_PENDING",
   "next_milestone": "N04",
   "next_task": "N04.03",
   "implementation_status": "IMPLEMENTATION_IN_PROGRESS",
@@ -127,6 +127,62 @@
       "result": "PASS_REAL_WAV_PREDICTED_TIMELINE_DEVELOPMENT_SCOPE",
       "run_id": 49030083431,
       "evidence": "docs/evidence/N04.02/report.json"
+    },
+    {
+      "task": "N04.03",
+      "scope": "Caption technical candidate; full playback pending",
+      "result": "PASS_DEVELOPMENT_SCOPE",
+      "run_id": 49031713052,
+      "evidence": "docs/evidence/N04.03/corrected-candidate.json"
+    },
+    {
+      "task": "N04.04",
+      "scope": "Native HD narrated scene; editorial review pending",
+      "result": "PASS_DEVELOPMENT_SCOPE",
+      "run_id": 49038134138,
+      "evidence": "docs/evidence/N04.04/hd-mastered-candidate.json"
+    },
+    {
+      "task": "N06.01",
+      "scope": "Assembly and media validator",
+      "result": "PASS_DEVELOPMENT_SCOPE",
+      "run_id": 49046407262,
+      "evidence": "docs/evidence/N06.01/report.json"
+    },
+    {
+      "task": "N06.02",
+      "scope": "Sampled marker diagnostic and checkpoint fixture",
+      "result": "PASS_DEVELOPMENT_SCOPE",
+      "run_id": 49046101477,
+      "evidence": "docs/evidence/N06.02/report.json"
+    },
+    {
+      "task": "N06.03",
+      "scope": "64-second synthetic integrated render",
+      "result": "PASS_DEVELOPMENT_SCOPE",
+      "run_id": 49047236322,
+      "evidence": "docs/evidence/N06.03/report.json"
+    },
+    {
+      "task": "N07.01",
+      "scope": "Pendulum numeric oracle",
+      "result": "PASS_DEVELOPMENT_SCOPE",
+      "run_id": 49048135813,
+      "evidence": "docs/evidence/N07.01/report.json"
+    },
+    {
+      "task": "N07.02",
+      "scope": "Vector benchmark",
+      "result": "PASS_DEVELOPMENT_SCOPE",
+      "run_id": 49048747254,
+      "evidence": "docs/evidence/N07.02/report.json"
+    },
+    {
+      "task": "N08.01",
+      "scope": "Linux synthetic resume",
+      "result": "PASS_DEVELOPMENT_SCOPE",
+      "run_id": 49091498510,
+      "evidence": "docs/evidence/N08.01/report.json"
     }
   ],
   "rendered_videos": [
@@ -274,12 +330,12 @@
     "N03": "COMPLETED",
     "N04": "IN_PROGRESS",
     "N05": "PENDING",
-    "N06": "PENDING",
-    "N07": "PENDING",
-    "N08": "PENDING",
+    "N06": "IN_PROGRESS",
+    "N07": "IN_PROGRESS",
+    "N08": "IN_PROGRESS",
     "N09": "PENDING"
   },
   "role": "public-renderer",
   "task_registry": "docs/plan/TASKS.json",
-  "note": "N04.02 development timeline passed. Explicit lexical mapping of accepted original WAV, predicted not independent acoustic timing. Full narration timing review and 15–20s narrated render pending N04.04; next N04.03 captions. No production approval."
+  "note": "Formal next acceptance remains N04.03 (owner full playback pending), not the active development frontier. Candidate evidence is indexed in TASKS.json without changing formal task status. Native V3 and reflection verified in private development. N06 selective correction, scientific 3D integration, Windows batch and full ten-topic qualification remain pending. Optional generative media deferred. Keep the approved 450–600-frame scene / 1800–2400-frame video pilot budget; a larger profile requires cross-repository resource qualification. No production approval or publication."
 }

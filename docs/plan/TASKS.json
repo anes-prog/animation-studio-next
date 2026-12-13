@@ -328,7 +328,9 @@
       "implementation": "Phrase segmentation with punctuation, linguistic boundaries and measured font widths; two lines max initial profile; avoid stranded words; include all spoken words. Generate SRT/ASS and burn-in option, safe area, CPS/duration warnings; validate full audio-text matching and review on phone.",
       "acceptance": "Fixture with long words, punctuation, repeated words, short cues; no clipping or omissions; all warnings resolved or explicitly reviewed; actual playback evidence.",
       "status": "PENDING",
-      "evidence": []
+      "evidence": [
+        "docs/evidence/N04.03/corrected-candidate.json"
+      ]
     },
     {
       "id": "N04.04",
@@ -342,7 +344,10 @@
       "implementation": "Create original 15–20s narration with synchronized scene; compile timeline before rendering, export captions, evaluate anchor events against actual audio. No Gemini required.",
       "acceptance": "Real WAV+video, phrase captions, reviewed speech timing and visual match; rights/limitations explicit.",
       "status": "PENDING",
-      "evidence": []
+      "evidence": [
+        "docs/evidence/N04.04/hd-mastered-candidate.json",
+        "docs/evidence/N04.04/owner-feedback.json"
+      ]
     },
     {
       "id": "N06.01",
@@ -355,7 +360,9 @@
       "implementation": "Use explicit FFmpeg argv, no shell; normalize each segment geometry/FPS/pix_fmt/SAR; validate durations before concat; align 48k mono samples, two-pass loudness where applicable, encode H264/yuv420p/AAC. Verify decoded frames, CFR PTS, duration, stream alignment, actual AAC LUFS/peak, full decode. Avoid -shortest hiding truncation.",
       "acceptance": "A13–A16 pass, deliberate corrupt/short/mismatched segment fails; one playable assembled fixture.",
       "status": "PENDING",
-      "evidence": []
+      "evidence": [
+        "docs/evidence/N06.01/report.json"
+      ]
     },
     {
       "id": "N06.02",
@@ -368,7 +375,9 @@
       "implementation": "Sample representative frames and planned motion intervals; compute object ROI motion and layout bounds, contrast, visible state changes; optional OpenCV optical flow; compare meaningful actions against expected changes, no aesthetic pass by metric alone. Produce contact sheet, timeline, issue IDs and affected scene list.",
       "acceptance": "Detect frozen/occluded/overflow fixture and valid static explanatory hold; repair one scene preserves unrelated checkpoint hashes; no hidden rerender.",
       "status": "PENDING",
-      "evidence": []
+      "evidence": [
+        "docs/evidence/N06.02/report.json"
+      ]
     },
     {
       "id": "N06.03",
@@ -381,7 +390,9 @@
       "implementation": "Consume validated private job package locally (or synthetic public fixture); no secrets passed. Render fresh scene graph from generic data; output media/manifest/evidence; handoff to private control. Demonstrate 60–80s candidate; production gate resides private and requires N05.",
       "acceptance": "Actual 1800–2400 frames and validated media, human review and manifest; no live/publish claim from fixture.",
       "status": "PENDING",
-      "evidence": []
+      "evidence": [
+        "docs/evidence/N06.03/report.json"
+      ]
     },
     {
       "id": "N07.01",
@@ -394,7 +405,9 @@
       "implementation": "Evaluate SciPy solve_ivp, SymPy typed expressions, Pymunk fixed substeps, NetworkX/Shapely when needed. Store simulation arrays in versioned shape/unit/time format; verify expected solution or conservation within tolerance. Add renderer bindings to existing generic ops.",
       "acceptance": "Original pendulum/rigid-body or proof clip, numeric oracle, metrics and rights; approve each capability separately.",
       "status": "PENDING",
-      "evidence": []
+      "evidence": [
+        "docs/evidence/N07.01/report.json"
+      ]
     },
     {
       "id": "N07.02",
@@ -407,7 +420,9 @@
       "implementation": "Compare Pillow/Pycairo/Skia/SVG/Matplotlib; optionally Pygame, Morpholib, ManimGL, ModernGL. Same test case, output geometry and motion, resource and quality metrics. No all-library requirement; adopt only measurable capability gain.",
       "acceptance": "Per candidate approved/rejected/deferred decision with reason, clip if approved, measured resources; no unsupported profile marked approved.",
       "status": "PENDING",
-      "evidence": []
+      "evidence": [
+        "docs/evidence/N07.02/report.json"
+      ]
     },
     {
       "id": "N07.03",
@@ -420,7 +435,9 @@
       "implementation": "Test PyVista/VTK offscreen and camera with real frames; Blender background bpy with explicit render settings and isolated bundled Python; VPython only if deterministic headless export proven. GPU availability preflight. Choose one needed 3D path first.",
       "acceptance": "Original field or 3D cutaway clip, camera motion, scientific correctness, measured disk/RSS/time; rights; unsupported runtime remains blocked.",
       "status": "PENDING",
-      "evidence": []
+      "evidence": [
+        "docs/evidence/N07.03/local-vtk-probe.json"
+      ]
     },
     {
       "id": "N07.04",
@@ -433,7 +450,9 @@
       "implementation": "Review Diffusers/ComfyUI models, weights/licenses/VRAM, inference costs, privacy; only for non-evidentiary illustration. No installation or provider call unless authorized. Optional independent adapter with provenance and factual safeguards.",
       "acceptance": "Document defer/reject/approve with real evidence if approved; never mandatory for baseline.",
       "status": "PENDING",
-      "evidence": []
+      "evidence": [
+        "docs/research/GENERATIVE_MEDIA_DECISION.md"
+      ]
     },
     {
       "id": "N08.01",
@@ -447,7 +466,9 @@
       "implementation": "Bound worker concurrency to measured RAM/disk; durable queue via private orchestrator, resumable work dirs, stop/cancel and inspect. Local or approved self-hosted runtime, no GitHub hosted production. Recheck license/budget before each job; cleanup owned temp only.",
       "acceptance": "Interrupted batch resumes without repeated finished scenes, no resource exceed, Windows/Linux real smoke, offline workers do not read secrets.",
       "status": "PENDING",
-      "evidence": []
+      "evidence": [
+        "docs/evidence/N08.01/report.json"
+      ]
     },
     {
       "id": "N08.02",
