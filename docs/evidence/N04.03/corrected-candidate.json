@@ -1,0 +1,225 @@
+{
+  "schema_version": 1,
+  "task_id": "N04.03",
+  "result": "PASS_TECHNICAL_CAPTION_PREVIEW_PENDING_OWNER_PLAYBACK",
+  "source_commit": "588d58cac8d481bd386eadd5cb52b2d52d44d7cd",
+  "base_commit": "681c8bc48ad420b00e073f9b361bbcda1bb9ae48",
+  "workflow_run": 49031713052,
+  "workflow_job": 150817012575,
+  "source_blobs": {
+    "src/animation_studio/captions/layout.py": "a27f7a5bb1bb9ff7467871cfc1f73d5f8db24b68",
+    "src/animation_studio/captions/__init__.py": "7e61eb4fe2d6838cda64cd77c4de08a1351579b9",
+    "tests/unit/test_captions.py": "c3367d8fdf1da6259f4f6f89a5e1bbcd83642ba3",
+    "tools/verify_n04_03.py": "9197156c1f3e0b0ef2c8d45f0302394b142d6400",
+    ".github/workflows/n04-captions.yml": "32354db3ff76d5b3c143e4575fde836730583faf"
+  },
+  "tests": {
+    "passed": 158,
+    "skipped": 2,
+    "failed": 0
+  },
+  "actual": {
+    "active_caption_frames": 368,
+    "audio_sha256": "0b2c2e5e97c2c70ee0926485df90274e435231f3b27090d2835bc17d8389238b",
+    "caption_presence_all_frames": "PASS",
+    "cue_count": 5,
+    "cues": [
+      {
+        "chars_per_second": 16.087,
+        "end_frame": 72,
+        "end_sample": 107712,
+        "lines": [
+          "Watch a point travel",
+          "around a circle."
+        ],
+        "max_width_px": 553.062,
+        "start_frame": 3,
+        "start_sample": 4512,
+        "warnings": [],
+        "word_ids": [
+          "w001",
+          "w002",
+          "w003",
+          "w004",
+          "w005",
+          "w006",
+          "w007"
+        ]
+      },
+      {
+        "chars_per_second": 12.68,
+        "end_frame": 169,
+        "end_sample": 261792,
+        "lines": [
+          "Its height rises, falls,",
+          "and rises again."
+        ],
+        "max_width_px": 566.156,
+        "start_frame": 72,
+        "start_sample": 114912,
+        "warnings": [],
+        "word_ids": [
+          "w008",
+          "w009",
+          "w010",
+          "w011",
+          "w012",
+          "w013",
+          "w014"
+        ]
+      },
+      {
+        "chars_per_second": 18.421,
+        "end_frame": 226,
+        "end_sample": 351792,
+        "lines": [
+          "Plot that height",
+          "against the angle,"
+        ],
+        "max_width_px": 495,
+        "start_frame": 169,
+        "start_sample": 270192,
+        "warnings": [],
+        "word_ids": [
+          "w015",
+          "w016",
+          "w017",
+          "w018",
+          "w019",
+          "w020"
+        ]
+      },
+      {
+        "chars_per_second": 11.633,
+        "end_frame": 275,
+        "end_sample": 430032,
+        "lines": [
+          "and a wave appears."
+        ],
+        "max_width_px": 570.125,
+        "start_frame": 226,
+        "start_sample": 361632,
+        "warnings": [],
+        "word_ids": [
+          "w021",
+          "w022",
+          "w023",
+          "w024"
+        ]
+      },
+      {
+        "chars_per_second": 15.625,
+        "end_frame": 371,
+        "end_sample": 584928,
+        "lines": [
+          "One complete turn creates",
+          "one complete sine cycle."
+        ],
+        "max_width_px": 730.078,
+        "start_frame": 275,
+        "start_sample": 439632,
+        "warnings": [],
+        "word_ids": [
+          "w025",
+          "w026",
+          "w027",
+          "w028",
+          "w029",
+          "w030",
+          "w031",
+          "w032"
+        ]
+      }
+    ],
+    "decoded_glyph_bounds_540": [
+      93,
+      692,
+      402,
+      741
+    ],
+    "exact_pts": "PASS",
+    "font": {
+      "family": "DejaVu Sans",
+      "path": "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+      "rights": "development only; prior font review",
+      "sha256": "ae7b7855e115a5966d8b1b3f80f254ccc117ec86f9965e202ee2940453837280"
+    },
+    "frames": 372,
+    "full_decode": "PASS",
+    "human_phone_playback": "NOT_RUN",
+    "preview_sha256": "80040bb8cc011680d2f7e29196e94c69739a6e1f00098b4009e5b58715895bdf",
+    "production_approved": false,
+    "scope": "caption-only proof, not narrated animation pilot",
+    "source_commit": "588d58cac8d481bd386eadd5cb52b2d52d44d7cd",
+    "timing": "predicted",
+    "wall_seconds": 3.112,
+    "warnings": [],
+    "word_count": 32
+  },
+  "artifact": {
+    "id": 16641381848,
+    "bytes": 138057,
+    "archive_sha256": "sha256:36ebe8676a4c29119a9abc373509cd69ab6179fe65d242888c1f75e64cdee020",
+    "expires_at": "2027-01-11T22:01:45Z",
+    "files_sha256": {
+      "captions.ass": "d76a9b5b53873d6026bcf5b95e1797c250e04d86b575a099837e554ab38014b8",
+      "captions.json": "141bd9213194d32d10d630c10c93ba7299f1f000653a373d2aeaeba58d63cb3f",
+      "captions.srt": "e1b5eeda7e32c2fdd0e88ab29e8b3a4b6650870abec812eb9d7b3ff0b9448c72",
+      "preview.mp4": "80040bb8cc011680d2f7e29196e94c69739a6e1f00098b4009e5b58715895bdf",
+      "report.json": "15dd1d28427c8eebd676388c3eb44d4c6d752c9043641fdcc5d3dcf9428f2d03"
+    }
+  },
+  "first_candidate": "docs/evidence/N04.03/first-candidate.json",
+  "independent_local_verification": {
+    "archive_and_all_five_entry_sha256": "PASS",
+    "full_decode": "PASS",
+    "exact_video_pts_all_372": "PASS",
+    "all_frame_glyph_presence": "PASS",
+    "active_frames": 368,
+    "glyph_bounds_540": [
+      93,
+      692,
+      402,
+      741
+    ],
+    "word_ids_order_and_coverage": "PASS",
+    "max_lines": 2,
+    "cue_warnings": [],
+    "audio_pcm_correlation_first_594048_samples": 0.9976988810864713,
+    "decoded_aac_samples": 595968,
+    "original_wav_samples": 594048,
+    "note": "AAC encoder frame padding visible when decoding raw PCM; container declares 12.4 s; final assembly must enforce exact intended audio interval and mastering. Correlation is numerical, not listening evidence."
+  },
+  "editorial_contact_sheet": {
+    "scope": "five actual mid-cue frames inspected",
+    "result": "PASS_LINE_BREAK_CORRECTION",
+    "note": "Earlier third cue determiner line break corrected into two natural cues. All five inspected captions readable, no clipping on blank background. Not full playback or actual phone review."
+  },
+  "gates": {
+    "A12": "PENDING_OWNER_FULL_PLAYBACK",
+    "timing": "PREDICTED_NOT_ACOUSTIC_ALIGNMENT",
+    "commercial_rights": "BLOCKED",
+    "production_approved": false
+  },
+  "commands": [
+    "python -m pip install --disable-pip-version-check .",
+    "python -m pip install --only-binary=:all: --require-hashes -r <caption requirements>",
+    "python -m compileall -q src tests",
+    "git diff --check 681c8bc48ad420b00e073f9b361bbcda1bb9ae48 HEAD",
+    "python -m unittest discover -s tests/<suite> -p test_*.py -v",
+    "sudo unshare --net --setgid <gid> --setuid <uid> env -i PATH=... HOME=... taskset -c <two CPUs> python -I tools/verify_n04_03.py <accepted WAV> <output> <source HEAD>",
+    "local zipfile/hashlib, ffprobe, FFmpeg full decode, numpy per-frame glyph oracle and PCM correlation"
+  ],
+  "limits": [
+    "Caption-only preview, no animation; 540x960, not full 1080x1920 or actual phone playback.",
+    "Actual human full listening and readability review still pending.",
+    "Word times predicted from prior model lexical map, not independent acoustic alignment; new text needs validated timing source.",
+    "Glyph check measures bright interiors, not all compression/outline pixels; layout has safe margin.",
+    "CI render timeout/affinity but no peak RSS/full setup storage measurement for this probe.",
+    "Voice and font commercial approval remains blocked."
+  ],
+  "production_approved": false,
+  "api_requests": 0,
+  "publication": false,
+  "next": "Owner playback approval of corrected exact MP4 before N04.03 closure"
+}

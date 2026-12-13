@@ -1,0 +1,55 @@
+{
+  "task": "N07.01",
+  "status": "TECHNICAL_PENDULUM_CANDIDATE_VERIFIED",
+  "tested_commit": "64c9602b6e4aa54a13d55cadd84364a6ecd91db7",
+  "source_blobs": {
+    "src/animation_studio/simulation/pendulum.py": "1a0d08cfb9da41f832bc4ca05c12b6a10b9223a4",
+    "examples/pilots/physics/pendulum_fixture.py": "a4147a550f104960cabcaacf83d6524718ae8f61",
+    "tests/physics/test_pendulum.py": "54f38537dfe2a39f64d913049cd8f83b504382a0",
+    ".github/workflows/n07-pendulum.yml": "f047019c16c0bfc1bdce4fe418cb133085ea5f33"
+  },
+  "ci": {
+    "run_id": 49048135813,
+    "job_id": 150870425460,
+    "passed": 68,
+    "skipped": 0,
+    "failed": 0,
+    "scipy": "1.18.1",
+    "artifact_id": 16648575350,
+    "archive_sha256": "083b547f86b7eafb25861d768047ceb23964656e9026c2f4ce5f23da87490799"
+  },
+  "media": {
+    "sha256": "9dfc3523c4160500d79cc11feac8bed2eae99919061fa6d4b6715c4c9e6ff72a",
+    "width": 1080,
+    "height": 1920,
+    "frames": 480,
+    "fps": 30,
+    "duration_seconds": 16,
+    "audio": "none",
+    "sampled_frames": 17,
+    "max_decoded_centroid_error_analysis_px": 0.5116921614446012,
+    "max_angle_error_rad": 0.0000025792391546916593,
+    "max_velocity_error_rad_s": 0.000005163871401342446,
+    "max_specific_energy_drift_J_kg": 1.2878587085651816e-14,
+    "max_native_interpolation_bound_px": 1.4028869098836845,
+    "event_count": 120,
+    "sampled_peak_tree_rss_bytes": 466849792,
+    "wall_seconds": 30.775
+  },
+  "independent_verification": {
+    "archive_sha256": "PASS",
+    "archive_crc": "PASS",
+    "video_sha256": "PASS",
+    "all_480_pts": "PASS",
+    "full_decode": "PASS",
+    "contact_sheet_review": "Pendulum visibly swings around fixed pivot in sampled frames. Minimal schematic, small text and substantial empty space; not final editorial design.",
+    "full_playback": "NOT_ATTESTED"
+  },
+  "limitations": [
+    "Ideal frictionless point-mass pendulum only; not a general physics adapter.",
+    "Existing locked SciPy/NumPy; no new profile registered or approved.",
+    "No human audiovisual acceptance, narration, commercial approval or live Gemini; prior acceptance gates remain outstanding."
+  ],
+  "production_approved": false,
+  "publication": false
+}

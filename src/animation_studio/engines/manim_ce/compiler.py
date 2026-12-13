@@ -14,7 +14,7 @@ def check_scene(scene):
     styles=[o.get("style",{}) for o in scene["objects"]]
     styles += [e["params"][k] for e in scene["events"] if e["op"]=="style" for k in ("from","to")]
     for style in styles:
-        require(all(len(style[k])==7 for k in ("fill","stroke") if k in style),"ALPHA_COLOR_NOT_IMPLEMENTED")
+        require(all(len(style[k]) in (7,9) for k in ("fill","stroke") if k in style),"COLOR_FORMAT")
         require(style.get("stroke_width",2)<=12,"STROKE_OUT_OF_RANGE")
     for o in scene["objects"]:
         dimensions=[o[k] for k in ("radius","width","height") if k in o]
@@ -47,7 +47,15 @@ def alpha(e,frame):
     return easing(e["easing"],max(0,min(1,(frame-e["start_frame"])/(e["end_frame"]-e["start_frame"]))))
 
 def color(a,b,t):
-    return "#"+"".join(f"{round(lerp(int(a[i:i+2],16),int(b[i:i+2],16),t)):02X}" for i in (1,3,5))
+    rgba=len(a)==9 or len(b)==9
+    if rgba:
+        a=a if len(a)==9 else a+"FF"
+        b=b if len(b)==9 else b+"FF"
+    return "#"+"".join(f"{round(lerp(int(a[i:i+2],16),int(b[i:i+2],16),t)):02X}" for i in ((1,3,5,7) if rgba else (1,3,5)))
+
+def split_color(value):
+    """Keep alpha separate from object/group opacity for native rendering."""
+    return value[:7],int(value[7:9],16)/255 if len(value)==9 else 1.0
 
 def transform(p,s):
     x,y=p; angle=s["rotation_rad"]; scale=s["scale"]

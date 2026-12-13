@@ -17,17 +17,22 @@ def dimensions(mode):
     raise ValueError("unsupported resolution")
 
 def render(mode="preview"):
-    width,height=dimensions(mode)
-    import numpy as np
-    from manim import tempconfig
-    from manim.camera.camera import Camera
     data=validate(Path("job.json").read_bytes()).job.as_dict()
     if len(data["scenes"])!=1 or data["audio_mode"]!="silent":
         raise RuntimeError("unsupported development job")
     scene=data["scenes"][0]
     check_scene(scene)
     verify_font(data)
-    ffmpeg=sys.argv[1]  # absolute trusted executable path, never job data
+    render_graph(scene,sys.argv[1],mode)
+
+
+def render_graph(scene,ffmpeg,mode="preview"):
+    """Native frame renderer for a trusted, separately admitted scene.\n\n    The normal worker still requires its existing validated fixture job.\n    Private development callers must enforce their own admission and budget.\n    """
+    width,height=dimensions(mode)
+    check_scene(scene)
+    import numpy as np
+    from manim import tempconfig
+    from manim.camera.camera import Camera
     with tempconfig({"renderer":"cairo","pixel_width":width,"pixel_height":height,
                      "frame_width":9,"frame_height":16,"frame_rate":30,
                      "background_color":"#101820","background_opacity":1}):

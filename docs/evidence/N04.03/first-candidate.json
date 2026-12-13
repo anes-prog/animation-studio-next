@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "task_id": "N04.03",
+  "source_commit": "86dff28b274782f2b7353708af853650e4ca0376",
+  "run_id": 49031232427,
+  "job_id": 150815460595,
+  "artifact_id": 16640708421,
+  "archive_sha256": "fbc3e02bdbfb5032c355c27efb44fdd3bd95b96183dbcb38d435648a3c38ab77",
+  "preview_sha256": "9938d241c336d804a1fa710a41acc4234b7fdfe40e5ab906c234ef9af1e1c358",
+  "tests": {
+    "passed": 157,
+    "skipped": 2,
+    "failed": 0
+  },
+  "checks": {
+    "archive_all_five_entries": "PASS",
+    "local_full_decode": "PASS",
+    "word_ids": "32/32",
+    "exact_pts": "PASS_CI",
+    "all_frame_presence": "PASS_CI",
+    "decoded_glyph_bounds_540": [
+      88,
+      692,
+      406,
+      741
+    ],
+    "warnings": []
+  },
+  "visual_review": {
+    "method": "four actual mid-cue decoded contact-sheet frames",
+    "status": "CORRECTION_REQUESTED",
+    "issue": "Third cue breaks after the determiner 'the'. Soft penalty in wrap alone did not affect cue segmentation. Improve cue-level penalty, retain exact words and timing constraints.",
+    "human_full_playback": "NOT_RUN"
+  },
+  "decision": "Retain passing first candidate; improve line break before final owner playback."
+}

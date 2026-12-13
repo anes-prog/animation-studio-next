@@ -1,0 +1,207 @@
+{
+  "audio_sha256": "a0572944d8a50dcf2145bbe31ad5b0fabf43b631f4f9d7e0b368ad501e433dd2",
+  "text_sha256": "cb838efc833795fe61af14ca30b30237c643f6ddc70897c227dc96122d2577e3",
+  "phoneme_sha256": "08481bdf01a88b996fcfa5bdc9d250ac5921bba4b3ba0700d2296c7f46deb2e5",
+  "words": [
+    {
+      "word_id": "w001",
+      "word": "Watch",
+      "phonemes": "wˈɑːtʃ"
+    },
+    {
+      "word_id": "w002",
+      "word": "a",
+      "phonemes": "ɐ"
+    },
+    {
+      "word_id": "w003",
+      "word": "point",
+      "phonemes": "pˈɔɪnt"
+    },
+    {
+      "word_id": "w004",
+      "word": "travel",
+      "phonemes": "tɹˈævəl"
+    },
+    {
+      "word_id": "w005",
+      "word": "around",
+      "phonemes": "ɚɹˈaʊnd"
+    },
+    {
+      "word_id": "w006",
+      "word": "a",
+      "phonemes": "ɐ"
+    },
+    {
+      "word_id": "w007",
+      "word": "circle",
+      "phonemes": "sˈɜːkəl"
+    },
+    {
+      "word_id": "w008",
+      "word": "Its",
+      "phonemes": "ɪts"
+    },
+    {
+      "word_id": "w009",
+      "word": "height",
+      "phonemes": "hˈaɪt"
+    },
+    {
+      "word_id": "w010",
+      "word": "rises",
+      "phonemes": "ɹˈaɪzᵻz"
+    },
+    {
+      "word_id": "w011",
+      "word": "falls",
+      "phonemes": "fˈɔːlz"
+    },
+    {
+      "word_id": "w012",
+      "word": "and",
+      "phonemes": "ænd"
+    },
+    {
+      "word_id": "w013",
+      "word": "rises",
+      "phonemes": "ɹˈaɪzᵻz"
+    },
+    {
+      "word_id": "w014",
+      "word": "again",
+      "phonemes": "ɐɡˈɛn"
+    },
+    {
+      "word_id": "w015",
+      "word": "Plot",
+      "phonemes": "plˈɑːt"
+    },
+    {
+      "word_id": "w016",
+      "word": "that",
+      "phonemes": "ðæt"
+    },
+    {
+      "word_id": "w017",
+      "word": "height",
+      "phonemes": "hˈaɪt"
+    },
+    {
+      "word_id": "w018",
+      "word": "against",
+      "phonemes": "ɐɡˈɛnst"
+    },
+    {
+      "word_id": "w019",
+      "word": "the",
+      "phonemes": "ðɪ"
+    },
+    {
+      "word_id": "w020",
+      "word": "angle",
+      "phonemes": "ˈæŋɡəl"
+    },
+    {
+      "word_id": "w021",
+      "word": "and",
+      "phonemes": "ænd"
+    },
+    {
+      "word_id": "w022",
+      "word": "a",
+      "phonemes": "ɐ"
+    },
+    {
+      "word_id": "w023",
+      "word": "wave",
+      "phonemes": "wˈeɪv"
+    },
+    {
+      "word_id": "w024",
+      "word": "appears",
+      "phonemes": "ɐpˈɪɹz"
+    },
+    {
+      "word_id": "w025",
+      "word": "One",
+      "phonemes": "wˈʌn"
+    },
+    {
+      "word_id": "w026",
+      "word": "complete",
+      "phonemes": "kəmplˈiːt"
+    },
+    {
+      "word_id": "w027",
+      "word": "turn",
+      "phonemes": "tˈɜːn"
+    },
+    {
+      "word_id": "w028",
+      "word": "creates",
+      "phonemes": "kɹiːˈeɪts"
+    },
+    {
+      "word_id": "w029",
+      "word": "one",
+      "phonemes": "wˈʌn"
+    },
+    {
+      "word_id": "w030",
+      "word": "complete",
+      "phonemes": "kəmplˈiːt"
+    },
+    {
+      "word_id": "w031",
+      "word": "sine",
+      "phonemes": "sˈaɪn"
+    },
+    {
+      "word_id": "w032",
+      "word": "cycle",
+      "phonemes": "sˈaɪkəl"
+    },
+    {
+      "word_id": "w033",
+      "word": "The",
+      "phonemes": "ðə"
+    },
+    {
+      "word_id": "w034",
+      "word": "vertical",
+      "phonemes": "vˈɜːɾɪkəl"
+    },
+    {
+      "word_id": "w035",
+      "word": "coordinate",
+      "phonemes": "koʊˈɔːɹdᵻnət"
+    },
+    {
+      "word_id": "w036",
+      "word": "repeats",
+      "phonemes": "ɹᵻpˈiːts"
+    },
+    {
+      "word_id": "w037",
+      "word": "with",
+      "phonemes": "wɪð"
+    },
+    {
+      "word_id": "w038",
+      "word": "every",
+      "phonemes": "ˈɛvɹi"
+    },
+    {
+      "word_id": "w039",
+      "word": "full",
+      "phonemes": "fˈʊl"
+    },
+    {
+      "word_id": "w040",
+      "word": "revolution",
+      "phonemes": "ɹˌɛvəlˈuːʃən"
+    }
+  ]
+}

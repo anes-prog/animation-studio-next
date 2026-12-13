@@ -1,0 +1,136 @@
+{
+  "task": "N07.02",
+  "status": "TECHNICAL_COMPARISON_VERIFIED",
+  "tested_commit": "b3fe635c2ce0c12ee5dabebb70d28eef6531e5b3",
+  "source_blobs": {
+    "src/animation_studio/engines/vector_compare.py": "bdd4f6c1a6a69dae24ce90c0e91be4dae4a33dfc",
+    "examples/pilots/vector/compare.py": "a1052523ff9065b3d648a397d2254e3cd4bd639c",
+    "tests/vector/test_vector_compare.py": "eceb29d1d27fa90a59a5cf9da0d2f03877889f3e",
+    ".github/workflows/n07-vector-compare.yml": "4a448e9669a0f6451b5bff0cf373ccfb8996bb7c"
+  },
+  "ci": {
+    "run_id": 49048747254,
+    "job_id": 150872413363,
+    "passed": 67,
+    "skipped": 0,
+    "failed": 0,
+    "artifact_id": 16647963986,
+    "archive_sha256": "688f348e3c76be7bc5fa225ae3f731e3aad750207b9d2c83d449b67995c32177"
+  },
+  "benchmark": {
+    "human_playback": "NOT_RUN",
+    "notes": [
+      "RSS is sampled process-group sum, not unique memory.",
+      "Scratch observations have different baseline directories; not directly comparable.",
+      "One warm-run benchmark of a restricted common subset, not general capability approval.",
+      "No photo asset admission or production, editorial or commercial approval."
+    ],
+    "production_approved": false,
+    "results": {
+      "cairo": {
+        "media": {
+          "bytes": 36930,
+          "cfr_pts": "PASS",
+          "frames": 480,
+          "full_decode": "PASS",
+          "height": 960,
+          "max_marker_error_analysis_px": 0.18181818181818699,
+          "sampled_frames": [
+            0,
+            120,
+            240,
+            360,
+            479
+          ],
+          "sha256": "ef9777533342619b3a043cdd3a003da4032d6b6d904324f47d6fe7807f7bafa1",
+          "width": 540
+        },
+        "metrics": {
+          "sample_interval_seconds": 0.2,
+          "sampled_peak_scratch_bytes": 6409893,
+          "sampled_peak_tree_rss_bytes": 158769152,
+          "wall_seconds": 2.802
+        }
+      },
+      "manim": {
+        "media": {
+          "bytes": 38112,
+          "cfr_pts": "PASS",
+          "frames": 480,
+          "full_decode": "PASS",
+          "height": 960,
+          "max_marker_error_analysis_px": 0.18181818181818699,
+          "sampled_frames": [
+            0,
+            120,
+            240,
+            360,
+            479
+          ],
+          "sha256": "fa0b9982c25b5e722c4d591b7cffae8bf2ace2d63ce6f21346a945ca83a7d4ee",
+          "width": 540
+        },
+        "metrics": {
+          "captured_log_bytes": 945,
+          "log_limit_bytes": 65536,
+          "sample_interval_seconds": 0.2,
+          "sampled_peak_scratch_bytes": 40435,
+          "sampled_peak_tree_rss_bytes": 275030016,
+          "wall_seconds": 5.309
+        }
+      },
+      "pillow": {
+        "media": {
+          "bytes": 31885,
+          "cfr_pts": "PASS",
+          "frames": 480,
+          "full_decode": "PASS",
+          "height": 960,
+          "max_marker_error_analysis_px": 0.3090478107531167,
+          "sampled_frames": [
+            0,
+            120,
+            240,
+            360,
+            479
+          ],
+          "sha256": "8ca1015c8b26b9569bc70343554302fd58f889a3d3fc9156ff0189cc31e410c7",
+          "width": 540
+        },
+        "metrics": {
+          "sample_interval_seconds": 0.2,
+          "sampled_peak_scratch_bytes": 3262547,
+          "sampled_peak_tree_rss_bytes": 165179392,
+          "wall_seconds": 15.112
+        }
+      }
+    },
+    "scope": "synthetic common geometry comparison",
+    "source_commit": "b3fe635c2ce0c12ee5dabebb70d28eef6531e5b3",
+    "versions": {
+      "cairo": "1.29.2",
+      "manim": "0.22.1",
+      "pillow": "13.0.0"
+    }
+  },
+  "independent_verification": {
+    "archive_sha256": "PASS",
+    "crc": "PASS",
+    "all_three_video_sha256": "PASS",
+    "all_1440_pts": "PASS",
+    "full_decode_all_three": "PASS"
+  },
+  "decision": {
+    "cairo": "Retain as lightweight common-subset development candidate; 1.895x speed on this fixture only; no profile approval.",
+    "pillow": "Keep as existing image composition dependency; slower 2x-supersampled geometry benchmark, no full renderer adoption.",
+    "manim": "Retain qualified development capabilities for complex animation.",
+    "skia_svg_matplotlib_pygame_morpholib_moderngl": "Deferred until a capability-specific benchmark or safe asset contract is available."
+  },
+  "limitations": [
+    "Single fixture/run; scratch measurements do not share the same baseline and cannot be compared directly.",
+    "Raster/photo and external SVG admission not implemented.",
+    "No general visual superiority or formal task acceptance; earlier draft gates remain open."
+  ],
+  "production_approved": false,
+  "publication": false
+}

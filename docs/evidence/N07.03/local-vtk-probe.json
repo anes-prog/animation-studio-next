@@ -1,0 +1,104 @@
+{
+  "task": "N07.03",
+  "status": "LOCAL_SCIENTIFIC_3D_PROBE_VERIFIED",
+  "source_commit": "94b5b0a4e04b0be1ad37b2027a82666b33f393a5",
+  "source_blobs": {
+    "examples/pilots/scientific3d/gravity_probe.py": "9e18e4ea3651099d7ed616eeb62b0e27d8408a48",
+    "examples/pilots/scientific3d/verify_probe.py": "3044d44d5d621da5b9c1a2193ec7ca83575e5c2e"
+  },
+  "target": {
+    "os": "Linux x86_64 glibc 2.41",
+    "python": "3.13.5",
+    "vtk": "9.6.2",
+    "numpy": "2.3.5",
+    "pillow": "12.3.0",
+    "ffmpeg": "7.1.5-0+deb13u1",
+    "backend": "vtkEGLRenderWindow",
+    "opengl_renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "gpu_device_present": false,
+    "hardware_gpu_used": false,
+    "cgroup_memory_limit_bytes": 4294967296,
+    "cpu_affinity": 2,
+    "wall_timeout_seconds": 40,
+    "setup": "preinstalled local environment, not a reproducible hash-locked profile",
+    "network_namespace": "NOT_RUN"
+  },
+  "media": {
+    "sha256": "d6bef8429f6871b387217ec968dd48aa37b635887f4c6d7ccb44de14a4c157c3",
+    "bytes": 166866,
+    "frames": 120,
+    "width": 540,
+    "height": 960,
+    "fps": 30,
+    "duration_seconds": 4,
+    "audio": "none",
+    "camera_arc_degrees": 110,
+    "field_samples": 28,
+    "inner_outer_length_ratio": 4,
+    "magnitude_error": 3.3306690738754696e-16,
+    "direction_error": 0,
+    "tip_error": 0,
+    "full_decode": "PASS",
+    "all_pts": "PASS",
+    "independent_field_oracle": "PASS",
+    "distinct_sampled_decoded_field_hashes": 5,
+    "foreground_bounds": [
+      42,
+      105,
+      450,
+      772
+    ],
+    "safe_area": "PASS",
+    "safe_area_threshold": "RGB >45/55/65; low contrast pixels not covered",
+    "human_playback": "NOT_ATTESTED"
+  },
+  "resources": {
+    "wall_seconds": 7.473,
+    "self_peak_rss_bytes": 342118400,
+    "child_peak_rss_bytes": 264904704,
+    "rss_method": "Separate process and child ru_maxrss maxima, not simultaneous or process-tree sum.",
+    "disk_evidence_bytes": 296873,
+    "installed_recorded_file_bytes": {
+      "vtk": 668482489,
+      "numpy": 68892186,
+      "pillow": 21061328
+    }
+  },
+  "rights": {
+    "geometry": "Original procedural sample of Newtonian central gravity in normalized units GM=1. Center sphere illustrative, not to scale. Arrow axial length proportional to magnitude; transverse thickness enlarged for readability and does not encode magnitude.",
+    "audio": "none",
+    "license_metadata": {
+      "vtk": "BSD",
+      "pillow": "MIT-CMU",
+      "numpy": "BSD-style package LICENSE.txt"
+    },
+    "license_sha256": {
+      "vtk": "11232448be82e0ea2c2c66219c2e36389f42249894070ee10c549ff182fc08b6",
+      "pillow": "dda12a98c1979cf3d94df1cff45d27a4cb3f04a60c76f76902ac54cac03ec0ce",
+      "numpy": "2046a3130e50b11c01659b3a0d963e6ae0b7436ff8e89cbcfd9e87bc6112d595",
+      "dejavu_copyright": "63d3ba759d12804c5b31a9d5940d855c1820d1f5999e6b0872eb1c7ff045fbc9"
+    },
+    "fonts": {
+      "DejaVuSans": "57f73e11f51999432bf7ab22ce55b6f945d5eca1bf824404cfa9ec2e3718c84e",
+      "DejaVuSansBold": "a4c5bc453ca281d90ea079e596da7ae0dfeb5777497c29ec254e76d97ff6f890"
+    },
+    "commercial_release": "NOT_REVIEWED"
+  },
+  "decisions": {
+    "vtk": "Retain scientific-3d candidate; local proof only.",
+    "pyvista": "Deferred wrapper qualification; absent in local environment.",
+    "blender": "Deferred cinematic candidate; binary/bpy absent; do not install until a separate resource and rights budget exists.",
+    "vpython": "Deferred until deterministic headless export is established."
+  },
+  "corrections": [
+    "Initial thin far arrows and right-side layout corrected with readable thickness, preserving axial length; corrected footer initially exceeded y=775, moved 7 px upward and re-rendered. Final independent all-frame threshold bounds passed."
+  ],
+  "limitations": [
+    "Fixed example, not generic 3D contract or registry adapter.",
+    "Not integrated with private director or audio/caption timeline; no 1080x1920 qualification.",
+    "Local tool versions differ from existing math-2d lock; no new dependency profile approval.",
+    "Human full playback, full rights review, general scientific scene support, Windows and GPU portability remain pending."
+  ],
+  "production_approved": false,
+  "publication": false
+}
