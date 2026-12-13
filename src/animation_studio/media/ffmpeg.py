@@ -77,7 +77,29 @@ def assemble(segments, wav, output, *, width, height, final_pad_samples=0,
                 "-c:a", "aac", "-b:a", "128k", "-ar", "48000", "-ac", "1",
                 "-movie_timescale", "48000", "-movflags", "+faststart", candidate]
         run(cmd, timeout=180)
-        report = verify_final(candidate, width=width, height=height, count=count, ffmpeg=ffmpeg, ffprobe=ffprobe)
+        audio_recovery = False
+        try:
+            report = verify_final(candidate, width=width, height=height, count=count, ffmpeg=ffmpeg, ffprobe=ffprobe)
+        except MediaError as exc:
+            if str(exc) != "AAC_LOUDNESS_GATE":
+                raise
+            # One bounded audio-only recovery. Preserve encoded video frames.
+            # Compress peaks before normalization; leave headroom for AAC.
+            recovered = Path(tmp) / "audio-recovered.mp4"
+            recovery_filter = (prefix + ",acompressor=threshold=0.045:ratio=3:attack=5:release=100:makeup=1,"
+                "loudnorm=I=-16:TP=-3:LRA=11,aresample=48000,"
+                f"atrim=end_sample={samples},asetpts=N/SR/TB")
+            run([ffmpeg, "-v", "error", "-nostdin", "-n", "-threads", "2",
+                 "-protocol_whitelist", "file,pipe", "-i", candidate,
+                 "-protocol_whitelist", "file,pipe", "-i", wav,
+                 "-map", "0:v:0", "-map", "1:a:0", "-c:v", "copy",
+                 "-af", recovery_filter, "-c:a", "aac", "-b:a", "192k",
+                 "-ar", "48000", "-ac", "1", "-movie_timescale", "48000",
+                 "-movflags", "+faststart", recovered], timeout=180)
+            report = verify_final(recovered, width=width, height=height, count=count, ffmpeg=ffmpeg, ffprobe=ffprobe)
+            candidate = recovered
+            audio_recovery = True
+        report["audio_only_recovery"] = audio_recovery
         require(source_hashes == [sha256_file(p) for p in paths] + [sha256_file(wav)], "INPUT_CHANGED")
         # Atomic create-only publication of a verified local artifact, not upload.
         try:
