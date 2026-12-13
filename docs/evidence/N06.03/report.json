@@ -1,0 +1,78 @@
+{
+  "task": "N06.03",
+  "status": "TECHNICAL_SYNTHETIC_CANDIDATE_VERIFIED",
+  "tested_commit": "b3083607e2e74521dbec03d13889d12f861879f5",
+  "source_blobs": {
+    "src/animation_studio/runtime/integration.py": "f2846f72732978b57989af1a2717afe60dfee79c",
+    "examples/pilots/integrated/make_fixture.py": "1d326cd72b66a21c30dc6a9d189ede174be9ba81",
+    "tests/integration/test_integrated_bundle.py": "6844c3273ebb951f9e1cb3cfe75aa2c31ecc5f85",
+    ".github/workflows/n06-integrated-renderer.yml": "039e3ba36f4ad6c55ea4954f17c990f8f8c2800b"
+  },
+  "ci": {
+    "run_id": 49047236322,
+    "job_id": 150867498788,
+    "tests_passed": 46,
+    "skipped": 2,
+    "failed": 0,
+    "ffmpeg": "6.1.1-3ubuntu5",
+    "artifact_id": 16646784845,
+    "archive_sha256": "cc9d682515473c4ae8f6e45adf9c13614cd9ab72d406335dc30bc859910066f6"
+  },
+  "media": {
+    "sha256": "5e6e81e3afc821b8fe7bed69f159d3921aac347a46d6070609192bd8a65a63e3",
+    "width": 1080,
+    "height": 1920,
+    "frames": 1920,
+    "fps": 30,
+    "duration_seconds": 64,
+    "audio_lufs": -15.99,
+    "audio_dbtp": -11.66,
+    "decoded_samples": 3072000,
+    "segment_frames": [
+      480,
+      480,
+      480,
+      480
+    ],
+    "audio_kind": "synthetic_test_tones",
+    "sampled_motion_excursion_px": [
+      125.55882352941177,
+      108.01886494764693,
+      155.88328456642697,
+      150.7140091745916
+    ],
+    "scene_sampled_issues": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "worker_sampled_peak_rss_bytes": 462053376,
+    "worker_wall_seconds": [
+      38.309,
+      35.611,
+      33.58,
+      38.288
+    ],
+    "aggregate_assembly_rss": "NOT_MEASURED"
+  },
+  "independent_verification": {
+    "archive_crc": "PASS",
+    "archive_digest": "PASS",
+    "bundle_sha256": "PASS",
+    "scene_input_hashes": "PASS",
+    "video_sha256": "PASS",
+    "all_1920_video_pts": "PASS",
+    "full_video_audio_decode": "PASS",
+    "stream_metadata": "PASS",
+    "contact_sheet_visual_review": "Four distinct schematic motion examples; basic design, small subheadings and generous empty space. Not editorial acceptance.",
+    "full_human_playback": "NOT_ATTESTED"
+  },
+  "limitations": [
+    "Synthetic test tones only; no narration or caption synchronization, no real Gemini plan.",
+    "No general aesthetic or scientific correctness gate, production permission or private-mode job admission.",
+    "Earlier draft acceptance gates and aggregate resource qualification outstanding; do not merge or advance task registry."
+  ],
+  "production_approved": false,
+  "publication": false
+}
