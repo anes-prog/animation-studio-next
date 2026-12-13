@@ -18,7 +18,7 @@ from ..runtime.manifest import encode,digest,decode
 from ..media.ffmpeg import Segment,assemble
 from ..media.probe import require,local_file,video_grid,run
 from ..media.verify import sha256_file,full_decode
-from ..captions.layout import FontMeasure,wrap,export_ass,export_srt,tokens
+from ..captions.layout import FontMeasure,phrase_cues,export_ass,export_srt,tokens
 from ..quality.inspect import Expectation,decode_samples,inspect_samples,sample_indices
 
 SPF=1600
@@ -85,13 +85,11 @@ def prepare(manifest,revision):
                 require((w.getframerate(),w.getnchannels(),w.getsampwidth(),w.getcomptype())==(48000,1,2,"NONE")
                         and 24000<=n<=216000 and n==voice["resampled"]["sample_count"],"PHRASE_AUDIO_GRID")
                 b=w.readframes(n+1);require(len(b)==2*n,"PHRASE_TRUNCATED")
-            lines=wrap(ws,measure.width)
-            require(lines is not None,"PHRASE_CAPTION_WIDTH")
             a=cursor;cursor+=n;pcm.append(b);speech_end=cursor
             if pause:
                 pcm.append(b"\x00\x00"*pause);cursor+=pause
-            phrases.append(dict(segment_id=p["segment_id"],word_ids=wids,lines=lines,start_sample=a,speech_end_sample=speech_end,end_sample=cursor,authored_pause_samples=pause,
-                  max_width_px=round(max(measure.width(x) for x in lines),3),wav_sha256=p["wav_sha256"]))
+            phrases.append(dict(segment_id=p["segment_id"],word_ids=wids,text=p["text"],start_sample=a,speech_end_sample=speech_end,end_sample=cursor,authored_pause_samples=pause,
+                  wav_sha256=p["wav_sha256"]))
         f0=nearest(start);f1=(cursor+1599)//1600 if i==len(m["scenes"])-1 else nearest(cursor)
         n=f1-f0
         require(450<=n<=600 and f1<=2400,"NARRATED_SCENE_DURATION")
@@ -130,9 +128,11 @@ def prepare(manifest,revision):
         for k,p in enumerate(phrases):
             a=nearest(p["start_sample"])-f0;b=nearest(p["end_sample"])-f0
             require(0<=a<b<=n,"CAPTION_FRAME_SPAN")
-            cps=len(" ".join(p["lines"]))/((b-a)/30)
-            require(cps<=22,"PHRASE_CPS")
-            cues.append({**p,"start_frame":a,"end_frame":b,"chars_per_second":round(cps,3)})
+            speech_end=nearest(p["speech_end_sample"])-f0
+            for cue in phrase_cues(p["text"],p["word_ids"],measure.width,a,speech_end,b):
+                cues.append({**cue,"segment_id":p["segment_id"],"wav_sha256":p["wav_sha256"],
+                    "phrase_start_sample":p["start_sample"],"phrase_speech_end_sample":p["speech_end_sample"],
+                    "phrase_end_sample":p["end_sample"]})
         jobs.append(dict(raw=new,job_id=checked.job_id,scene_id=s["scene_id"],frames=n,start_frame=f0,
                          cues=cues,oracle=oracle,indices=indices))
     total=(cursor+1599)//1600
@@ -175,7 +175,9 @@ def run_narrated(manifest,out,lock,revision):
             # Sample actual encoded caption presence and safe ROI at the middle of each phrase.
             import numpy as np
             mids=[(x["start_frame"]+x["end_frame"])//2 for x in j["cues"]]
-            caps=decode_samples(rendered,width=1080,height=1920,count=j["frames"],indices=mids)
+            caps={}
+            for offset in range(0,len(mids),24):
+                caps.update(decode_samples(rendered,width=1080,height=1920,count=j["frames"],indices=mids[offset:offset+24]))
             bounds=[]
             for k,buf in caps.items():
                 rgb=np.frombuffer(buf,dtype=np.uint8).reshape(480,270,3)
@@ -193,8 +195,8 @@ def run_narrated(manifest,out,lock,revision):
     (evidence/"captions.json").write_bytes(encode(all_cues))
     report={"scope":"synthetic_phrase_timed_narrated_handoff","renderer_commit":revision,"plan_sha256":m["plan_sha256"],
             "manifest_sha256":sha256_file(manifest),"media":media,"scenes":reports,"word_count":sum(len(c["word_ids"]) for c in all_cues),
-            "phrase_count":len(all_cues),"voice":"locked Kokoro af_heart","timing":"actual phrase PCM boundaries plus explicit authored pauses; no word-level acoustic claim","phrase_pause_samples":m["phrase_pause_samples"],
-            "caption_check":"sampled phrase midpoint only","human_playback":"NOT_RUN","production_approved":False,"publication_allowed":False}
+            "phrase_count":len({c["segment_id"] for c in all_cues}),"cue_count":len(all_cues),"voice":"locked Kokoro af_heart","timing":"actual phrase PCM boundaries; internal sub-cue timing estimated by character weights; no word-level acoustic claim","phrase_pause_samples":m["phrase_pause_samples"],
+            "caption_check":"sampled each cue midpoint only","human_playback":"NOT_RUN","production_approved":False,"publication_allowed":False}
     (evidence/"report.json").write_bytes(encode(report));print(json.dumps(report,sort_keys=True),flush=True)
     return report
 
