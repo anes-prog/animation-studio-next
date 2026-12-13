@@ -152,7 +152,8 @@ def run_batch(bundle,root,lock,revision,*,resume=False,retry_interrupted=False,m
             store.start("assemble",retry_local=retry_interrupted)
             try:
                 # Re-read all input hashes, including audio, before final encode.
-                require(plan(*read_bundle(bundle,revision)[:3],bundle_hash,revision)==specs,"INPUT_CHANGED")
+                fresh=read_bundle(bundle,revision)
+                require(fresh[3]==bundle_hash and plan(*fresh,revision)==specs,"INPUT_CHANGED")
                 segments=[Segment(store.output_path(s.id,"video"),j.total_frames) for s,(_,j,_,_) in zip(specs,jobs)]
                 with tempfile.TemporaryDirectory(dir=attempts,prefix="assembly-") as tmp:
                     final=Path(tmp)/"video.mp4"
