@@ -47,11 +47,13 @@ def prepare(manifest,revision):
     """Full admission, actual phrase WAV durations, exact scene/event/caption grid."""
     manifest=local_file(manifest);root=manifest.parent
     m=read_json(manifest)
-    require(set(m)=={"schema_version","scope","renderer_commit","plan_sha256","scenes"} and
+    require(set(m)=={"schema_version","scope","renderer_commit","plan_sha256","scenes","phrase_pause_samples"} and
             m["schema_version"]==1 and m["scope"]=="synthetic_phrase_handoff" and
             m["renderer_commit"]==revision and re.fullmatch(r"[a-f0-9]{40}",revision) and
             re.fullmatch(r"[a-f0-9]{64}",m["plan_sha256"]),"NARRATED_MANIFEST")
     require(isinstance(m["scenes"],list) and 3<=len(m["scenes"])<=5,"NARRATED_SCENE_COUNT")
+    pause=m["phrase_pause_samples"]
+    require(type(pause) is int and 0<=pause<=28800,"AUTHORED_PAUSE_BUDGET")
     measure=FontMeasure(FONT);jobs=[];seen=set();words=set();pcm=[];cursor=0
     for i,e in enumerate(m["scenes"]):
         require(set(e)=={"job_file","job_sha256","phrases","oracle","event_anchors"},"NARRATED_SCENE_ENTRY")
@@ -85,8 +87,10 @@ def prepare(manifest,revision):
                 b=w.readframes(n+1);require(len(b)==2*n,"PHRASE_TRUNCATED")
             lines=wrap(ws,measure.width)
             require(lines is not None,"PHRASE_CAPTION_WIDTH")
-            a=cursor;cursor+=n;pcm.append(b)
-            phrases.append(dict(segment_id=p["segment_id"],word_ids=wids,lines=lines,start_sample=a,end_sample=cursor,
+            a=cursor;cursor+=n;pcm.append(b);speech_end=cursor
+            if pause:
+                pcm.append(b"\x00\x00"*pause);cursor+=pause
+            phrases.append(dict(segment_id=p["segment_id"],word_ids=wids,lines=lines,start_sample=a,speech_end_sample=speech_end,end_sample=cursor,authored_pause_samples=pause,
                   max_width_px=round(max(measure.width(x) for x in lines),3),wav_sha256=p["wav_sha256"]))
         f0=nearest(start);f1=(cursor+1599)//1600 if i==len(m["scenes"])-1 else nearest(cursor)
         n=f1-f0
@@ -189,7 +193,7 @@ def run_narrated(manifest,out,lock,revision):
     (evidence/"captions.json").write_bytes(encode(all_cues))
     report={"scope":"synthetic_phrase_timed_narrated_handoff","renderer_commit":revision,"plan_sha256":m["plan_sha256"],
             "manifest_sha256":sha256_file(manifest),"media":media,"scenes":reports,"word_count":sum(len(c["word_ids"]) for c in all_cues),
-            "phrase_count":len(all_cues),"voice":"locked Kokoro af_heart","timing":"actual phrase PCM boundaries; no word-level acoustic claim",
+            "phrase_count":len(all_cues),"voice":"locked Kokoro af_heart","timing":"actual phrase PCM boundaries plus explicit authored pauses; no word-level acoustic claim","phrase_pause_samples":m["phrase_pause_samples"],
             "caption_check":"sampled phrase midpoint only","human_playback":"NOT_RUN","production_approved":False,"publication_allowed":False}
     (evidence/"report.json").write_bytes(encode(report));print(json.dumps(report,sort_keys=True),flush=True)
     return report
