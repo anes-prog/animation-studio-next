@@ -1,6 +1,6 @@
 """Trusted native geometry factory; no model-provided code or native imports at module load."""
 from .fonts import FONT_FAMILY
-from .compiler import reveal_points
+from .compiler import reveal_points,split_color
 
 def factory(scene):
     import numpy as np
@@ -52,9 +52,10 @@ def factory(scene):
             m.rotate(s["rotation_rad"],about_point=np.zeros(3))
             m.shift(vec(s["position"]))
             style=s["style"]
-            m.set_fill(style["fill"],opacity=s["opacity"] if s["fill_enabled"] else 0)
+            fill,fa=split_color(style["fill"]);stroke,sa=split_color(style["stroke"])
+            m.set_fill(fill,opacity=s["opacity"]*fa if s["fill_enabled"] else 0)
             width=style["stroke_width"] if o["type"]!="text" else o.get("style",{}).get("stroke_width",0)
-            m.set_stroke(style["stroke"],width=width,opacity=s["opacity"])
+            m.set_stroke(stroke,width=width,opacity=s["opacity"]*sa)
             m.set_z_index(s["z_index"])
             result.append(m)
         return result
