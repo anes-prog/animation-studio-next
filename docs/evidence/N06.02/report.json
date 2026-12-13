@@ -1,0 +1,43 @@
+{
+  "task": "N06.02",
+  "status": "DEVELOPMENT_CANDIDATE_VERIFIED",
+  "ci": {
+    "tested_commit": "2aa38feda6f8913c7d07814503ed69902de080fc",
+    "run_id": 49046101477,
+    "job_id": 150863757638,
+    "passed": 34,
+    "skipped": 2,
+    "failed": 0,
+    "python": "3.12.16",
+    "ffmpeg": "6.1.1-3ubuntu5"
+  },
+  "local": {
+    "tested_source_commit": "9e1ce945b230bd21ba8c6c5a810b17451e632fc5",
+    "passed": 5,
+    "failed": 0,
+    "python": "3.13",
+    "ffmpeg": "7.1.5",
+    "source_blobs": {
+      "src/animation_studio/quality/inspect.py": "6ebaac8884e6ba6cfe7a822c7199b8fe1703a701",
+      "src/animation_studio/runtime/dag.py": "8c5e12677d5e5b2c72fffd36c3d2b5cf836af771",
+      "tests/quality/test_quality.py": "341ec480052a242cfd1d535b4a989d619b70b016",
+      "src/animation_studio/runtime/store.py": "4c107ac3a27439ed088517c27829b66dd3f57c2a",
+      "src/animation_studio/runtime/locks.py": "552313082b62e337adf7300da7ecb30aff584835",
+      "src/animation_studio/runtime/manifest.py": "5f2f78ca1e3f6e87841e18e326874a7fce8d7c4f"
+    }
+  },
+  "verified": [
+    "Decoded marker movement and hold",
+    "Missing marker and safe-box overflow",
+    "Contact-sheet byte format",
+    "Scene-order dependency change",
+    "Actual checkpoint integrity and preservation of unaffected fixture outputs"
+  ],
+  "limitations": [
+    "Color-marker diagnostic, not general object/occlusion detection or editorial review.",
+    "Checkpoint preservation tested with fixture bytes, not a full selective render of scientific scenes.",
+    "Later shared CFR correction tested locally; CI quality run covers the earlier commit, unchanged quality source."
+  ],
+  "production_approved": false,
+  "publication": false
+}
