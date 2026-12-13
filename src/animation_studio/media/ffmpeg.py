@@ -65,7 +65,7 @@ def assemble(segments, wav, output, *, width, height, final_pad_samples=0,
     filters = [f"[{i}:v]scale={width}:{height},setsar=1,fps=30,format=yuv420p,setpts=PTS-STARTPTS[v{i}]"
                for i in range(len(paths))]
     filters.append("".join(f"[v{i}]" for i in range(len(paths))) +
-                   f"concat=n={len(paths)}:v=1:a=0[outv]")
+                   f"concat=n={len(paths)}:v=1:a=0,settb=1/30,setpts=N[outv]")
     filters.append(f"[{len(paths)}:a]{af}[outa]")
     with tempfile.TemporaryDirectory(prefix=".assembly-", dir=output.parent) as tmp:
         candidate = Path(tmp) / "verified.mp4"
@@ -73,7 +73,7 @@ def assemble(segments, wav, output, *, width, height, final_pad_samples=0,
         for path in [*paths, wav]:
             cmd += ["-threads", "2", "-protocol_whitelist", "file,pipe", "-i", path]
         cmd += ["-filter_complex", ";".join(filters), "-map", "[outv]", "-map", "[outa]",
-                "-c:v", "libx264", "-preset", "fast", "-threads", "2", "-pix_fmt", "yuv420p",
+                "-r", "30", "-fps_mode", "cfr", "-c:v", "libx264", "-preset", "fast", "-threads", "2", "-pix_fmt", "yuv420p",
                 "-c:a", "aac", "-b:a", "128k", "-ar", "48000", "-ac", "1",
                 "-movie_timescale", "48000", "-movflags", "+faststart", candidate]
         run(cmd, timeout=180)
