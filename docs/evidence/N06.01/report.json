@@ -1,0 +1,63 @@
+{
+  "task": "N06.01",
+  "status": "DEVELOPMENT_CANDIDATE_VERIFIED",
+  "tested_commit": "3da7e0ebc4304807f981ad95fb54112e29c92fb2",
+  "ci": {
+    "run_id": 49046407262,
+    "job_id": 150864831913,
+    "passed": 167,
+    "skipped": 2,
+    "failed": 0,
+    "artifact_id": 16647302038,
+    "python": "3.12.16",
+    "ffmpeg": "6.1.1-3ubuntu5",
+    "media": {
+      "sha256": "bb77a7d57a11325d1a75f593897da2f60f46fb183712afe861ce8e41a74df5a6",
+      "width": 540,
+      "height": 960,
+      "frames": 60,
+      "duration_seconds": 2,
+      "intended_samples": 96000,
+      "decoded_samples": 96256,
+      "audio_lufs": -16.05,
+      "audio_dbtp": -10.4,
+      "full_decode": "PASS",
+      "cfr_pts": "PASS",
+      "audio_pts": "PASS",
+      "segment_frames": [
+        30,
+        30
+      ],
+      "final_pad_samples": 321
+    }
+  },
+  "local": {
+    "python": "3.13",
+    "ffmpeg": "7.1.5",
+    "passed": 6,
+    "failed": 0,
+    "source_blobs": {
+      "src/animation_studio/media/ffmpeg.py": "18ebfbe9808b1964ddeed41a727d17f9553eb451",
+      "src/animation_studio/media/probe.py": "82dd73e0b69fe1b7d2e67a346d9e370b2d997d02",
+      "src/animation_studio/media/verify.py": "9416ad033481f04b84ad98afcb0e69fb470d54c1",
+      "tests/media/test_assembly.py": "bf01f469d9fac166caba8fd7923a8f856c2d7949"
+    },
+    "result": {
+      "frames": 60,
+      "width": 540,
+      "height": 960,
+      "audio_lufs": -16.05
+    }
+  },
+  "fixes": [
+    "CI installs FFmpeg explicitly.",
+    "Concat timestamps reset to integer 1/30 grid and explicit CFR encoder output; local FPS_MISMATCH reproduced and corrected."
+  ],
+  "limitations": [
+    "Synthetic two-second two-segment fixture; not narrated 60–80 second production video.",
+    "Human playback and speech alignment not independently qualified.",
+    "Upstream N04 acceptance and merge gates remain outstanding."
+  ],
+  "production_approved": false,
+  "publication": false
+}
