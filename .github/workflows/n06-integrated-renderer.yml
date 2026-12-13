@@ -1,0 +1,69 @@
+name: N06.03 native integrated synthetic candidate
+on:
+  push:
+    branches: ['n06-03/integrated-renderer']
+    paths:
+      - 'src/animation_studio/runtime/integration.py'
+      - 'examples/pilots/integrated/**'
+      - 'tests/integration/test_integrated_bundle.py'
+      - '.github/workflows/n06-integrated-renderer.yml'
+permissions:
+  contents: read
+concurrency:
+  group: n06-integrated-renderer
+  cancel-in-progress: true
+jobs:
+  integrated:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Bounded dependency setup and admission tests
+        env:
+          UV_CACHE_DIR: ${{ runner.temp }}/astudio-n06-cache
+        run: |
+          timeout 480 bash -euc '
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends build-essential python3-dev pkg-config libcairo2-dev libpango1.0-dev ffmpeg fontconfig fonts-dejavu-core time
+            python -m pip install --disable-pip-version-check uv==0.10.0
+            echo "768014becc4a9db7261d2192ada9687f1c8c192c183ac6955e733f92a1d3afc6  profiles/math-2d/uv.lock" | sha256sum -c -
+            PYTHON="$(command -v python)"
+            (cd profiles/math-2d && uv sync --locked --no-dev --python "$PYTHON")
+            uv pip install --python profiles/math-2d/.venv/bin/python .
+            uv pip check --python profiles/math-2d/.venv/bin/python
+            test "$(du -sb profiles/math-2d/.venv "$UV_CACHE_DIR" | awk "{s+=\$1} END {print s}")" -le 2147483648
+          '
+          ffmpeg -version | head -n 1
+          ffprobe -version | head -n 1
+          git diff --check f5d20813e4cf8bdf2b4a7ca5a122848a35ddc34a HEAD
+          git rev-parse HEAD
+          env -i PATH="$PATH" HOME="$HOME" profiles/math-2d/.venv/bin/python -m unittest discover -s tests/integration -p 'test_integrated_bundle.py' -v
+      - name: Affected media and quality regression
+        run: |
+          for suite in media quality runtime; do
+            env -i PATH="$PATH" HOME="$HOME" profiles/math-2d/.venv/bin/python -m unittest discover -s "tests/$suite" -p 'test_*.py' -v
+          done
+      - name: Four native synthetic scene renders in network isolation
+        run: |
+          PY="$PWD/profiles/math-2d/.venv/bin/python"
+          CPUSET=$(python -c 'import os; print(",".join(map(str,sorted(os.sched_getaffinity(0))[:2])))')
+          mkdir -p "$RUNNER_TEMP/integration-home"
+          REV=$(git rev-parse HEAD)
+          sudo unshare --net --setgid "$(id -g)" --setuid "$(id -u)" env -i HOME="$RUNNER_TEMP/integration-home" PATH="/usr/bin:/bin" LANG=C.UTF-8 taskset -c "$CPUSET" "$PY" -I examples/pilots/integrated/make_fixture.py "$RUNNER_TEMP/integrated-input" "$REV"
+          timeout 900 sudo unshare --net --setgid "$(id -g)" --setuid "$(id -u)" env -i HOME="$RUNNER_TEMP/integration-home" PATH="/usr/bin:/bin" LANG=C.UTF-8 OPENBLAS_NUM_THREADS=2 OMP_NUM_THREADS=2 taskset -c "$CPUSET" "$PY" -I -m animation_studio.runtime.integration "$RUNNER_TEMP/integrated-input/bundle.json" --work-dir "$RUNNER_TEMP/integrated-run" --lock-file profiles/math-2d/uv.lock --renderer-commit "$REV" --development-probe
+          cp "$RUNNER_TEMP/integrated-input/"{bundle,translation,orbit,path,combined,rights}.json "$RUNNER_TEMP/integrated-run/evidence/"
+          cp /usr/share/doc/fonts-dejavu-core/copyright "$RUNNER_TEMP/integrated-run/evidence/font-copyright.txt"
+          du -sb "$RUNNER_TEMP/integrated-run"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: n06-03-integrated-evidence
+          path: ${{ runner.temp }}/integrated-run/evidence/
+          if-no-files-found: warn
+          retention-days: 30
