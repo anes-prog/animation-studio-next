@@ -1,0 +1,65 @@
+name: N07.01 nonlinear pendulum candidate
+on:
+  push:
+    branches: ['n07-01/pendulum-physics']
+    paths:
+      - 'src/animation_studio/simulation/**'
+      - 'examples/pilots/physics/**'
+      - 'tests/physics/**'
+      - '.github/workflows/n07-pendulum.yml'
+permissions:
+  contents: read
+concurrency:
+  group: n07-pendulum
+  cancel-in-progress: true
+jobs:
+  physics:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Reuse existing locked math profile
+        env:
+          UV_CACHE_DIR: ${{ runner.temp }}/astudio-n07-cache
+        run: |
+          timeout 480 bash -euc '
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends build-essential python3-dev pkg-config libcairo2-dev libpango1.0-dev ffmpeg fontconfig fonts-dejavu-core time
+            python -m pip install --disable-pip-version-check uv==0.10.0
+            echo "768014becc4a9db7261d2192ada9687f1c8c192c183ac6955e733f92a1d3afc6  profiles/math-2d/uv.lock" | sha256sum -c -
+            PYTHON="$(command -v python)"
+            (cd profiles/math-2d && uv sync --locked --no-dev --python "$PYTHON")
+            uv pip install --python profiles/math-2d/.venv/bin/python .
+            uv pip check --python profiles/math-2d/.venv/bin/python
+            test "$(du -sb profiles/math-2d/.venv "$UV_CACHE_DIR" | awk "{s+=\$1} END {print s}")" -le 2147483648
+          '
+          git diff --check 450d9d0a162fa3fa89a301fc8428fff4f0a3976f HEAD
+          git rev-parse HEAD
+          profiles/math-2d/.venv/bin/python -c 'import scipy; print("SCIPY",scipy.__version__)'
+      - name: Numeric and affected engine regressions
+        run: |
+          for suite in physics engines contracts quality; do
+            env -i PATH="$PATH" HOME="$HOME" profiles/math-2d/.venv/bin/python -m unittest discover -s "tests/$suite" -p 'test_*.py' -v
+          done
+      - name: Real native pendulum render and independent pixel oracle
+        run: |
+          PY="$PWD/profiles/math-2d/.venv/bin/python"
+          CPUSET=$(python -c 'import os; print(",".join(map(str,sorted(os.sched_getaffinity(0))[:2])))')
+          mkdir -p "$RUNNER_TEMP/physics-home" "$RUNNER_TEMP/physics-work"
+          REV=$(git rev-parse HEAD)
+          sudo unshare --net --setgid "$(id -g)" --setuid "$(id -u)" env -i HOME="$RUNNER_TEMP/physics-home" PATH="/usr/bin:/bin" LANG=C.UTF-8 OPENBLAS_NUM_THREADS=2 OMP_NUM_THREADS=2 taskset -c "$CPUSET" "$PY" -I examples/pilots/physics/pendulum_fixture.py prepare "$RUNNER_TEMP/physics-input" "$REV"
+          sudo unshare --net --setgid "$(id -g)" --setuid "$(id -u)" env -i HOME="$RUNNER_TEMP/physics-home" PATH="/usr/bin:/bin" LANG=C.UTF-8 OPENBLAS_NUM_THREADS=2 OMP_NUM_THREADS=2 taskset -c "$CPUSET" "$PY" -I -m animation_studio.engines.manim_ce.supervisor "$RUNNER_TEMP/physics-input/job.json" --work-dir "$RUNNER_TEMP/physics-work" --lock-file profiles/math-2d/uv.lock --renderer-commit "$REV" --development-probe --resolution final
+          timeout 120 sudo unshare --net --setgid "$(id -g)" --setuid "$(id -u)" env -i HOME="$RUNNER_TEMP/physics-home" PATH="/usr/bin:/bin" LANG=C.UTF-8 OPENBLAS_NUM_THREADS=2 OMP_NUM_THREADS=2 taskset -c "$CPUSET" "$PY" -I examples/pilots/physics/pendulum_fixture.py verify "$RUNNER_TEMP/physics-input" "$RUNNER_TEMP/physics-work" "$RUNNER_TEMP/physics-evidence"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: n07-01-physics-evidence
+          path: ${{ runner.temp }}/physics-evidence/
+          if-no-files-found: warn
+          retention-days: 30
