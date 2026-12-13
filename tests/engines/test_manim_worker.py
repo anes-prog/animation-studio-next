@@ -48,8 +48,8 @@ class WorkerTests(unittest.TestCase):
         scene["events"].append(dict(id="reveal",op="create",target_id="center",start_frame=0,end_frame=30,easing="linear",params={}))
         with self.assertRaises(ValidationError):
             check_scene(scene)
-    def test_oversize_geometry_and_alpha_blocks(self):
-        for update in ({"radius":100},{"style":{"fill":"#12345678"}}):
+    def test_oversize_geometry_and_stroke_blocks(self):
+        for update in ({"radius":100},{"style":{"stroke_width":100}}):
             scene=copy.deepcopy(SCENE)
             scene["objects"][0].update(update)
             with self.assertRaises(ValidationError):
