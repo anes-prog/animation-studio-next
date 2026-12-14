@@ -4,6 +4,7 @@ import math
 from importlib.metadata import version
 
 from ..runtime.manifest import encode, digest
+from ..engines.duration import valid_scene_frames
 
 FPS=30
 SCIPY_VERSION="1.18.1"
@@ -22,7 +23,7 @@ class Pendulum:
                         (self.angle_rad,-1.2,1.2),(self.velocity_rad_s,-1,1)):
             if type(x) not in (float,int) or not math.isfinite(x) or not lo<=x<=hi:
                 raise ValueError("PENDULUM_PARAMETER")
-        if type(self.frames) is not int or not 450<=self.frames<=600:
+        if not valid_scene_frames(self.frames,engine="physics_scipy"):
             raise ValueError("PENDULUM_FRAME_BUDGET")
 
 

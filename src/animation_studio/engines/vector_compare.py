@@ -7,6 +7,7 @@ import subprocess
 import sys
 
 from ..contracts.semantic import validate
+from .duration import valid_scene_frames
 from ..engines.manim_ce.compiler import check_scene, sample
 from ..media.probe import require, video_grid
 
@@ -24,7 +25,8 @@ def admit(raw):
             "VECTOR_SYNTHETIC_ONLY")
     scene = data["scenes"][0]
     check_scene(scene)
-    require(450 <= job.total_frames <= 600 and scene["camera"]["type"] == "fixed"
+    require(valid_scene_frames(job.total_frames,engine="pycairo") and scene["camera"]["type"] == "fixed"
+            and scene["camera"].get("position",[0,0])==[0,0] and scene["camera"].get("zoom",1)==1
             and not scene["relations"] and not scene["variables"], "VECTOR_FIXED_CAMERA_ONLY")
     require(all(o["type"] in {"circle", "rect", "line", "polyline"} and
                 o.get("opacity", 1) == 1 and o.get("scale", 1) == 1

@@ -49,3 +49,33 @@ jobs:
             env -i PATH="$PATH" HOME="$HOME" profiles/math-2d/.venv/bin/python -m unittest discover -s "tests/$suite" -p 'test_*.py' -v
           done
           env -i PATH="$PATH" HOME="$HOME" profiles/math-2d/.venv/bin/python -m unittest discover -s tests -p 'test_protocol*_v1.py' -v
+  vtk-native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.13'
+      - name: Existing scientific 3D development dependencies only
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg libegl1 libegl-mesa0 libgl1 libgl1-mesa-dri fonts-dejavu-core
+          python -m pip install --disable-pip-version-check 'vtk==9.6.2' 'numpy==2.3.5' 'Pillow==12.3.0' 'matplotlib==3.10.8'
+          python -m pip check
+          python -m pip freeze
+          git rev-parse HEAD
+      - name: Real software EGL render and independent frame decoding
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/vtk-evidence"
+          CPUSET=$(python -c 'import os; print(",".join(map(str,sorted(os.sched_getaffinity(0))[:2])))')
+          sudo unshare --net -- env -i PATH="$PATH" HOME="$HOME" PYTHONPATH="$GITHUB_WORKSPACE/src" VTK_DEFAULT_OPENGL_WINDOW=vtkEGLRenderWindow LIBGL_ALWAYS_SOFTWARE=1 LP_NUM_THREADS=2 OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 timeout 180s taskset -c "$CPUSET" "$(command -v python)" "$GITHUB_WORKSPACE/examples/pilots/scientific3d/variable_probe.py" "$RUNNER_TEMP/vtk-evidence"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: vtk-variable-native-evidence
+          path: ${{ runner.temp }}/vtk-evidence
+          retention-days: 14

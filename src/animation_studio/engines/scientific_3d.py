@@ -4,6 +4,7 @@ No arbitrary expressions, model code, URLs, file paths or runtime installation.
 Only normalized central inverse-square and inverse-cube-magnitude fields.
 """
 import math
+from .duration import valid_scene_frames
 
 def validate_spec(spec):
     if not isinstance(spec,dict) or set(spec)!={"schema_version","field","strength","radii","camera_arc_deg","frames"}:
@@ -19,7 +20,7 @@ def validate_spec(spec):
     arc=spec["camera_arc_deg"]
     if not isinstance(arc,list) or len(arc)!=2 or not all(bounded(x,-65,65) for x in arc) or not 30<=arc[1]-arc[0]<=120:
         raise ValueError("FIELD_CAMERA")
-    if type(spec["frames"]) is not int or not 60<=spec["frames"]<=120:raise ValueError("FIELD_FRAMES")
+    if not (valid_scene_frames(spec["frames"],engine="vtk_3d",probe=True) or valid_scene_frames(spec["frames"],engine="vtk_3d")):raise ValueError("FIELD_FRAMES")
     return spec
 
 def field_rows(spec):

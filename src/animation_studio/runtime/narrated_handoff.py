@@ -11,6 +11,7 @@ import wave
 
 from ..contracts.semantic import validate, resource, EXTENDED_BUDGET_ID, EXTENDED_MAX_FRAMES
 from ..engines.manim_ce.supervisor import execute, scratch_bytes
+from ..engines.duration import valid_scene_frames, MIN_VIDEO_FRAMES, MAX_VIDEO_FRAMES
 from ..engines.manim_ce.compiler import check_scene
 from ..engines.manim_ce.fonts import verify_font
 from ..runtime.store import RunStore
@@ -98,8 +99,7 @@ def prepare(manifest,revision):
                   wav_sha256=p["wav_sha256"]))
         f0=nearest(start);f1=(cursor+1599)//1600 if i==len(m["scenes"])-1 else nearest(cursor)
         n=f1-f0
-        ceiling=EXTENDED_MAX_FRAMES if j["budget_id"]==EXTENDED_BUDGET_ID else 600
-        require(450<=n<=ceiling and f1<=2400,"NARRATED_SCENE_DURATION")
+        require(valid_scene_frames(n,j["budget_id"]) and f1<=MAX_VIDEO_FRAMES,"NARRATED_SCENE_DURATION")
         byid={p["segment_id"]:p for p in phrases}
         require(len(byid)==len(phrases),"DUPLICATE_PHRASE")
         anchors=e["event_anchors"]
@@ -143,7 +143,7 @@ def prepare(manifest,revision):
         jobs.append(dict(raw=new,job_id=checked.job_id,scene_id=s["scene_id"],frames=n,start_frame=f0,
                          cues=cues,oracle=oracle,indices=indices))
     total=(cursor+1599)//1600
-    require(1800<=total<=2400 and sum(x["frames"] for x in jobs)==total,"NARRATED_TOTAL_DURATION")
+    require(MIN_VIDEO_FRAMES<=total<=MAX_VIDEO_FRAMES and sum(x["frames"] for x in jobs)==total,"NARRATED_TOTAL_DURATION")
     return jobs,pcm,cursor,total,m
 
 
