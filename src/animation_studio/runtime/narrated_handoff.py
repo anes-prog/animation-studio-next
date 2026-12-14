@@ -169,6 +169,8 @@ def run_narrated(manifest,out,lock,revision):
             require(sha256_file(p)==worker["sha256"],"WORKER_HASH")
             frames=decode_samples(p,width=1080,height=1920,count=j["frames"],indices=j["indices"])
             q=inspect_samples(j["scene_id"],frames,[j["oracle"]],j["frames"])
+            from ..quality.composition import analyze_samples
+            composition=analyze_samples(frames)
             if q["status"]!="NO_SAMPLED_ISSUES":
                 # Preserve bounded, synthetic diagnostic evidence before failing closed.
                 failure=evidence/("motion_failure_"+j["scene_id"]);failure.mkdir()
@@ -180,6 +182,7 @@ def run_narrated(manifest,out,lock,revision):
                 raise RuntimeError("MOTION_DIAGNOSTIC")
             name=f"scene_{i:02d}";folder=evidence/name;folder.mkdir()
             (folder/"job.json").write_bytes(j["raw"])
+            (folder/"composition.json").write_bytes(encode(composition))
             (folder/"captions.ass").write_text(export_ass({"cues":j["cues"]}),encoding="utf-8")
             rendered=folder/"captioned.mp4"
             subprocess.run(["ffmpeg","-v","error","-nostdin","-n","-threads","2","-filter_threads","2",
@@ -201,7 +204,7 @@ def run_narrated(manifest,out,lock,revision):
                 require(len(xs)>8 and xs.min()>=22 and xs.max()<225,"CAPTION_SAMPLE_ROI")
                 bounds.append([int(xs.min()),int(ys.min()+332),int(xs.max()),int(ys.max()+332)])
             segments.append(Segment(rendered,j["frames"]))
-            reports.append({"scene_id":j["scene_id"],"worker":worker,"motion":q,"caption_samples":mids,"caption_bounds":bounds,
+            reports.append({"scene_id":j["scene_id"],"worker":worker,"motion":q,"composition":composition,"caption_samples":mids,"caption_bounds":bounds,
                             "captioned_sha256":sha256_file(rendered)})
         all_cues.extend({**c,"start_frame":c["start_frame"]+j["start_frame"],
             "end_frame":c["end_frame"]+j["start_frame"]} for c in j["cues"])
