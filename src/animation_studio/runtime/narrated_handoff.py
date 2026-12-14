@@ -183,6 +183,9 @@ def run_narrated(manifest,out,lock,revision):
             name=f"scene_{i:02d}";folder=evidence/name;folder.mkdir()
             (folder/"job.json").write_bytes(j["raw"])
             (folder/"composition.json").write_bytes(encode(composition))
+            from ..quality.framing import propose_framing
+            framing=propose_framing(decode(j["raw"])["scenes"][0],composition)
+            (folder/"framing-proposal.json").write_bytes(encode(framing))
             (folder/"captions.ass").write_text(export_ass({"cues":j["cues"]}),encoding="utf-8")
             rendered=folder/"captioned.mp4"
             subprocess.run(["ffmpeg","-v","error","-nostdin","-n","-threads","2","-filter_threads","2",
