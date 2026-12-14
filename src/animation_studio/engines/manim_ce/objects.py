@@ -35,7 +35,7 @@ def factory(scene):
             m1,m2=bases[src].copy(),bases[dst].copy()
             m1.align_points(m2)
             morphs[src]=(m1,m2)
-    def frame(states):
+    def frame(states,*,bounds_sink=None):
         result=[]
         for oid,o in objects.items():
             s=states[oid]
@@ -57,6 +57,9 @@ def factory(scene):
             width=style["stroke_width"] if o["type"]!="text" else o.get("style",{}).get("stroke_width",0)
             m.set_stroke(stroke,width=width,opacity=s["opacity"]*sa)
             m.set_z_index(s["z_index"])
+            if bounds_sink is not None:
+                lo,hi=m.get_corner(np.array([-1,-1,0])),m.get_corner(np.array([1,1,0]))
+                bounds_sink.append((oid,o["type"],[float(lo[0]),float(lo[1]),float(hi[0]),float(hi[1])]))
             result.append(m)
         return result
     return frame

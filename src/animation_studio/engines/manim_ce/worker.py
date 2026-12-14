@@ -36,6 +36,9 @@ def render_graph(scene,ffmpeg,mode="preview"):
     with tempconfig({"renderer":"cairo","pixel_width":width,"pixel_height":height,
                      "frame_width":9,"frame_height":16,"frame_rate":30,
                      "background_color":"#101820","background_opacity":1}):
+        from ...quality.layout import indices,inspect_layout,summarize
+        layout_indices=set(indices(scene["duration_frames"]))
+        layout_samples=[]
         build=factory(scene)
         camera=None
         last_camera=None
@@ -54,7 +57,10 @@ def render_graph(scene,ffmpeg,mode="preview"):
                                   background_color="#101820",background_opacity=1)
                     last_camera=pose
                 camera.reset()
-                camera.capture_mobjects(build(states))
+                bounds=[] if frame in layout_indices else None
+                camera.capture_mobjects(build(states,bounds_sink=bounds))
+                if bounds is not None:
+                    layout_samples.append({"frame":frame,**inspect_layout(bounds,pose)})
                 pixels=np.asarray(camera.pixel_array,dtype=np.uint8)
                 if pixels.shape!=(height,width,4):
                     raise RuntimeError("unexpected frame shape")
@@ -62,6 +68,7 @@ def render_graph(scene,ffmpeg,mode="preview"):
             proc.stdin.close()
             if proc.wait()!=0:
                 raise RuntimeError("encoder failed")
+            Path("layout.json").write_text(json.dumps(summarize(scene,layout_samples),sort_keys=True),encoding="utf-8")
         finally:
             if proc.poll() is None:
                 proc.kill()

@@ -165,6 +165,10 @@ def execute(raw,root,lock,revision,*,resolution='preview'):
                 or result["frame_count"]!=job.total_frames or result["sha256"]!=digest(blob)
                 or result["bytes"]!=len(blob) or result["decode"]!="PASS" or result["pts"]!="PASS"):
                 raise StoreError(7,"WORKER_RESULT_MISMATCH")
+            layout=stage/"layout.json"
+            plain(layout)
+            if layout.stat().st_size>2_000_000:raise StoreError(5,"LAYOUT_REPORT_BUDGET")
+            result["layout"]=json.loads(layout.read_bytes())
             result.update(metrics=metrics,scope="synthetic_development_"+resolution,production_approved=False,
                           renderer_commit=revision,profile_lock_sha256=MATH_2D.lock_sha256)
             store.commit("render_scene",{"video":blob,"report":json.dumps(result,sort_keys=True).encode()})
