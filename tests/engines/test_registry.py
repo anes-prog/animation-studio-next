@@ -9,7 +9,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from animation_studio.engines.registry import MATH_2D, registry
+from animation_studio.engines.registry import MATH_2D, MATH_2D_EXTENDED, registry
 from animation_studio.engines.preflight import Inventory, inspect, preflight, lock_digest
 from animation_studio.engines.selector import select
 from animation_studio.contracts.semantic import ValidationError
@@ -44,9 +44,23 @@ class RegistryTests(unittest.TestCase):
         self.assertEqual(exc.exception.reason,reason)
 
     def test_no_production_profiles(self):
-        self.assertEqual([p.id for p in registry()],["math-2d"])
+        self.assertEqual([p.id for p in registry()],["math-2d","math-2d-extended"])
         self.assertTrue(all(p.status=="candidate" for p in registry()))
         self.reject(job(),3,"PROFILE_NOT_APPROVED")
+
+    def test_extended_candidate_requires_explicit_budget_and_inventory(self):
+        data=job()
+        data["budget_id"]=MATH_2D_EXTENDED.budget_id
+        data["scenes"][0]["duration_frames"]=616
+        with self.assertRaises(ValidationError) as exc:
+            select(raw(data),{MATH_2D_EXTENDED.id:inventory(MATH_2D_EXTENDED)})
+        self.assertEqual(exc.exception.reason,"PROFILE_NOT_APPROVED")
+        with self.assertRaises(ValidationError) as exc:
+            select(raw(data),{MATH_2D.id:inventory()},development_probe=True)
+        self.assertEqual(exc.exception.reason,"INVENTORY_MISSING")
+        chosen=select(raw(data),{MATH_2D_EXTENDED.id:inventory(MATH_2D_EXTENDED)},development_probe=True)
+        self.assertEqual(chosen.profiles,(MATH_2D_EXTENDED.id,))
+        self.assertFalse(chosen.render_ready)
 
     def test_explicit_candidate_is_deterministic_not_ready(self):
         first=select(raw(job()),{"math-2d":inventory()},development_probe=True)
