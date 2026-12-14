@@ -147,9 +147,11 @@ def prepare(manifest,revision):
     return jobs,pcm,cursor,total,m
 
 
-def run_narrated(manifest,out,lock,revision):
+def run_narrated(manifest,out,lock,revision,*,editorial_selection=None):
     require(sha256_file(lock)==LOCK,"PROFILE_LOCK")
     jobs,pcm,samples,total,m=prepare(manifest,revision)
+    from .editorial import admission,candidate_job,compare_layout
+    selection=admission(jobs,editorial_selection)
     out=Path(out).absolute()
     require(not out.exists() and not out.is_symlink() and out.parent.is_dir(),"NEW_RUN")
     budget=resource("budgets.example.json")
@@ -187,10 +189,30 @@ def run_narrated(manifest,out,lock,revision):
             framing=propose_framing(decode(j["raw"])["scenes"][0],composition)
             (folder/"framing-proposal.json").write_bytes(encode(framing))
             (folder/"layout.json").write_bytes(encode(worker["layout"]))
-            # Independent text must be designated by the editorial caller, not guessed.
-            from ..quality.relayout import propose_text_layout
-            relayout=propose_text_layout(decode(j["raw"])["scenes"][0],worker["layout"],[])
+            # Explicit development-only selection; never infer independent text IDs.
+            relayout,repair_raw=candidate_job(j["raw"],worker["layout"],selection.get(j["scene_id"],()))
             (folder/"relayout-proposal.json").write_bytes(encode(relayout))
+            repair_status="NOT_REQUESTED" if j["scene_id"] not in selection else "NO_CANDIDATE"
+            if repair_raw is not None:
+                require(scratch_bytes(out)<.6*budget["budget"]["max_scratch_bytes"],"EDITORIAL_SCRATCH")
+                repaired=execute(repair_raw,work,lock,revision,resolution="final")
+                rid=decode(repair_raw)["job_id"]
+                with RunStore(work,rid) as repair_store:
+                    rp=repair_store.output_path("render_scene","video")
+                    require(sha256_file(rp)==repaired["sha256"],"EDITORIAL_WORKER_HASH")
+                    rf=decode_samples(rp,width=1080,height=1920,count=j["frames"],indices=j["indices"])
+                    rq=inspect_samples(j["scene_id"],rf,[j["oracle"]],j["frames"])
+                    rc=analyze_samples(rf)
+                    accepted=compare_layout(worker["layout"],repaired["layout"],relayout,rq) and not (set(rc["warnings"])-set(composition["warnings"]))
+                    (folder/"repair-job.json").write_bytes(repair_raw)
+                    (folder/"repair-review.json").write_bytes(encode({"candidate_worker":repaired,"motion":rq,"composition":rc,"accepted_for_development":accepted,"production_approved":False}))
+                    if accepted:
+                        selected=folder/"selected-silent.mp4"
+                        shutil.copyfile(rp,selected)
+                        require(sha256_file(selected)==repaired["sha256"],"EDITORIAL_COPY_HASH")
+                        p=selected;worker=repaired;q=rq;composition=rc
+                        repair_status="SELECTED_DEVELOPMENT"
+                    else:repair_status="REJECTED_KEEP_ORIGINAL"
             (folder/"captions.ass").write_text(export_ass({"cues":j["cues"]}),encoding="utf-8")
             rendered=folder/"captioned.mp4"
             subprocess.run(["ffmpeg","-v","error","-nostdin","-n","-threads","2","-filter_threads","2",
@@ -213,7 +235,7 @@ def run_narrated(manifest,out,lock,revision):
                 bounds.append([int(xs.min()),int(ys.min()+332),int(xs.max()),int(ys.max()+332)])
             segments.append(Segment(rendered,j["frames"]))
             reports.append({"scene_id":j["scene_id"],"worker":worker,"motion":q,"composition":composition,"caption_samples":mids,"caption_bounds":bounds,
-                            "captioned_sha256":sha256_file(rendered)})
+                            "captioned_sha256":sha256_file(rendered),"editorial_repair":repair_status})
         all_cues.extend({**c,"start_frame":c["start_frame"]+j["start_frame"],
             "end_frame":c["end_frame"]+j["start_frame"]} for c in j["cues"])
     media=assemble(segments,wav,evidence/"narrated.mp4",width=1080,height=1920,final_pad_samples=total*1600-samples)
@@ -222,7 +244,7 @@ def run_narrated(manifest,out,lock,revision):
     report={"scope":"synthetic_phrase_timed_narrated_handoff","renderer_commit":revision,"plan_sha256":m["plan_sha256"],
             "manifest_sha256":sha256_file(manifest),"media":media,"scenes":reports,"word_count":sum(len(c["word_ids"]) for c in all_cues),
             "phrase_count":len({c["segment_id"] for c in all_cues}),"cue_count":len(all_cues),"voice":"locked Kokoro af_heart","timing":"actual phrase PCM boundaries; internal sub-cue timing estimated by character weights; no word-level acoustic claim","phrase_pause_samples":m["phrase_pause_samples"],
-            "caption_check":"sampled each cue midpoint only","human_playback":"NOT_RUN","production_approved":False,"publication_allowed":False}
+            "editorial_selection":selection,"narration_sha256":sha256_file(wav),"caption_check":"sampled each cue midpoint only","human_playback":"NOT_RUN","production_approved":False,"publication_allowed":False}
     (evidence/"report.json").write_bytes(encode(report));print(json.dumps(report,sort_keys=True),flush=True)
     return report
 
@@ -230,4 +252,5 @@ def run_narrated(manifest,out,lock,revision):
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("manifest",type=Path);p.add_argument("out",type=Path)
     p.add_argument("lock",type=Path);p.add_argument("revision");p.add_argument("--development-probe",required=True,action="store_true")
-    a=p.parse_args();run_narrated(a.manifest,a.out,a.lock,a.revision)
+    p.add_argument("--editorial-selection",type=Path)
+    a=p.parse_args();run_narrated(a.manifest,a.out,a.lock,a.revision,editorial_selection=read_json(a.editorial_selection) if a.editorial_selection else None)
