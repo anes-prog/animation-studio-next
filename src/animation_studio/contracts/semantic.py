@@ -124,8 +124,12 @@ def scene_checks(scene, i, table, known):
         add("relation", relation["type"], f"{ptr}/relations/{k}")
     add("camera", scene["camera"]["type"], ptr+"/camera/type")
     if scene["camera"]["type"] == "fixed":
-        need(scene["camera"].get("position",[0,0]) == [0,0] and scene["camera"].get("zoom",1)==1,
-             "UNSUPPORTED_FIXED_CAMERA_TRANSFORM", ptr+"/camera", 3)
+        # Same bounded transform as the native compiler. Fixed means time-invariant,
+        # not necessarily the default origin or zoom. Production admission is unchanged.
+        camera=scene["camera"]
+        need(all(math.isfinite(v) and abs(v)<=8 for v in camera.get("position",[0,0]))
+             and math.isfinite(camera.get("zoom",1)) and .5<=camera.get("zoom",1)<=3,
+             "FIXED_CAMERA_TRANSFORM_OUT_OF_RANGE", ptr+"/camera", 3)
     for k,e in enumerate(scene["events"]):
         p = f"{ptr}/events/{k}"
         add("event", e["op"], p+"/op")

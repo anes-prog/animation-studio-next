@@ -112,8 +112,24 @@ class SemanticTests(unittest.TestCase):
         self.reject(2,"SCENE_SEMANTICS")
 
     def test_fixed_camera_transform(self):
-        self.scene["camera"]["zoom"]=2
-        self.reject(3,"UNSUPPORTED_FIXED_CAMERA_TRANSFORM")
+        for position,zoom in (([0,0],1),([1.5,-2],1.25),([-8,8],.5),([8,-8],3)):
+            with self.subTest(position=position,zoom=zoom):
+                self.scene["camera"].update(position=position,zoom=zoom)
+                camera=self.check().job.as_dict()["scenes"][0]["camera"]
+                self.assertEqual(camera["position"],position)
+                self.assertEqual(camera["zoom"],zoom)
+
+    def test_fixed_camera_transform_out_of_range(self):
+        for position,zoom in (([8.001,0],1),([0,-8.001],1),([0,0],.499),([0,0],3.001)):
+            with self.subTest(position=position,zoom=zoom):
+                self.scene["camera"].update(position=position,zoom=zoom)
+                self.assertEqual(self.reject(3,"FIXED_CAMERA_TRANSFORM_OUT_OF_RANGE"),"/scenes/0/camera")
+
+    def test_fixed_camera_still_rejects_animation(self):
+        self.scene["events"].append(dict(id="pan",op="camera_pan",target_id="camera",
+            start_frame=0,end_frame=450,params={"from":[0,0],"to":[1,0]},easing="linear"))
+        self.scene["required_capabilities"].append("camera")
+        self.reject(3,"INVALID_CAMERA_TARGET")
 
     def test_closed_schema_and_safe_pointer(self):
         self.scene["objects"][0]["private_canary"]="never echo"

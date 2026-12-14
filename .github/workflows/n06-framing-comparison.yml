@@ -4,6 +4,8 @@ on:
     branches: ['integration/renderer-candidate']
     paths:
       - '.github/workflows/n06-framing-comparison.yml'
+      - 'src/animation_studio/contracts/semantic.py'
+      - 'examples/pilots/framing_comparison.py'
 permissions:
   contents: read
 concurrency:
