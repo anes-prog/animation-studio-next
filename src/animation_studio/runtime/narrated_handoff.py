@@ -186,6 +186,11 @@ def run_narrated(manifest,out,lock,revision):
             from ..quality.framing import propose_framing
             framing=propose_framing(decode(j["raw"])["scenes"][0],composition)
             (folder/"framing-proposal.json").write_bytes(encode(framing))
+            (folder/"layout.json").write_bytes(encode(worker["layout"]))
+            # Independent text must be designated by the editorial caller, not guessed.
+            from ..quality.relayout import propose_text_layout
+            relayout=propose_text_layout(decode(j["raw"])["scenes"][0],worker["layout"],[])
+            (folder/"relayout-proposal.json").write_bytes(encode(relayout))
             (folder/"captions.ass").write_text(export_ass({"cues":j["cues"]}),encoding="utf-8")
             rendered=folder/"captioned.mp4"
             subprocess.run(["ffmpeg","-v","error","-nostdin","-n","-threads","2","-filter_threads","2",

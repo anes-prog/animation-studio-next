@@ -38,3 +38,20 @@ def repair_plan(reports):
             unknown.add(sid)
     return {"affected_scenes":sorted(affected),"unknown_scenes":sorted(unknown),
             "review_required":True,"auto_rerender":False,"production_approved":False}
+
+def editorial_repair_plan(reports):
+    """Identify candidate scene-local changes without invalidating unrelated work."""
+    require(isinstance(reports,list) and 1<=len(reports)<=24,"REPORTS_REQUIRED",2)
+    ids=set();affected=[];review=[]
+    for r in reports:
+        sid=r.get("scene_id")
+        require(identifier(sid) and sid not in ids,"INVALID_REPORT",2);ids.add(sid)
+        if r.get("status")=="CANDIDATE":
+            require(is_sha(r.get("source_scene_sha256")) and is_sha(r.get("candidate_scene_sha256"))
+                    and r.get("candidate_scene",{}).get("scene_id")==sid
+                    and digest(encode(r["candidate_scene"]))==r["candidate_scene_sha256"]
+                    and r["source_scene_sha256"]!=r["candidate_scene_sha256"],"CANDIDATE_IDENTITY",2)
+            affected.append(sid)
+        else:review.append(sid)
+    return {"affected_scenes":sorted(affected),"review_scenes":sorted(review),
+            "unchanged_scenes":sorted(ids-set(affected)),"auto_rerender":False,"production_approved":False}
