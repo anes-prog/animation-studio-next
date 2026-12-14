@@ -129,7 +129,7 @@ class SemanticTests(unittest.TestCase):
         self.scene["events"].append(dict(id="pan",op="camera_pan",target_id="camera",
             start_frame=0,end_frame=450,params={"from":[0,0],"to":[1,0]},easing="linear"))
         self.scene["required_capabilities"].append("camera")
-        self.reject(3,"INVALID_CAMERA_TARGET")
+        self.reject(2,"INVALID_CAMERA_TARGET")
 
     def test_closed_schema_and_safe_pointer(self):
         self.scene["objects"][0]["private_canary"]="never echo"
