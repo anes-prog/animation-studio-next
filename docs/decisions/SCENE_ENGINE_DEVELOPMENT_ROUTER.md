@@ -1,0 +1,8 @@
+# Scene engine routing (development only)
+Frozen protocol v1 remains unchanged. Each narrated manifest entry defaults to Manim; explicit engine IDs are manim_ce, pycairo, physics_scipy, vtk_3d. Unknown routes fail without fallback. See scene_capability_snapshot() for the machine-readable catalog.
+- Pycairo: v1 job, default fixed camera, no text/relations/assets, supported shapes and move events only; native HD.
+- Physics: v1 job with explicit static ideal-pendulum group and engine_spec (kind, group_id, length_m, gravity_m_s2, angle_rad, velocity_rad_s); no authored events or event anchors. The solver and independent numerical oracle generate bounded rotations after actual PCM timing. Manim renders this graph. Numeric parameters are not arbitrary expressions.
+- VTK: entry has engine, scene_id, engine_spec, phrases (no 2D job to silently discard). engine_spec is the typed central-field schema without frames; frames are derived from narration. Explicit trusted local VTK Python executable required. Native 540×960 is independently verified and upscaled to the shared 1080×1920 caption pipeline, not native-HD qualification. No general 3D geometry or text repair claim.
+- Manim defaults preserve the original v1 job and marker oracle. Explicit text repair only when supported; no silent substitute for an unsupported engine.
+- 450–600 frames per narrated scene, 1800–2400 total at 30fps. Existing 620-frame Manim-only development extension is separate. Short VTK probes 60–120 frames do not authorize narrated jobs.
+No approved production profile, new provider request, or publication. Actual profile/rights and full mixed-engine integration evidence still required.

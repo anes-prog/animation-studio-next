@@ -6,7 +6,8 @@ from ..quality.relayout import propose_text_layout
 def admission(jobs,selection):
     if selection is None:return {}
     if not isinstance(selection,dict) or len(selection)>5:raise ValueError("EDITORIAL_SELECTION")
-    byid={j["scene_id"]:decode(j["raw"])["scenes"][0] for j in jobs}
+    from ..engines.registry import scene_engine
+    byid={j["scene_id"]:decode(j["raw"])["scenes"][0] for j in jobs if scene_engine(j.get("engine","manim_ce")).text_relayout}
     result={}
     for sid,ids in selection.items():
         if sid not in byid or not isinstance(ids,list) or not 1<=len(ids)<=16 or not all(identifier(i) for i in ids) or len(set(ids))!=len(ids):

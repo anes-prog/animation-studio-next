@@ -28,6 +28,7 @@ def propose_text_layout(scene,layout,independent_ids):
         raise ValueError("NOT_TEXT_OBJECT")
     linked={c for o in objects.values() if o["type"]=="group" for c in o["children"]}
     linked.update(e["target_id"] for e in scene["events"])
+    linked.update(e["params"]["to_object_id"] for e in scene["events"] if e["op"]=="morph")
     linked.update(m["object_id"] for m in scene["expected_motion"])
     linked.update(r[k] for r in scene["relations"] for k in ("child","center","target","path_id") if k in r)
     flagged={i for sample in samples for w in sample["warnings"] for i in w["objects"]}

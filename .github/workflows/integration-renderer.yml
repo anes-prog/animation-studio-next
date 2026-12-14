@@ -73,6 +73,9 @@ jobs:
           mkdir "$RUNNER_TEMP/vtk-evidence"
           CPUSET=$(python -c 'import os; print(",".join(map(str,sorted(os.sched_getaffinity(0))[:2])))')
           sudo unshare --net -- env -i PATH="$PATH" HOME="$HOME" PYTHONPATH="$GITHUB_WORKSPACE/src" VTK_DEFAULT_OPENGL_WINDOW=vtkEGLRenderWindow LIBGL_ALWAYS_SOFTWARE=1 LP_NUM_THREADS=2 OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 timeout 180s taskset -c "$CPUSET" "$(command -v python)" "$GITHUB_WORKSPACE/examples/pilots/scientific3d/variable_probe.py" "$RUNNER_TEMP/vtk-evidence"
+      - name: Return evidence ownership to runner
+        if: always()
+        run: sudo chown -R "$(id -u):$(id -g)" "$RUNNER_TEMP/vtk-evidence" || true
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:

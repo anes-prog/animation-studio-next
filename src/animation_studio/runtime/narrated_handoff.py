@@ -12,6 +12,8 @@ import wave
 from ..contracts.semantic import validate, resource, EXTENDED_BUDGET_ID, EXTENDED_MAX_FRAMES
 from ..engines.manim_ce.supervisor import execute, scratch_bytes
 from ..engines.duration import valid_scene_frames, MIN_VIDEO_FRAMES, MAX_VIDEO_FRAMES
+from ..engines.router import engine_entry,field_spec,bind_physics,admit_v1,render_scene,inspect_field
+from ..engines.registry import scene_engine
 from ..engines.manim_ce.compiler import check_scene
 from ..engines.manim_ce.fonts import verify_font
 from ..runtime.store import RunStore
@@ -61,16 +63,23 @@ def prepare(manifest,revision):
     require(isinstance(m["scenes"],list) and 3<=len(m["scenes"])<=5,"NARRATED_SCENE_COUNT")
     pause=m["phrase_pause_samples"]
     require(type(pause) is int and 0<=pause<=28800,"AUTHORED_PAUSE_BUDGET")
-    measure=FontMeasure(FONT);jobs=[];seen=set();words=set();pcm=[];cursor=0
+    measure=FontMeasure(FONT);jobs=[];seen=set();scene_ids=set();words=set();pcm=[];cursor=0
     for i,e in enumerate(m["scenes"]):
-        require(set(e)=={"job_file","job_sha256","phrases","oracle","event_anchors"},"NARRATED_SCENE_ENTRY")
-        raw=resolve(root,e["job_file"],e["job_sha256"]).read_bytes()
-        checked=validate(raw).job;j=checked.as_dict()
-        require(j["project_id"]=="synthetic" and j["mode"]=="fixture" and j["audio_mode"]=="silent"
-                and j["renderer_commit"]==revision and len(j["scenes"])==1
-                and j["budget_id"] in ("pilot_math_2d_v1",EXTENDED_BUDGET_ID) and checked.job_id not in seen,"NARRATED_FIXTURE_ONLY")
-        seen.add(checked.job_id)
-        s=deepcopy(j["scenes"][0]);start=cursor;phrases=[]
+        engine=engine_entry(e);is_vtk=engine.id=="vtk_3d"
+        physics=None;spec=None
+        if is_vtk:
+            sid=e["scene_id"];require(isinstance(sid,str) and ID.fullmatch(sid),"VTK_SCENE_ID")
+            job_id="vtk_"+digest(encode({"scene_id":sid,"spec":e["engine_spec"]}))[:24]
+            j={"budget_id":"pilot_math_2d_v1"};s=None
+        else:
+            raw=resolve(root,e["job_file"],e["job_sha256"]).read_bytes()
+            checked=validate(raw).job;j=checked.as_dict()
+            require(j["project_id"]=="synthetic" and j["mode"]=="fixture" and j["audio_mode"]=="silent"
+                    and j["renderer_commit"]==revision and len(j["scenes"])==1
+                    and j["budget_id"] in ("pilot_math_2d_v1",EXTENDED_BUDGET_ID),"NARRATED_FIXTURE_ONLY")
+            s=deepcopy(j["scenes"][0]);sid=s["scene_id"];job_id=checked.job_id
+        require(job_id not in seen and sid not in scene_ids,"NARRATED_DUPLICATE_SCENE")
+        seen.add(job_id);scene_ids.add(sid);start=cursor;phrases=[]
         require(isinstance(e["phrases"],list) and 2<=len(e["phrases"])<=8,"PHRASE_COUNT")
         for p in e["phrases"]:
             require(set(p)=={"segment_id","text","word_ids","wav_file","wav_sha256","text_sha256","model_manifest_file","model_manifest_sha256"},"PHRASE_FIELDS")
@@ -99,38 +108,46 @@ def prepare(manifest,revision):
                   wav_sha256=p["wav_sha256"]))
         f0=nearest(start);f1=(cursor+1599)//1600 if i==len(m["scenes"])-1 else nearest(cursor)
         n=f1-f0
-        require(valid_scene_frames(n,j["budget_id"]) and f1<=MAX_VIDEO_FRAMES,"NARRATED_SCENE_DURATION")
+        require(valid_scene_frames(n,j["budget_id"],engine=engine.id) and f1<=MAX_VIDEO_FRAMES,"NARRATED_SCENE_DURATION")
         byid={p["segment_id"]:p for p in phrases}
         require(len(byid)==len(phrases),"DUPLICATE_PHRASE")
-        anchors=e["event_anchors"]
-        require(isinstance(anchors,list) and len(anchors)==len(s["events"])*2,"PHRASE_ANCHORS")
-        byedge={}
-        for a in anchors:
-            require(set(a)=={"event_id","edge","segment_id"} and a["edge"] in ("start","end")
-                    and a["segment_id"] in byid,"PHRASE_ANCHOR")
-            k=(a["event_id"],a["edge"]);require(k not in byedge,"DUPLICATE_ANCHOR")
-            byedge[k]=nearest(byid[a["segment_id"]][a["edge"]+"_sample"])-f0
-        require(set(byedge)=={(x["id"],edge) for x in s["events"] for edge in ("start","end")},"ANCHOR_COVERAGE")
-        boundaries={}
-        for x in s["events"]:
-            for edge in ("start","end"):
-                k=edge+"_frame";old=x[k];new=byedge[(x["id"],edge)]
-                require(old not in boundaries or boundaries[old]==new,"AMBIGUOUS_BOUNDARY")
-                boundaries[old]=new;x[k]=new
-            require(0<=x["start_frame"]<x["end_frame"]<=n,"PHRASE_EVENT_SPAN")
-        for x in s["expected_motion"]:
-            for edge in ("start","end"):
-                k=edge+"_frame";require(x[k] in boundaries,"MOTION_BOUNDARY");x[k]=boundaries[x[k]]
-        s["duration_frames"]=n;j["scenes"]=[s]
-        new=encode(j);validate(new);check_scene(s);verify_font(j)
-        o=e["oracle"]
-        require(set(o)=={"object_id","color","safe_box","kind","min_pixels","max_pixels","min_excursion"},"ORACLE_FIELDS")
-        motion=[x for x in s["expected_motion"] if x["object_id"]==o["object_id"]]
-        require(len(motion)==1,"ORACLE_MOTION")
-        oracle=Expectation(object_id=o["object_id"],color=tuple(o["color"]),safe_box=tuple(o["safe_box"]),
-                           start_frame=motion[0]["start_frame"],end_frame=motion[0]["end_frame"],
-                           kind=o["kind"],min_pixels=o["min_pixels"],max_pixels=o["max_pixels"],min_excursion=o["min_excursion"])
-        indices=sample_indices([oracle],n)
+        if is_vtk:
+            spec=field_spec(e["engine_spec"],n);new=None;oracle=None
+            indices=sorted({round(k*(n-1)/4) for k in range(5)})
+        else:
+            anchors=e["event_anchors"]
+            require(isinstance(anchors,list) and len(anchors)==len(s["events"])*2,"PHRASE_ANCHORS")
+            if engine.id=="physics_scipy":
+                require(not anchors,"PHYSICS_NO_AUTHORED_ANCHORS")
+                s,physics=bind_physics(s,e["engine_spec"],n)
+            else:
+                byedge={}
+                for a in anchors:
+                    require(set(a)=={"event_id","edge","segment_id"} and a["edge"] in ("start","end")
+                            and a["segment_id"] in byid,"PHRASE_ANCHOR")
+                    k=(a["event_id"],a["edge"]);require(k not in byedge,"DUPLICATE_ANCHOR")
+                    byedge[k]=nearest(byid[a["segment_id"]][a["edge"]+"_sample"])-f0
+                require(set(byedge)=={(x["id"],edge) for x in s["events"] for edge in ("start","end")},"ANCHOR_COVERAGE")
+                boundaries={}
+                for x in s["events"]:
+                    for edge in ("start","end"):
+                        k=edge+"_frame";old=x[k];new=byedge[(x["id"],edge)]
+                        require(old not in boundaries or boundaries[old]==new,"AMBIGUOUS_BOUNDARY")
+                        boundaries[old]=new;x[k]=new
+                    require(0<=x["start_frame"]<x["end_frame"]<=n,"PHRASE_EVENT_SPAN")
+                for x in s["expected_motion"]:
+                    for edge in ("start","end"):
+                        k=edge+"_frame";require(x[k] in boundaries,"MOTION_BOUNDARY");x[k]=boundaries[x[k]]
+            s["duration_frames"]=n;j["scenes"]=[s]
+            new=encode(j);admit_v1(new,engine.id);verify_font(j)
+            o=e["oracle"]
+            require(set(o)=={"object_id","color","safe_box","kind","min_pixels","max_pixels","min_excursion"},"ORACLE_FIELDS")
+            motion=[x for x in s["expected_motion"] if x["object_id"]==o["object_id"]]
+            require(len(motion)==1,"ORACLE_MOTION")
+            oracle=Expectation(object_id=o["object_id"],color=tuple(o["color"]),safe_box=tuple(o["safe_box"]),
+                               start_frame=motion[0]["start_frame"],end_frame=motion[0]["end_frame"],
+                               kind=o["kind"],min_pixels=o["min_pixels"],max_pixels=o["max_pixels"],min_excursion=o["min_excursion"])
+            indices=sample_indices([oracle],n)
         cues=[]
         for k,p in enumerate(phrases):
             a=nearest(p["start_sample"])-f0;b=nearest(p["end_sample"])-f0
@@ -140,14 +157,14 @@ def prepare(manifest,revision):
                 cues.append({**cue,"segment_id":p["segment_id"],"wav_sha256":p["wav_sha256"],
                     "phrase_start_sample":p["start_sample"],"phrase_speech_end_sample":p["speech_end_sample"],
                     "phrase_end_sample":p["end_sample"]})
-        jobs.append(dict(raw=new,job_id=checked.job_id,scene_id=s["scene_id"],frames=n,start_frame=f0,
-                         cues=cues,oracle=oracle,indices=indices))
+        jobs.append(dict(raw=new,job_id=job_id,scene_id=sid,frames=n,start_frame=f0,
+                         cues=cues,oracle=oracle,indices=indices,engine=engine.id,engine_spec=spec,physics=physics))
     total=(cursor+1599)//1600
     require(MIN_VIDEO_FRAMES<=total<=MAX_VIDEO_FRAMES and sum(x["frames"] for x in jobs)==total,"NARRATED_TOTAL_DURATION")
     return jobs,pcm,cursor,total,m
 
 
-def run_narrated(manifest,out,lock,revision,*,editorial_selection=None):
+def run_narrated(manifest,out,lock,revision,*,editorial_selection=None,vtk_python=None):
     require(sha256_file(lock)==LOCK,"PROFILE_LOCK")
     jobs,pcm,samples,total,m=prepare(manifest,revision)
     from .editorial import admission,candidate_job,compare_layout
@@ -165,37 +182,40 @@ def run_narrated(manifest,out,lock,revision,*,editorial_selection=None):
     segments=[];reports=[];all_cues=[]
     for i,j in enumerate(jobs):
         require(scratch_bytes(out)<.8*budget["budget"]["max_scratch_bytes"],"NARRATED_SCRATCH")
-        worker=execute(j["raw"],work,lock,revision,resolution="final")
-        with RunStore(work,j["job_id"]) as store:
-            p=store.output_path("render_scene","video")
+        with render_scene(j,work,lock,revision,vtk_python=vtk_python) as (worker,p):
+            payload=j["raw"] if j["raw"] is not None else encode({"engine":j["engine"],"spec":j["engine_spec"]})
             require(sha256_file(p)==worker["sha256"],"WORKER_HASH")
             frames=decode_samples(p,width=1080,height=1920,count=j["frames"],indices=j["indices"])
-            q=inspect_samples(j["scene_id"],frames,[j["oracle"]],j["frames"])
+            q=inspect_field(j["scene_id"],frames) if j["engine"]=="vtk_3d" else inspect_samples(j["scene_id"],frames,[j["oracle"]],j["frames"])
             from ..quality.composition import analyze_samples
             composition=analyze_samples(frames)
             if q["status"]!="NO_SAMPLED_ISSUES":
                 # Preserve bounded, synthetic diagnostic evidence before failing closed.
                 failure=evidence/("motion_failure_"+j["scene_id"]);failure.mkdir()
                 (failure/"diagnostic.json").write_bytes(encode(q))
-                (failure/"job.json").write_bytes(j["raw"])
+                (failure/"job.json").write_bytes(payload)
                 (failure/"samples.ppm").write_bytes(contact_sheet(frames,j["indices"]))
                 (failure/"worker.json").write_bytes(encode(worker))
                 print(json.dumps({"motion_failure":q},sort_keys=True),flush=True)
                 raise RuntimeError("MOTION_DIAGNOSTIC")
             name=f"scene_{i:02d}";folder=evidence/name;folder.mkdir()
-            (folder/"job.json").write_bytes(j["raw"])
+            (folder/"job.json").write_bytes(payload)
             (folder/"composition.json").write_bytes(encode(composition))
             from ..quality.framing import propose_framing
-            framing=propose_framing(decode(j["raw"])["scenes"][0],composition)
+            supports_relayout=scene_engine(j["engine"]).text_relayout
+            framing=propose_framing(decode(j["raw"])["scenes"][0],composition) if supports_relayout else {"status":"NO_PROPOSAL","reason":"ENGINE_RELAYOUT_NOT_SUPPORTED"}
             (folder/"framing-proposal.json").write_bytes(encode(framing))
             (folder/"layout.json").write_bytes(encode(worker["layout"]))
             # Explicit development-only selection; never infer independent text IDs.
-            relayout,repair_raw=candidate_job(j["raw"],worker["layout"],selection.get(j["scene_id"],()))
+            relayout,repair_raw=candidate_job(j["raw"],worker["layout"],selection.get(j["scene_id"],())) if supports_relayout else ({"status":"NO_PROPOSAL","reason":"ENGINE_RELAYOUT_NOT_SUPPORTED"},None)
             (folder/"relayout-proposal.json").write_bytes(encode(relayout))
             repair_status="NOT_REQUESTED" if j["scene_id"] not in selection else "NO_CANDIDATE"
             if repair_raw is not None:
                 require(scratch_bytes(out)<.6*budget["budget"]["max_scratch_bytes"],"EDITORIAL_SCRATCH")
                 repaired=execute(repair_raw,work,lock,revision,resolution="final")
+                repaired["engine"]=j["engine"]
+                if j["engine"]=="physics_scipy":
+                    repaired["physics_oracle"]=j["physics"]["oracle"];repaired["physics_binding"]=j["physics"]["binding"]
                 rid=decode(repair_raw)["job_id"]
                 with RunStore(work,rid) as repair_store:
                     rp=repair_store.output_path("render_scene","video")
@@ -253,4 +273,5 @@ if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("manifest",type=Path);p.add_argument("out",type=Path)
     p.add_argument("lock",type=Path);p.add_argument("revision");p.add_argument("--development-probe",required=True,action="store_true")
     p.add_argument("--editorial-selection",type=Path)
-    a=p.parse_args();run_narrated(a.manifest,a.out,a.lock,a.revision,editorial_selection=read_json(a.editorial_selection) if a.editorial_selection else None)
+    p.add_argument("--vtk-python",type=Path)
+    a=p.parse_args();run_narrated(a.manifest,a.out,a.lock,a.revision,editorial_selection=read_json(a.editorial_selection) if a.editorial_selection else None,vtk_python=a.vtk_python)

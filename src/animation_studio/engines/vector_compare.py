@@ -87,12 +87,12 @@ def pillow_frame(scene, i):
     return im.resize((WIDTH,HEIGHT),Image.Resampling.LANCZOS).tobytes()
 
 
-def cairo_frame(scene, i):
+def cairo_frame(scene, i, width=WIDTH, height=HEIGHT):
     import cairo
     require(sys.byteorder == "little", "CAIRO_ENDIAN_UNSUPPORTED")
-    surface = cairo.ImageSurface(cairo.FORMAT_RGB24, WIDTH, HEIGHT)
+    surface = cairo.ImageSurface(cairo.FORMAT_RGB24, width, height)
     ctx = cairo.Context(surface)
-    ctx.set_source_rgb(*rgb(BACKGROUND));ctx.paint()
+    ctx.set_source_rgb(*rgb(BACKGROUND));ctx.paint();ctx.scale(width/WIDTH,height/HEIGHT)
     for (kind,g),s in ordered(scene,i):
         style=s["style"]
         ctx.new_path()
@@ -112,20 +112,22 @@ def cairo_frame(scene, i):
         else:
             ctx.new_path()
     surface.flush()
-    require(surface.get_stride()==WIDTH*4,"CAIRO_STRIDE")
+    require(surface.get_stride()==width*4,"CAIRO_STRIDE")
     return bytes(surface.get_data())
 
 
-def render(raw, backend, path, ffmpeg, ffprobe):
+def render(raw, backend, path, ffmpeg, ffprobe, *, resolution='preview'):
     job,scene=admit(raw)
     require(backend in VERSIONS,"VECTOR_BACKEND")
     package,expected=VERSIONS[backend]
     require(version(package)==expected,"VECTOR_VERSION_MISMATCH")
     path=Path(path)
     require(path.parent.is_dir() and not path.exists() and not path.is_symlink(),"VECTOR_NEW_OUTPUT")
-    pixfmt,draw=("rgb24",pillow_frame) if backend=="pillow" else ("bgr0",cairo_frame)
+    require(resolution in ("preview","final") and (resolution=="preview" or backend=="cairo"),"VECTOR_RESOLUTION")
+    width,height=(1080,1920) if resolution=="final" else (WIDTH,HEIGHT)
+    pixfmt,draw=("rgb24",pillow_frame) if backend=="pillow" else ("bgr0",lambda s,i:cairo_frame(s,i,width,height))
     cmd=[ffmpeg,"-v","error","-nostdin","-n","-f","rawvideo","-pixel_format",pixfmt,
-         "-video_size",f"{WIDTH}x{HEIGHT}","-framerate","30","-i","pipe:0",
+         "-video_size",f"{width}x{height}","-framerate","30","-i","pipe:0",
          "-an","-c:v","libx264","-preset","veryfast","-crf","18","-threads","2",
          "-vf","setsar=1","-pix_fmt","yuv420p","-movflags","+faststart",str(path)]
     p=subprocess.Popen(cmd,stdin=subprocess.PIPE,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
@@ -137,16 +139,17 @@ def render(raw, backend, path, ffmpeg, ffprobe):
     finally:
         if p.poll() is None:
             p.kill();p.wait()
-    video_grid(path,width=WIDTH,height=HEIGHT,count=job.total_frames,ffprobe=ffprobe)
+    video_grid(path,width=width,height=height,count=job.total_frames,ffprobe=ffprobe)
 
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("job",type=Path);p.add_argument("backend",choices=sorted(VERSIONS))
     p.add_argument("out",type=Path);p.add_argument("--ffmpeg",required=True);p.add_argument("--ffprobe",required=True)
+    p.add_argument("--resolution",choices=("preview","final"),default="preview")
     a=p.parse_args()
     with a.job.open("rb") as f:raw=f.read(2_000_001)
-    render(raw,a.backend,a.out,a.ffmpeg,a.ffprobe)
+    render(raw,a.backend,a.out,a.ffmpeg,a.ffprobe,resolution=a.resolution)
 
 
 if __name__=="__main__":
