@@ -22,6 +22,12 @@ from ..captions.layout import FontMeasure,phrase_cues,export_ass,export_srt,toke
 from ..quality.inspect import Expectation,decode_samples,inspect_samples,sample_indices
 
 SPF=1600
+# Speech phrases may be longer than a single caption; caption sub-cues retain 4.5s cap.
+MAX_PHRASE_SAMPLES=240000
+
+
+def valid_phrase_samples(n, declared):
+    return type(n) is int and type(declared) is int and 24000<=n<=MAX_PHRASE_SAMPLES and n==declared
 LOCK="768014becc4a9db7261d2192ada9687f1c8c192c183ac6955e733f92a1d3afc6"
 FONT=Path("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf")
 ID=re.compile(r"[a-z][a-z0-9_]{0,39}")
@@ -83,7 +89,7 @@ def prepare(manifest,revision):
             with wave.open(str(audio),"rb") as w:
                 n=w.getnframes()
                 require((w.getframerate(),w.getnchannels(),w.getsampwidth(),w.getcomptype())==(48000,1,2,"NONE")
-                        and 24000<=n<=216000 and n==voice["resampled"]["sample_count"],"PHRASE_AUDIO_GRID")
+                        and valid_phrase_samples(n,voice["resampled"]["sample_count"]),"PHRASE_AUDIO_GRID")
                 b=w.readframes(n+1);require(len(b)==2*n,"PHRASE_TRUNCATED")
             a=cursor;cursor+=n;pcm.append(b);speech_end=cursor
             if pause:
