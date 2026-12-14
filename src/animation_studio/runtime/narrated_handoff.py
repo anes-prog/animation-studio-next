@@ -19,7 +19,7 @@ from ..media.ffmpeg import Segment,assemble
 from ..media.probe import require,local_file,video_grid,run
 from ..media.verify import sha256_file,full_decode
 from ..captions.layout import FontMeasure,phrase_cues,export_ass,export_srt,tokens
-from ..quality.inspect import Expectation,decode_samples,inspect_samples,sample_indices
+from ..quality.inspect import Expectation,decode_samples,inspect_samples,sample_indices,contact_sheet
 
 SPF=1600
 # Speech phrases may be longer than a single caption; caption sub-cues retain 4.5s cap.
@@ -168,7 +168,15 @@ def run_narrated(manifest,out,lock,revision):
             require(sha256_file(p)==worker["sha256"],"WORKER_HASH")
             frames=decode_samples(p,width=1080,height=1920,count=j["frames"],indices=j["indices"])
             q=inspect_samples(j["scene_id"],frames,[j["oracle"]],j["frames"])
-            require(q["status"]=="NO_SAMPLED_ISSUES","MOTION_DIAGNOSTIC")
+            if q["status"]!="NO_SAMPLED_ISSUES":
+                # Preserve bounded, synthetic diagnostic evidence before failing closed.
+                failure=evidence/("motion_failure_"+j["scene_id"]);failure.mkdir()
+                (failure/"diagnostic.json").write_bytes(encode(q))
+                (failure/"job.json").write_bytes(j["raw"])
+                (failure/"samples.ppm").write_bytes(contact_sheet(frames,j["indices"]))
+                (failure/"worker.json").write_bytes(encode(worker))
+                print(json.dumps({"motion_failure":q},sort_keys=True),flush=True)
+                raise RuntimeError("MOTION_DIAGNOSTIC")
             name=f"scene_{i:02d}";folder=evidence/name;folder.mkdir()
             (folder/"job.json").write_bytes(j["raw"])
             (folder/"captions.ass").write_text(export_ass({"cues":j["cues"]}),encoding="utf-8")
