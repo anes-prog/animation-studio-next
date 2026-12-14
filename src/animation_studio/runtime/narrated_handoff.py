@@ -9,7 +9,7 @@ import shutil
 import subprocess
 import wave
 
-from ..contracts.semantic import validate, resource
+from ..contracts.semantic import validate, resource, EXTENDED_BUDGET_ID, EXTENDED_MAX_FRAMES
 from ..engines.manim_ce.supervisor import execute, scratch_bytes
 from ..engines.manim_ce.compiler import check_scene
 from ..engines.manim_ce.fonts import verify_font
@@ -67,7 +67,7 @@ def prepare(manifest,revision):
         checked=validate(raw).job;j=checked.as_dict()
         require(j["project_id"]=="synthetic" and j["mode"]=="fixture" and j["audio_mode"]=="silent"
                 and j["renderer_commit"]==revision and len(j["scenes"])==1
-                and j["budget_id"]=="pilot_math_2d_v1" and checked.job_id not in seen,"NARRATED_FIXTURE_ONLY")
+                and j["budget_id"] in ("pilot_math_2d_v1",EXTENDED_BUDGET_ID) and checked.job_id not in seen,"NARRATED_FIXTURE_ONLY")
         seen.add(checked.job_id)
         s=deepcopy(j["scenes"][0]);start=cursor;phrases=[]
         require(isinstance(e["phrases"],list) and 2<=len(e["phrases"])<=8,"PHRASE_COUNT")
@@ -98,7 +98,8 @@ def prepare(manifest,revision):
                   wav_sha256=p["wav_sha256"]))
         f0=nearest(start);f1=(cursor+1599)//1600 if i==len(m["scenes"])-1 else nearest(cursor)
         n=f1-f0
-        require(450<=n<=600 and f1<=2400,"NARRATED_SCENE_DURATION")
+        ceiling=EXTENDED_MAX_FRAMES if j["budget_id"]==EXTENDED_BUDGET_ID else 600
+        require(450<=n<=ceiling and f1<=2400,"NARRATED_SCENE_DURATION")
         byid={p["segment_id"]:p for p in phrases}
         require(len(byid)==len(phrases),"DUPLICATE_PHRASE")
         anchors=e["event_anchors"]

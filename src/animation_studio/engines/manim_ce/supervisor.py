@@ -12,8 +12,8 @@ import sys
 import threading
 import time
 
-from ...contracts.semantic import validate,resource,ValidationError
-from ..registry import MATH_2D
+from ...contracts.semantic import validate,resource,ValidationError,budget_for,EXTENDED_BUDGET_ID
+from ..registry import MATH_2D,MATH_2D_EXTENDED
 from ..preflight import inspect
 from ..selector import select
 from ...runtime.store import RunStore
@@ -125,7 +125,7 @@ def execute(raw,root,lock,revision,*,resolution='preview'):
         raise ValidationError(2,"RENDERER_REVISION_MISMATCH","/renderer_commit")
     if len(data["scenes"])!=1 or data["project_id"]!="synthetic":
         raise ValidationError(3,"SINGLE_SYNTHETIC_SCENE_ONLY","/scenes")
-    profile=native_profile(MATH_2D)
+    profile=native_profile(MATH_2D_EXTENDED if checked.budget_id==EXTENDED_BUDGET_ID else MATH_2D)
     if os.name=="nt" and data["asset_manifest"]:
         raise ValidationError(3,"WINDOWS_FONT_ASSETS_NOT_QUALIFIED","/asset_manifest")
     inventory=inspect(profile,lock_file=lock,scratch_dir=root)
@@ -133,7 +133,7 @@ def execute(raw,root,lock,revision,*,resolution='preview'):
     check_scene(data["scenes"][0])
     verify_font(data)
     policy=resource("budgets.example.json")
-    budget=policy["budget"]
+    budget=budget_for(checked.budget_id)
     ffmpeg,ffprobe=(shutil.which(x) for x in ("ffmpeg","ffprobe"))
     if not ffmpeg or not ffprobe:
         raise StoreError(4,"MEDIA_EXECUTABLE_MISSING")

@@ -1,5 +1,5 @@
 """Trusted profile registry. No renderer imports, discovery or package installation."""
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 @dataclass(frozen=True, slots=True)
 class Profile:
@@ -24,7 +24,8 @@ MATH_2D = Profile(
     "pilot_math_2d_v1", frozenset(("geometry","continuous_motion","graph","group","text","style","morph","camera")),
     (("manim","0.22.1"),("numpy","2.4.2"),("manimpango","0.7.1"),("pycairo","1.29.2")), ("ffmpeg","ffprobe"), "manim_ce",
 )
-PROFILES = (MATH_2D,)
+MATH_2D_EXTENDED = replace(MATH_2D, id="math-2d-extended", budget_id="pilot_math_2d_extended_v1")
+PROFILES = (MATH_2D, MATH_2D_EXTENDED)
 
 def registry():
     return tuple(sorted(PROFILES,key=lambda p:(p.priority,p.id)))

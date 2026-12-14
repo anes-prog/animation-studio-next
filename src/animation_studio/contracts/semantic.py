@@ -27,6 +27,35 @@ def resource(name):
     return json.loads(files(__package__).joinpath(name).read_text(encoding="utf-8"))
 
 
+EXTENDED_BUDGET_ID="pilot_math_2d_extended_v1"
+EXTENDED_MAX_FRAMES=620
+
+def budget_for(budget_id):
+    """Explicit synthetic development extension; original budget stays intact."""
+    budget=resource("budgets.example.json")["budget"]
+    if budget_id==EXTENDED_BUDGET_ID:
+        return {**budget,"budget_id":EXTENDED_BUDGET_ID,"max_frames":EXTENDED_MAX_FRAMES}
+    return budget
+
+def extended_job(data):
+    """Apply all frozen v1 checks, with only the scoped pilot duration exception."""
+    ref.validate_shape(data)
+    ref.require(data["project_id"]=="synthetic" and data["mode"]=="fixture"
+                and data["job_kind"]=="pilot" and data["audio_mode"]=="silent"
+                and len(data["scenes"])==1 and data["budget_id"]==EXTENDED_BUDGET_ID,
+                "extended development fixture only")
+    scene=data["scenes"][0]
+    total=scene["duration_frames"]
+    ref.require(450<=total<=EXTENDED_MAX_FRAMES,"extended scene frame budget")
+    ref.index(data["scenes"],"scene_id")
+    assets=ref.validate_assets(data)
+    ref.validate_scene(scene)
+    ref.validate_timeline(data,assets,total)
+    import hashlib
+    canonical=json.dumps(ref.canonical_value(ref.normalize_job(data)),sort_keys=True,
+                         separators=(",",":"),ensure_ascii=False,allow_nan=False).encode("utf-8")
+    return ref.ResolvedJob(data["job_id"],(scene["scene_id"],),total,canonical,hashlib.sha256(canonical).hexdigest())
+
 def safe_pointer(parts):
     # Use only schema field names and indices, never echo arbitrary user keys.
     allowed = {"schema_version","job_id","mode","project_id","seed","video","locale",
@@ -144,6 +173,8 @@ def validate(raw: bytes) -> ValidatedJob:
     # Frozen design fixtures use the old "pilot" ID. Only those exact canonical
     # vectors may use it; this does not create a production budget alias.
     legacy=data["budget_id"]=="pilot"
+    extended=data["budget_id"]==EXTENDED_BUDGET_ID
+    if extended:budget=budget_for(EXTENDED_BUDGET_ID)
     need(data["budget_id"]==budget["budget_id"] or
          (legacy and data["mode"]=="fixture" and data["project_id"]=="synthetic"),
          "UNKNOWN_BUDGET","/budget_id",5)
@@ -185,7 +216,7 @@ def validate(raw: bytes) -> ValidatedJob:
         need(points<=budget["max_points"],"BUDGET_POINTS",f"/scenes/{i}/objects",5)
     counts["points"]=points
     try:
-        job=ref.ResolvedJob.parse(raw)
+        job=extended_job(data) if extended else ref.ResolvedJob.parse(raw)
     except ref.ProtocolError as exc:
         raise ValidationError(2,"JOB_SEMANTICS","") from exc
     if legacy:
