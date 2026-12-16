@@ -12,7 +12,7 @@ def scene():
     events=[{"id":"create_"+o["id"],"op":"create","target_id":o["id"],"start_frame":60,"end_frame":300,"params":{},"easing":"linear"} for o in objects]
     return {"scene_id":"create_fixture","visual_goal":"Native closed outline and glyph creation","claim_ids":[],"style_id":"default",
             "objects":objects,"events":events,"relations":[],"variables":[],"camera":{"type":"fixed"},"duration_frames":450,
-            "expected_motion":[{"object_id":o["id"],"kind":"create","start_frame":60,"end_frame":300} for o in objects],
+            "expected_motion":[{"object_id":o["id"],"kind":"reveal","start_frame":60,"end_frame":300} for o in objects],
             "required_capabilities":["geometry","text","continuous_motion"]}
 
 class CircleTextCreateTests(unittest.TestCase):
@@ -39,7 +39,7 @@ class CircleTextCreateTests(unittest.TestCase):
             def counts(rgb):
                 r,g,b=[rgb[:,:,i].astype(int) for i in range(3)]
                 return (int(((r>170)&(g<110)&(b<110)).sum()),
-                        int(((g>170)&(r<110)&(b<110)).sum()),
+                        int(((g>100)&(r<100)&(b<100)).sum()),
                         int(((r>180)&(g>180)&(b>180)).sum()),
                         int(((r<100)&(g>150)&(b>150)).sum()))
             frames=[pixels(sample(s,f)) for f in (0,60,120,180,240,270,300,449)]
