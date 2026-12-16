@@ -10,7 +10,7 @@ SAFE=(90,1330,900,1530)
 FONT_SIZE=54
 MAX_WIDTH=760
 WEAK=set("a an the of to in on at by for with and or but that its".split())
-TOKEN=re.compile(r"[A-Za-z]+(?:'[A-Za-z]+)?[,.!?;-]*")
+TOKEN=re.compile(r"[A-Za-z]+(?:'[A-Za-z]+)?(?:-[A-Za-z]+(?:'[A-Za-z]+)?)*[,.!?;-]*")
 
 class FontMeasure:
     def __init__(self,path):
