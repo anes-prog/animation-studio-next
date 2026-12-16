@@ -45,17 +45,45 @@ def factory(scene):
             if s["morph"] is not None:
                 a,b=morphs[oid]
                 m=a.copy().interpolate(a,b,s["morph"][1])
-            if s["reveal"]<1:
-                points=[o["start"],o["end"]] if o["type"]=="line" else o["points"]
-                m=VMobject().set_points_as_corners([vec(p) for p in reveal_points(points,s["reveal"])])
+            reveal=s["reveal"]
+            kind=o["type"]
+            style=s["style"]
+            fill,fa=split_color(style["fill"]);stroke,sa=split_color(style["stroke"])
+            width=style["stroke_width"] if kind!="text" else o.get("style",{}).get("stroke_width",0)
+            fill_factor=1.0
+            if reveal<1:
+                if kind=="circle":
+                    # Draw the real closed outline first; never fill an open arc/chord.
+                    # A fill-only circle retains its full geometry and reveals its fill.
+                    has_stroke=width>0 and sa>0
+                    has_fill=s["fill_enabled"] and fa>0
+                    if has_stroke:
+                        edge_end=.75 if has_fill else 1.0
+                        fraction=min(1.0,reveal/edge_end)
+                        if fraction<1:
+                            m.pointwise_become_partial(bases[oid],0,fraction)
+                        fill_factor=max(0.0,(reveal-edge_end)/(1-edge_end)) if has_fill else 0.0
+                    else:
+                        fill_factor=reveal
+                elif kind!="text":
+                    points=[o["start"],o["end"]] if kind=="line" else o["points"]
+                    m=VMobject().set_points_as_corners([vec(p) for p in reveal_points(points,reveal)])
             m.scale(s["scale"],about_point=np.zeros(3))
             m.rotate(s["rotation_rad"],about_point=np.zeros(3))
             m.shift(vec(s["position"]))
-            style=s["style"]
-            fill,fa=split_color(style["fill"]);stroke,sa=split_color(style["stroke"])
-            m.set_fill(fill,opacity=s["opacity"]*fa if s["fill_enabled"] else 0)
-            width=style["stroke_width"] if o["type"]!="text" else o.get("style",{}).get("stroke_width",0)
+            m.set_fill(fill,opacity=s["opacity"]*fa*fill_factor if s["fill_enabled"] else 0)
             m.set_stroke(stroke,width=width,opacity=s["opacity"]*sa)
+            if kind=="text" and reveal<1:
+                # Keep the full text placement, size and alignment. Reveal glyphs in
+                # native text order; no token edits, reflow, or prefix re-typesetting.
+                glyphs=[g for g in m.submobjects if g.family_members_with_points()]
+                if not glyphs:
+                    raise RuntimeError("TEXT_REVEAL_NO_GLYPHS")
+                progress=reveal*len(glyphs)
+                for i,g in enumerate(glyphs):
+                    part=max(0.0,min(1.0,progress-i))
+                    g.set_fill(fill,opacity=s["opacity"]*fa*part)
+                    g.set_stroke(stroke,width=width,opacity=s["opacity"]*sa*part)
             m.set_z_index(s["z_index"])
             if bounds_sink is not None:
                 lo,hi=m.get_corner(np.array([-1,-1,0])),m.get_corner(np.array([1,1,0]))
