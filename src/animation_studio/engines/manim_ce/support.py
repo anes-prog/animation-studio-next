@@ -26,8 +26,9 @@ def check_support(scene):
     for e in events:
         op=e["op"]; target=e["target_id"]
         if op=="create":
-            require(objects[target]["type"] in PATH and "fill" not in objects[target].get("style",{}),
-                    "CREATE_REQUIRES_OPEN_PATH")
+            kind=objects[target]["type"]
+            require(kind in {"circle","text"} or (kind in PATH and "fill" not in objects[target].get("style",{})),
+                    "CREATE_REQUIRES_OPEN_PATH_OR_CIRCLE_OR_TEXT")
             require(sum(x["op"]=="create" and x["target_id"]==target for x in events)==1,
                     "REPEATED_CREATE")
         if op=="style":
@@ -60,7 +61,7 @@ def check_support(scene):
         require(-100<=o.get("z_index",0)<=100,"Z_INDEX_OUT_OF_RANGE")
     require(not any(m["object_id"] in morph_targets for m in scene["expected_motion"]),
             "MORPH_TEMPLATE_MOTION_UNSUPPORTED")
-    # Text and axes creation are blocked above. Group transforms are composed
+    # Axes, group and rectangle creation remain blocked. Group transforms are composed
     # in local coordinates; the frozen contract rejects overlapping ancestry writes.
     return True
 
