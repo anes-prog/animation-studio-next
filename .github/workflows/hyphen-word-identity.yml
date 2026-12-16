@@ -1,0 +1,24 @@
+name: Hyphen word identity regression
+on:
+  push:
+    branches: ['fix/routed-hyphen-word-identity']
+    paths: ['.github/workflows/hyphen-word-identity.yml']
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --disable-pip-version-check .
+      - name: Verify exact word IDs, captions and timeline safety
+        run: |
+          for suite in test_hyphen_word_identity.py test_tts.py test_captions.py test_timeline.py; do
+            env -i PATH="$PATH" HOME="$HOME" python -m unittest discover -s tests/unit -p "$suite" -v
+          done
